@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "d8fad614479b8328f6748592ecdf5dfc5c1aee76",
+      "submodule_sha": "b8df75d04c26a0ce930ad38c5b9ff493e782a302",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -1129,7 +1129,7 @@
       "binary": "triad-forge",
       "hub": null,
       "contract": "CLI web|sast|llm|adversary|scans|findings|fix|status|sarif|dashboard|demo|serve (--json on every scan/list command, --sarif FILE, --fail-on LEVEL; active engines require --scope-ok and default to loopback with --allow-remote opt-in; rate-limited via --delay-ms); HTTP serve 127.0.0.1:8400 GET /health, GET /, GET /api/dashboard, GET|POST /api/scans, GET /api/scans/{id}, GET /api/findings, POST /api/findings/{id}/status|fix, GET /api/report/sarif, optional --token/X-Triad-Forge-Token; SARIF 2.1.0; SQLite fix queue at ~/.local/share/triad-forge/triad-forge.db; skill engineering/triad-forge; literal secret scanning stays in audit-agent-rs.",
-      "submodule_sha": "70666505bcaf0e0cc22790415250dab93c0228ac",
+      "submodule_sha": "5b8af33292754d488fed7d700b749b149fe988ad",
       "self_url": "https://github.com/hunterlaidlawwork/triad-forge-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
