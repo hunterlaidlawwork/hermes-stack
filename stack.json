@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "target": "Rust 2021",
   "license": "MIT OR Apache-2.0",
-  "tagline": "One clone, every part — separate repos, visible folders",
+  "tagline": "One clone, every part \u2014 separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
   "updated": "2026-12-18",
@@ -83,7 +83,7 @@
           ],
           "http": [],
           "plugins": [
-            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, rtk-rewrite, powerkit, lobby, sidebar — the stock Sidebar plugin with a default-enabled standalone desktop half), the pinned checksum-verified RTK binary (rtk-ai/rtk, Apache-2.0) and theme files"
+            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, rtk-rewrite, powerkit, lobby, sidebar \u2014 the stock Sidebar plugin with a default-enabled standalone desktop half), the pinned checksum-verified RTK binary (rtk-ai/rtk, Apache-2.0) and theme files"
           ]
         },
         "health_check": "hermes-powerkit doctor && hermes-powerkit stack-status",
@@ -792,7 +792,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "96b859fbdc761a85aa455105e714945e428b0426",
+      "submodule_sha": "9d061a08943957a94ed0c6a0b8cee0656d99f617",
       "self_url": "https://github.com/hunterlaidlawwork/config-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1351,7 +1351,7 @@
       "tier": "addon",
       "install_order": 20,
       "role": "investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes",
-      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like — with measured caveats and a not-financial-advice disclaimer in every output.",
+      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like \u2014 with measured caveats and a not-financial-advice disclaimer in every output.",
       "repo": "https://github.com/hunterlaidlawwork/ballast-rs",
       "path": "ballast-rs",
       "docs": "README.md",
@@ -1504,7 +1504,7 @@
         "name": "demiurge-rs",
         "tagline": "Demand in, measured products out: requests, kinds, a measured gate, deterministic pricing, a catalogue, a Rust storefront server with live state, and a $4/day cap.",
         "what_it_is": "Rust library and CLI (`demiurge`) for the Demiurge studio core. A SQLite store holds visitor requests, ideas, products with an explicit state machine (candidate -> gated -> live, plus failed and internal), gate runs, a daily spend ledger and an audit log. A Kind registry builds real files: `code` writes a static counter web utility and `texture` writes a deterministic seamless procedural pattern as PNG; studio-internal kinds (site, app, network, training) are built and measured but never sold. The gate runs measured checks per kind, adds a SHA-256 content dedupe and requires an external reviewer's score of 7.0 or more before publishing. Pricing is the deterministic code/texture ladder from the old pricing.py with a cost floor, x.99 rounding, manual override and cost/fee/margin fields. publish writes a static catalogue (index.json, index.html, product JSON and page) with --dry-run. `serve` runs a tiny_http storefront over the same store: `/`, `/shop/`, `/p/<slug>/`, `/style.css`, live `/api/storefront`, live `/api/state` (totals, paused, last cycle, budget), `/arena/state.json`, `/health`, and token-gated `POST /api/request|pause|resume` (read-only without --token). `export --site DIR` writes the same storefront as static files for Cloudflare Pages (index.html, shop/, p/<slug>/, api/*.json, arena/state.json). `floor` opens an egui/eframe 0.38 floor window over the same store: five lanes (Requested, Building, Review, Live, Closed) as chips, a request ticker and a budget/totals header, read-only. budget::spend enforces a $4.00/day default cap and is the only write path to the ledger. No outbound network, model, payment or deploy code; Stripe buy links come from kv['buy_url:<slug>'] (placeholder 'Not on sale yet' otherwise).",
-        "why_it_exists": "The old studio's rules worth keeping — measured checks, never publishing internal work, a daily cap, a price that covers its cost — are small enough to rebuild as one tested Rust core instead of a large Python floor.",
+        "why_it_exists": "The old studio's rules worth keeping \u2014 measured checks, never publishing internal work, a daily cap, a price that covers its cost \u2014 are small enough to rebuild as one tested Rust core instead of a large Python floor.",
         "who_uses_it": [
           "Hermes profiles running the Demiurge studio loop",
           "operators who want a local, measured request -> product -> catalogue pipeline",
@@ -1523,7 +1523,7 @@
           "static storefront site (export --site DIR): index.html, shop/index.html, p/<slug>/index.html, style.css, robots.txt, api/storefront.json, api/state.json, arena/state.json",
           "HTTP: storefront pages + live JSON API on 127.0.0.1:8781 (demiurge serve)",
           "JSON on stdout for every CLI command; refusals exit non-zero with JSON on stderr",
-          "egui floor window (demiurge floor): five lanes of chips, ticker, budget header — read-only"
+          "egui floor window (demiurge floor): five lanes of chips, ticker, budget header \u2014 read-only"
         ],
         "interfaces": {
           "cli": [
@@ -1690,21 +1690,21 @@
       "private": true,
       "tier": "addon",
       "install_order": 24,
-      "role": "port a machine's prior AI setup into Hermes — scan, plan, safe apply, Rust rebuild plans",
+      "role": "port a machine's prior AI setup into Hermes \u2014 scan, plan, safe apply, Rust rebuild plans",
       "why": "Adopting Hermes must not lose prior provider keys, chats, skills or projects; one tool inventories them without leaking a secret and ports them in with backups.",
       "repo": "https://github.com/hunterlaidlawwork/hermes-port-rs",
       "path": "hermes-port-rs",
       "docs": "README.md",
       "binary": "hermes-port",
       "hub": null,
-      "contract": "CLI scan|plan|apply [--dry-run] [--yes] [--force] [--run-auth]|report|rebuild-plan|rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] (all --json); global --root DIR (repeatable, extra roots read-only) --no-env --no-projects; every command prints JSON, refusals exit 2; apply writes nothing without --yes (dry run otherwise), backs up replaced files, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-claude|imported-codex/, exports sessions to ~/.hermes/port/imported-sessions/ (never state.db), keys in 0600 files under ~/hermes-port/keys/ with `hermes auth add` command (value on stdin); rebuild writes SPEC.md work orders + ~/hermes-port/rebuild-jobs.json and spawns $HERMES_PORT_RUNNER with --yes; no network, no model; Hermes plugin port (/port, hermes port, /api/plugins/port/*); skill engineering/hermes-port.",
+      "contract": "CLI scan|plan|apply [--dry-run] [--yes] [--force] [--run-auth]|report|rebuild-plan|rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] [--public --licence dual|mit|apache]|publish list|publish check <repo|--all>|publish make-public --repo <name|path> --licence dual|mit|apache [--yes] [--dry-run] (all --json); global --root DIR (repeatable, extra roots read-only) --no-env --no-projects; every command prints JSON, refusals exit 2; apply writes nothing without --yes (dry run otherwise), backs up replaced files, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-claude|imported-codex/, exports sessions to ~/.hermes/port/imported-sessions/ (never state.db), keys in 0600 files under ~/hermes-port/keys/ with `hermes auth add` command (value on stdin); rebuild writes SPEC.md work orders + ~/hermes-port/rebuild-jobs.json and spawns $HERMES_PORT_RUNNER with --yes, rebuilt repos PRIVATE by default (--public refused without --licence + passing preflight); publish list lists ported/rebuilt repos (rebuild queue + repos.json) with remote, visibility (gh api), licence files and preflight state (~/hermes-port/publish-state.json); publish check runs the public-release gate over working tree + full git history (secrets, tracked .env, configurable private names, absolute /home paths, device serials) plus licence files/Cargo.toml field, README sections, CI, tests, .gitignore .env*, committed Cargo.lock for bins, credits; publish make-public refuses unless the gate passes, applies missing licence files (dual default LICENSE+LICENSE-MIT+LICENSE-APACHE), commits, pushes, runs gh repo edit --visibility public (with --accept-visibility-change-consequences when gh supports it), confirms via gh repo view --json isPrivate, ONE repo per invocation (never --all); no model; Hermes plugin port (/port, hermes port, /api/plugins/port/* incl. POST publish/check and confirm-gated publish/make-public); skill engineering/hermes-port.",
       "submodule_sha": "e53ab5be9280916cec654697e81bd84a961a969e",
       "self_url": null,
       "self": {
         "schema": 1,
         "name": "hermes-port-rs",
-        "tagline": "Port a machine's prior AI setup into Hermes: scan providers, keys, chats, skills, repos and MCP; plan and apply safely; propose Rust rebuilds for old projects.",
-        "what_it_is": "Rust library and CLI (`hermes-port`) that scans a home root (plus read-only extra roots) for prior AI-setup artefacts — provider credentials in config files and env vars (masked; raw values only in memory and a 0600 vault), Claude/Codex session transcripts, skills, slash commands, agents, memory files, plugins, profiles, git repos and MCP server definitions — from Claude Code, Codex, Cline/Cursor/Roo, Continue, Windsurf, Gemini, OpenCode and legacy Hermes. `plan` maps each item to a Hermes destination with conflicts and manual steps. `apply` writes only with `--yes` (without it always a dry run), backs up anything replaced, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-*, exports sessions to ~/.hermes/port/imported-sessions/<provider>/<id>.hermes.jsonl (never state.db), records repos.json and mcp.json under ~/hermes-port/, and keeps provider keys in 0600 files with the exact `hermes auth add` command (value on stdin, never argv). `rebuild-plan` lists old non-Rust projects with a proposed Rust crate, binary, GUI and notes; `rebuild --select NAMES|--all [--dry-run] [--yes] [--status]` writes SPEC.md work orders under ~/hermes-port/rebuild/<id>/, tracks a job queue in ~/hermes-port/rebuild-jobs.json, spawns the runner with --yes and reconciles jobs from RESULT.json and logs. No network, no model, no API key.",
+        "tagline": "Port a machine's prior AI setup into Hermes (scan, plan, safe apply, Rust rebuilds); private by default with a public-release gate before any repo goes public.",
+        "what_it_is": "Rust library and CLI (`hermes-port`) that scans a home root (plus read-only extra roots) for prior AI-setup artefacts \u2014 provider credentials in config files and env vars (masked; raw values only in memory and a 0600 vault), Claude/Codex session transcripts, skills, slash commands, agents, memory files, plugins, profiles, git repos and MCP server definitions \u2014 from Claude Code, Codex, Cline/Cursor/Roo, Continue, Windsurf, Gemini, OpenCode and legacy Hermes. `plan` maps each item to a Hermes destination with conflicts and manual steps. `apply` writes only with `--yes` (without it always a dry run), backs up anything replaced, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-*, exports sessions to ~/.hermes/port/imported-sessions/<provider>/<id>.hermes.jsonl (never state.db), records repos.json and mcp.json under ~/hermes-port/, and keeps provider keys in 0600 files with the exact `hermes auth add` command (value on stdin, never argv). `rebuild-plan` lists old non-Rust projects with a proposed Rust crate, binary, GUI and notes; `rebuild --select NAMES|--all [--dry-run] [--yes] [--status]` writes SPEC.md work orders under ~/hermes-port/rebuild/<id>/, tracks a job queue in ~/hermes-port/rebuild-jobs.json, spawns the runner with --yes and reconciles jobs from RESULT.json and logs. Rebuilt repos stay private by default: `publish list` lists ported/rebuilt repos with remote, visibility (gh api), licence files and preflight state; `publish check <repo|--all>` runs the public-release gate over the working tree and full git history (secrets, tracked .env, configurable private names, absolute /home paths, device serials) plus licence files, README sections, CI, tests, .gitignore covering .env*, committed Cargo.lock for bins and credits; `publish make-public --repo <name|path> --licence dual|mit|apache [--yes] [--dry-run]` makes ONE repo public only after the gate passes (writes missing licence files, commits, pushes, gh repo edit --visibility public, confirms via gh repo view --json isPrivate). No network except gh for visibility; no model, no API key.",
         "why_it_exists": "Adopting Hermes meant re-finding every provider key, chat, skill and project by hand. This is the one tool that inventories them all without printing a credential and ports them in with backups and explicit approval, so prior work is not lost.",
         "who_uses_it": [
           "Hermes profiles porting a machine's prior AI setup",
@@ -1718,11 +1718,11 @@
           "old project folders under projects/Projects/repos/Repos/src (git repos)"
         ],
         "outputs": [
-          "JSON (with --json) or text of scan counts, plan items, apply report, report, rebuild plan and rebuild output",
+          "JSON (with --json) or text of scan counts, plan items, apply report, report, rebuild plan, rebuild output, publish list/check/make-public",
           "~/.agents/skills/imported-claude|imported-codex/<name>/SKILL.md",
           "~/.hermes/port/imported-sessions/<provider>/<id>.hermes.jsonl + MANIFEST.json",
-          "~/hermes-port/{imported-keys.json,keys/*.key (0600),repos.json,mcp.json,last-apply.json,rebuild-jobs.json,rebuild/<id>/SPEC.md,rebuild/<id>/job.log,backups/}",
-          "exit 2 with a message on refused or invalid rebuild selections"
+          "~/hermes-port/{imported-keys.json,keys/*.key (0600),repos.json,mcp.json,last-apply.json,rebuild-jobs.json,publish-state.json,rebuild/<id>/SPEC.md,rebuild/<id>/job.log,backups/}",
+          "exit 2 with a message on refused or invalid rebuild selections, failed preflight / refused make-public, or invalid publish arguments"
         ],
         "interfaces": {
           "cli": [
@@ -1731,11 +1731,14 @@
             "hermes-port apply [--dry-run] [--yes] [--force] [--run-auth] [--json]",
             "hermes-port report [--json]",
             "hermes-port rebuild-plan [--json]",
-            "hermes-port rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] [--json]"
+            "hermes-port rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] [--public --licence dual|mit|apache] [--json]",
+            "hermes-port publish list [--json]",
+            "hermes-port publish check <repo|--all> [--json]",
+            "hermes-port publish make-public --repo <name|path> --licence dual|mit|apache [--yes] [--dry-run] [--json]"
           ],
           "http": [],
           "plugins": [
-            "Hermes plugin port (~/.hermes/plugins/port): /port slash command, hermes port CLI, /api/plugins/port/* dashboard routes",
+            "Hermes plugin port (~/.hermes/plugins/port): /port slash command, hermes port CLI, /api/plugins/port/* dashboard routes (including POST publish/check and confirm-gated publish/make-public)",
             "agent skill engineering/hermes-port (skills/hermes-port/SKILL.md)"
           ]
         },
@@ -1745,7 +1748,7 @@
         "used_by": [
           "hermes profiles"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/hermes-port-rs"
       }
     },
