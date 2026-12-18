@@ -1414,7 +1414,7 @@
         "note": "WebSocket protocol 1 at /ws; ?token=... or Authorization: Bearer when a token is configured; a non-loopback bind without a token is refused; no TLS in this build"
       },
       "contract": "CLI chat|classify|speech|routes|brain show|check|serve|probe; WS ws://127.0.0.1:7777/ws frames hello/say/utterance/spoke/stop/ping -> welcome/client/transcript/intent/reply/listening/notice/error/pong; optional brain bridge POST {JARVIS_BRAIN_URL}/chat/completions and GET /models (env JARVIS_BRAIN_URL/MODEL/KEY/TIMEOUT); flags --mock and --token; skill engineering/jarvis-vr.",
-      "submodule_sha": "50457f5017dd4deae3e1fd4d09f6d7fe5c0b821d",
+      "submodule_sha": "4bff3744cf2d14c009b84c685b4881a4df65d494",
       "self_url": "https://github.com/hunterlaidlawwork/jarvis-vr-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
