@@ -1,0 +1,156 @@
+<div align="center">
+
+<pre>
+█░█ █▀▀ █▀█ ███ █▀▀ █▀ ░ █▀ ▀█▀ █▀█ █▀▀ █ █▀▄
+█▀█ ██▄ █▀▄ ░░█ ██▄ ▄█ ░ ▄█ ░█░ █▀█ █▄▄ █ █▄▀
+</pre>
+
+**One clone, every part — separate repos, visible folders**
+
+[![Rust](https://img.shields.io/badge/rust-2021-orange?style=flat-square&logo=rust&logoColor=white)](https://www.rust-lang.org)
+[![license](https://img.shields.io/badge/license-MIT-blue?style=flat-square)](LICENSE)
+[![stack](https://img.shields.io/badge/stack-hermes--stack-8a5cf6?style=flat-square)](https://github.com/hunterlaidlawwork/hermes-stack)
+[![stack-sync](https://img.shields.io/github/actions/workflow/status/hunterlaidlawwork/hermes-stack/stack-sync.yml?branch=main&style=flat-square&label=stack-sync)](https://github.com/hunterlaidlawwork/hermes-stack/actions/workflows/stack-sync.yml)
+[![git submodules](https://img.shields.io/badge/parts-git%20submodules-9aa7b4?style=flat-square&logo=git&logoColor=white)](#parts)
+
+</div>
+
+---
+
+## About
+
+`hermes-stack` is the umbrella repo for the Hermes Rust stack. Each live part
+stays its own repo with its own history, releases and installer; the stack
+repo checks every part out as a git submodule in a visible folder, pins the
+commit, mirrors its self-description in `stack.json`, and keeps the shared
+paradigm, parts table and system map live with the Rust `stack-sync` binary.
+No code is copied between parts.
+
+## Quick start
+
+```sh
+git clone --recurse-submodules https://github.com/hunterlaidlawwork/hermes-stack.git
+cd hermes-stack
+./install.sh            # init submodules, build stack-sync, run hermes-powerkit/install-stack.sh
+./install.sh --list     # print per-part install commands in manifest install_order
+```
+
+Cloned without `--recurse-submodules`? `./scripts/pull.sh` initializes the
+submodules at the pinned commits. `install.sh` runs
+`hermes-powerkit/install-stack.sh --dir ./hermes-powerkit` when present;
+otherwise it prints each part's own `install.sh` in `stack.json` install order.
+It never guesses the order: the manifest is the source of truth.
+
+## Parts
+
+<!-- STACK:AUTO:START parts -->
+| Part | Role | Why it matters | Repo | Self-description | Commit |
+|---|---|---|---|---|---|
+| **[hermes-powerkit](https://github.com/hunterlaidlawwork/hermes-powerkit)** | setup and control plane | One command installs, repairs and inspects a Hermes machine without hand-editing config, SOULs or skill folders, and keeps every profile aligned with the same rules and tools. | https://github.com/hunterlaidlawwork/hermes-powerkit | [stack-part.json](https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json) | `cf8ea0f` |
+| **[littlebit-hermes-rs](https://github.com/hunterlaidlawwork/littlebit-hermes-rs)** | local skill runtime and tiny models | Keeps repeat and cheap work local on verified models and abstains with a reason when a skill is untrained instead of inventing an answer. | https://github.com/hunterlaidlawwork/littlebit-hermes-rs | [stack-part.json](https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json) | `a9cac8a` |
+| **[lobby-multiplayer-rs](https://github.com/hunterlaidlawwork/lobby-multiplayer-rs)** | multi-agent build board and group council | Lets several bots, possibly on different machines, build one repo without colliding files, re-running checks or hand-merging branches. | https://github.com/hunterlaidlawwork/lobby-multiplayer-rs | [stack-part.json](https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json) | `a54cb59` |
+| **[free-council-rs](https://github.com/hunterlaidlawwork/free-council-rs)** | free LLM tracker, key page and councils | Free tiers change every week; this keeps current free models, keys and parallel second opinions up to date without paid APIs or fake consensus. | https://github.com/hunterlaidlawwork/free-council-rs | [stack-part.json](https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json) | `f0561db` |
+| **[lobby-hub-rs](https://github.com/hunterlaidlawwork/lobby-hub-rs)** | group-question HTTP hub | Puts one group-question surface in every place the user already is, with token gating and argv-only calls to the lobby binary. | https://github.com/hunterlaidlawwork/lobby-hub-rs | [stack-part.json](https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json) | `601db94` |
+| **[hermes-tui-rs](https://github.com/hunterlaidlawwork/hermes-tui-rs)** | terminal front-end | Gives the stack a fast terminal chat surface that shows whether the other parts are up at a glance. | https://github.com/hunterlaidlawwork/hermes-tui-rs | [stack-part.json](https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json) | `3e36ad7` |
+| **[researcher-loop-rs](https://github.com/hunterlaidlawwork/researcher-loop-rs)** | free research worker feeding LittleBit | Automates daily research that feeds LittleBit training with cited, provenance-labelled rows and no paid APIs or fabricated summaries. | https://github.com/hunterlaidlawwork/researcher-loop-rs | [stack-part.json](https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json) | `f42be4a` |
+| **[audit-agent-rs](https://github.com/hunterlaidlawwork/audit-agent-rs)** | repo and stack audit CLI | Catches the things cargo test does not prove before a repo or the stack ships. | https://github.com/hunterlaidlawwork/audit-agent-rs | [stack-part.json](https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json) | `b799468` |
+| **[powerkit-android](https://github.com/hunterlaidlawwork/powerkit-android)** | one-click hub and Android app | Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only. | https://github.com/hunterlaidlawwork/powerkit-android | [stack-part.json](https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json) | `91d8d38` |
+| **[bot-avatars-rs](https://github.com/hunterlaidlawwork/bot-avatars-rs)** | procedural avatar generator (pending) | Ink-style procedural PNG bot avatars, AI prompt templates and Hermes profile install; repo not published yet, so it is not a submodule. | https://github.com/hunterlaidlawwork/bot-avatars-rs | — | `—` |
+<!-- STACK:AUTO:END parts -->
+
+`bot-avatars-rs` is listed in `stack.json` with `"status": "pending"` until its
+repo is published; `install.sh` and `stack-sync` skip pending entries cleanly.
+
+## Why this stack is better
+
+[POSITIONING.md](POSITIONING.md) is the canonical build paradigm that
+`stack-sync apply` injects into every part README as a generated `STACK:AUTO`
+block. Short version: Rust only, one stack with independent parts, manifest is
+truth, abstain-first local models, and docs that cite evidence.
+
+## How it works together
+
+**[HOW-IT-WORKS.md](HOW-IT-WORKS.md)** is the end-to-end system map: every link
+between Hermes Desktop (Electron), the official mobile app, the web dashboard
+and the Hermes gateway, profiles, SOUL, skills, each stack part, every data
+flow, the port/file/config/owner table, the CLI/HTTP/plugin contract table,
+failure modes and verification commands, and a fact-check ledger citing code
+or real command output. Unverified points are marked `to verify`.
+
+```sh
+Hermes Desktop (Electron) ─┐
+Official mobile app ───────┤→ Hermes gateway ─ profiles / SOUL / skills / plugins
+Web dashboard ─────────────┘        │
+                                    ├─ hermes-powerkit CLI + egui (setup, doctor, tokens, stack-status)
+                                    ├─ powerkit-hub :8788 (12 fixed argv actions) ─ powerkit-android app
+                                    ├─ lobby-hub :8790 ─ lobby group ask ─ lobby board :8787
+                                    ├─ littlebit packs / compound / distill / multi seats :8081+
+                                    ├─ free-council :37905 (unit) + daily timer / Signal nudge
+                                    ├─ researcher-loop timer 07:45 ─ digests + datasets ─ teach
+                                    ├─ audit-agent scan / stack / taste
+                                    └─ bot-avatars (pending repo)
+```
+
+## How the parts stay separate
+
+- Each part keeps its own repo, history, releases, LICENSE and `install.sh`.
+  The stack repo only pins a commit per live part in `.gitmodules` and
+  `stack.json` (`submodule_sha`).
+- **No code is copied between parts.** Shared contracts live in `stack.json`
+  and `HOW-IT-WORKS.md`.
+- **Bump a pointer after a part commit:**
+
+  ```sh
+  cd hermes-stack
+  git -C <part> fetch origin main && git -C <part> checkout origin/main
+  # set the part's "submodule_sha" in stack.json to the new HEAD
+  git add <part> stack.json
+  stack-sync apply      # refresh generated README blocks and the parts table
+  stack-sync check      # manifest, submodule SHAs vs pushed HEAD, docs, markers
+  git commit -m "stack: bump <part>"
+  git push origin main
+  ```
+
+- `./scripts/pull.sh --remote` moves every submodule to latest `main`; review
+  and commit the pointer bumps. `./scripts/pull.sh` keeps pinned commits.
+- **New part:** follow the checklist in
+  [docs/CONSOLIDATION.md](docs/CONSOLIDATION.md) and run
+  `./scripts/add-part.sh <name> <git-url>`. It adds the submodule, writes a
+  manifest stub and prints the remaining steps.
+- **Live sync:** `stack-sync check` exits non-zero on drift; `stack-sync apply`
+  rewrites generated blocks; `stack-sync watch --interval 60` runs both on a
+  loop. The systemd user timer `hermes-stack-sync.timer` runs
+  `stack-sync apply --quiet && stack-sync check --quiet` every 5 minutes, and
+  CI job `stack-sync check` runs the same check on push/PR.
+
+## Layout
+
+```
+hermes-stack/
+├── stack.json          machine-readable manifest: parts, order, contract, self-descriptions
+├── POSITIONING.md      canonical why-better / build paradigm excerpt
+├── HOW-IT-WORKS.md     system map, flows, ports/files, contracts, failure modes, evidence
+├── stack-part.json     this repo's own self-description
+├── Cargo.toml          stack-sync (Rust): check | apply | watch
+├── install.sh          init submodules, build stack-sync, hand off to powerkit installer
+├── scripts/            add-part.sh (submodule + manifest stub), pull.sh (submodules)
+├── docs/CONSOLIDATION.md   new-part checklist + pointer bumps + live-update loop
+├── deploy/systemd/user/    hermes-stack-sync.{service,timer}
+├── .github/workflows/      stack-sync check CI job
+├── ARCHITECTURE.md  CONTRIBUTING.md  SECURITY.md  CHANGELOG.md  LICENSE
+└── hermes-powerkit/ littlebit-hermes-rs/ lobby-multiplayer-rs/ lobby-hub-rs/
+    free-council-rs/ hermes-tui-rs/ researcher-loop-rs/ audit-agent-rs/
+    powerkit-android/                    (git submodules, one folder per part)
+```
+
+## Docs
+
+- [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — full system map and fact-check ledger
+- [POSITIONING.md](POSITIONING.md) — why this stack is better
+- [ARCHITECTURE.md](ARCHITECTURE.md) — short structure
+- [docs/CONSOLIDATION.md](docs/CONSOLIDATION.md) — new-part checklist
+- [CONTRIBUTING.md](CONTRIBUTING.md) · [SECURITY.md](SECURITY.md) · [CHANGELOG.md](CHANGELOG.md)
+
+## Credits
+
+Presentation inspired by [@noname-tools/noname](https://github.com/noname-tools/noname). Not affiliated.

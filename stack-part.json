@@ -1,0 +1,21 @@
+{
+  "schema": 1,
+  "name": "hermes-stack",
+  "tagline": "One clone, every part — separate repos, visible folders",
+  "what_it_is": "Umbrella repo that consolidates the live Hermes stack parts as git submodules in visible folders, with a machine-readable stack.json manifest, a system map in HOW-IT-WORKS.md, a canonical positioning excerpt, and stack-sync to check drift and keep every part's generated stack block live.",
+  "why_it_exists": "Gives one clone, one installer and one source of truth for parts that stay independent Rust repos, so the stack explains itself and updates together.",
+  "who_uses_it": ["people cloning or installing the whole stack", "maintainers of any stack part", "CI and the hermes-stack-sync timer"],
+  "inputs": ["stack.json manifest", "POSITIONING.md excerpt", "HOW-IT-WORKS.md", "per-part stack-part.json files", "part submodule commits"],
+  "outputs": ["checked-out part folders", "generated STACK:AUTO blocks in every part README", "drift report from stack-sync check", "one install entrypoint install.sh"],
+  "interfaces": {
+    "cli": ["stack-sync check", "stack-sync apply", "stack-sync watch --interval 60", "./install.sh", "./scripts/add-part.sh NAME URL", "./scripts/pull.sh"],
+    "http": [],
+    "plugins": ["systemd user timer hermes-stack-sync.timer", "CI workflow .github/workflows/stack-sync.yml"]
+  },
+  "health_check": "cargo run --quiet -- check && sh -n install.sh",
+  "install": "./install.sh",
+  "depends_on": ["hermes-powerkit", "littlebit-hermes-rs", "lobby-multiplayer-rs", "lobby-hub-rs", "free-council-rs", "hermes-tui-rs", "researcher-loop-rs", "audit-agent-rs", "powerkit-android"],
+  "used_by": ["hermes-powerkit", "littlebit-hermes-rs", "lobby-multiplayer-rs", "lobby-hub-rs", "free-council-rs", "hermes-tui-rs", "researcher-loop-rs", "audit-agent-rs", "powerkit-android"],
+  "license": "MIT",
+  "repo": "https://github.com/hunterlaidlawwork/hermes-stack"
+}

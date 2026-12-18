@@ -1,0 +1,36 @@
+[submodule "hermes-powerkit"]
+	path = hermes-powerkit
+	url = https://github.com/hunterlaidlawwork/hermes-powerkit.git
+	branch = main
+[submodule "littlebit-hermes-rs"]
+	path = littlebit-hermes-rs
+	url = https://github.com/hunterlaidlawwork/littlebit-hermes-rs.git
+	branch = main
+[submodule "lobby-multiplayer-rs"]
+	path = lobby-multiplayer-rs
+	url = https://github.com/hunterlaidlawwork/lobby-multiplayer-rs.git
+	branch = main
+[submodule "lobby-hub-rs"]
+	path = lobby-hub-rs
+	url = https://github.com/hunterlaidlawwork/lobby-hub-rs.git
+	branch = main
+[submodule "free-council-rs"]
+	path = free-council-rs
+	url = https://github.com/hunterlaidlawwork/free-council-rs.git
+	branch = main
+[submodule "hermes-tui-rs"]
+	path = hermes-tui-rs
+	url = https://github.com/hunterlaidlawwork/hermes-tui-rs.git
+	branch = main
+[submodule "researcher-loop-rs"]
+	path = researcher-loop-rs
+	url = https://github.com/hunterlaidlawwork/researcher-loop-rs.git
+	branch = main
+[submodule "audit-agent-rs"]
+	path = audit-agent-rs
+	url = https://github.com/hunterlaidlawwork/audit-agent-rs.git
+	branch = main
+[submodule "powerkit-android"]
+	path = powerkit-android
+	url = https://github.com/hunterlaidlawwork/powerkit-android.git
+	branch = main

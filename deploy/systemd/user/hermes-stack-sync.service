@@ -1,0 +1,10 @@
+[Unit]
+Description=hermes-stack sync: apply generated stack blocks and check drift
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+WorkingDirectory=%h/hermes-stack
+Environment=HERMES_STACK_ROOT=%h/hermes-stack
+ExecStart=/bin/sh -c '%h/.local/bin/stack-sync apply --quiet && %h/.local/bin/stack-sync check --quiet'

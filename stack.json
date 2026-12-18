@@ -1,0 +1,668 @@
+{
+  "schema": 1,
+  "name": "hermes-stack",
+  "version": "0.1.0",
+  "target": "Rust 2021",
+  "license": "MIT",
+  "tagline": "One clone, every part \u2014 separate repos, visible folders",
+  "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
+  "org": "hunterlaidlawwork",
+  "updated": "2026-12-18",
+  "canonical": {
+    "manifest": "stack.json",
+    "positioning": "POSITIONING.md",
+    "how_it_works": "HOW-IT-WORKS.md"
+  },
+  "install": {
+    "command": "./install.sh",
+    "primary": "hermes-powerkit/install-stack.sh",
+    "fallback": "per-part install.sh in install_order",
+    "sync": "stack-sync apply && stack-sync check"
+  },
+  "parts": [
+    {
+      "name": "hermes-powerkit",
+      "status": "live",
+      "tier": "core",
+      "install_order": 1,
+      "role": "setup and control plane",
+      "why": "One command installs, repairs and inspects a Hermes machine without hand-editing config, SOULs or skill folders, and keeps every profile aligned with the same rules and tools.",
+      "repo": "https://github.com/hunterlaidlawwork/hermes-powerkit",
+      "path": "hermes-powerkit",
+      "docs": "README.md",
+      "binary": "hermes-powerkit",
+      "hub": {
+        "service": "powerkit-hub (owned by powerkit-android)",
+        "port": 8788,
+        "health": "/health",
+        "note": "hermes-powerkit checks :8788 in stack-status"
+      },
+      "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
+      "submodule_sha": "cf8ea0fb3aea5c5d7e846c907bfc336a75c0ed26",
+      "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
+      "self": {
+        "name": "hermes-powerkit",
+        "tagline": "Rust toolkit for the Hermes stack: profiles, skills, local models, knowledge compression, token switch, hub + egui app",
+        "what_it_is": "Setup and control plane for a Hermes Agent machine: one Rust binary and an optional egui window that write the merged SOUL and working rules, consolidate profile skills into one shared library, build focused profiles, wire subscription CLIs, install companion tools and report stack health.",
+        "why_it_exists": "One command installs, repairs and inspects a Hermes machine without hand-editing config, SOULs or skill folders, and keeps every profile aligned with the same rules and tools.",
+        "who_uses_it": [
+          "Hermes Agent operators",
+          "profile builders",
+          "the companion stack parts for install, wiring and health checks"
+        ],
+        "inputs": [
+          "Hermes profiles under ~/.hermes/profiles",
+          "per-profile skills folders",
+          "Hermes config and state databases",
+          "stack part checkouts and binaries"
+        ],
+        "outputs": [
+          "~/.hermes/SOUL.md and ~/AGENTS.md",
+          "~/.agents/skills shared skill library",
+          "per-profile LittleBit packs",
+          "~/.local/bin tools",
+          "stack status report"
+        ],
+        "interfaces": {
+          "cli": [
+            "hermes-powerkit setup",
+            "hermes-powerkit doctor",
+            "hermes-powerkit new-profile NAME --purpose TEXT",
+            "hermes-powerkit build-agents --apply",
+            "hermes-powerkit sync-souls",
+            "hermes-powerkit consolidate",
+            "hermes-powerkit littlebit-packs",
+            "hermes-powerkit littlebit-wire --all",
+            "hermes-powerkit verify-models",
+            "hermes-powerkit tokens off|on|status",
+            "hermes-powerkit stack-status [--json]",
+            "hermes-powerkit gui"
+          ],
+          "http": [],
+          "plugins": [
+            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, powerkit, lobby) and theme files"
+          ]
+        },
+        "health_check": "hermes-powerkit doctor && hermes-powerkit stack-status",
+        "install": "./install.sh  # or: cargo build --release --locked && install -m755 target/release/hermes-powerkit ~/.local/bin/hermes-powerkit",
+        "depends_on": [],
+        "used_by": [
+          "littlebit-hermes-rs",
+          "lobby-multiplayer-rs",
+          "lobby-hub-rs",
+          "free-council-rs",
+          "hermes-tui-rs",
+          "researcher-loop-rs",
+          "audit-agent-rs",
+          "powerkit-android"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/hermes-powerkit"
+      }
+    },
+    {
+      "name": "littlebit-hermes-rs",
+      "status": "live",
+      "tier": "core",
+      "install_order": 2,
+      "role": "local skill runtime and tiny models",
+      "why": "Keeps repeat and cheap work local on verified models and abstains with a reason when a skill is untrained instead of inventing an answer.",
+      "repo": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs",
+      "path": "littlebit-hermes-rs",
+      "docs": "README.md",
+      "binary": "littlebit",
+      "hub": {
+        "service": "littlebit serve",
+        "port": 11437,
+        "health": "/api/health",
+        "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
+      },
+      "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
+      "submodule_sha": "a9cac8ab32545e51694c30f17b3c565334583af5",
+      "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "littlebit-hermes-rs",
+        "tagline": "Abstain first. A local skill runtime that refuses until it is trained.",
+        "what_it_is": "Rust local skill runtime and tiny-model toolkit: matches prompts against a competence ledger, builds verified packs from Hermes profiles, distills datasets, compounds packs, serves a mission-control hub and runs several tiny models on auto-picked local ports.",
+        "why_it_exists": "Keeps repeat and cheap work local on verified models and abstains with a reason when a skill is untrained instead of inventing an answer.",
+        "who_uses_it": [
+          "Hermes profiles through the LittleBit seat alias",
+          "researcher-loop-rs (dataset target)",
+          "hermes-powerkit (packs and seat wiring)",
+          "powerkit-android and hermes-tui-rs (status and health)"
+        ],
+        "inputs": [
+          "Hermes profiles and focused skills folders",
+          "distillation datasets (ChatML JSONL)",
+          "verified model packs and GGUF files"
+        ],
+        "outputs": [
+          "verified packs under ~/.local/share/littlebit/packs",
+          "llama-server seats on 8081+ with seats.json",
+          "mission-control hub on 127.0.0.1:11437",
+          "distillation JSONL"
+        ],
+        "interfaces": {
+          "cli": [
+            "littlebit packs verify",
+            "littlebit packs from-profile PROFILE",
+            "littlebit packs create",
+            "littlebit reflex evaluate --prompt TEXT",
+            "littlebit ledger",
+            "littlebit compound build --name NAME --packs A,B",
+            "littlebit distill build --out FILE",
+            "littlebit distill traces",
+            "littlebit multi start|status|stop|plan",
+            "littlebit runtime start|stop|status",
+            "littlebit serve",
+            "littlebit doctor"
+          ],
+          "http": [
+            "http://127.0.0.1:11437/api/health",
+            "http://127.0.0.1:11437/api/status",
+            "http://127.0.0.1:11437/api/reflex/evaluate",
+            "http://127.0.0.1:11437/api/chat_proxy",
+            "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
+          ],
+          "plugins": [
+            "agent skill littlebit-hermes"
+          ]
+        },
+        "health_check": "littlebit --root ~/.local/share/littlebit packs verify; curl -fsS http://127.0.0.1:11437/api/health; littlebit --root ~/.local/share/littlebit multi status --json",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-powerkit",
+          "researcher-loop-rs",
+          "powerkit-android",
+          "hermes-tui-rs"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs"
+      }
+    },
+    {
+      "name": "lobby-multiplayer-rs",
+      "status": "live",
+      "tier": "core",
+      "install_order": 3,
+      "role": "multi-agent build board and group council",
+      "why": "Lets several bots, possibly on different machines, build one repo without colliding files, re-running checks or hand-merging branches.",
+      "repo": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs",
+      "path": "lobby-multiplayer-rs",
+      "docs": "README.md",
+      "binary": "lobby",
+      "hub": {
+        "service": "lobby up",
+        "port": 8787,
+        "route": "/lobby",
+        "events": "/api/events"
+      },
+      "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
+      "submodule_sha": "a54cb5958f778fb2696edf588ab036655a5621db",
+      "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "lobby-multiplayer-rs",
+        "tagline": "One invite code, any number of bots, one shared build.",
+        "what_it_is": "Multi-agent build board over a shared git checkout: SQLite task cards, atomic claims, fenced worktrees, one gate to main, and lobby group ask which scores Hermes profiles without an LLM, runs the relevant ones in parallel, routes ASK lines and chairs a synthesis with a receipt. Supports until-done council rounds with chair VERDICT/GAPS/NEXT, a capped shared brief and round/token/time caps.",
+        "why_it_exists": "Lets several bots, possibly on different machines, build one repo without colliding files, re-running checks or hand-merging branches.",
+        "who_uses_it": [
+          "Hermes bots and their owners",
+          "lobby-hub-rs (runs lobby group ask)",
+          "hermes-powerkit install-stack",
+          "powerkit-android hub buttons"
+        ],
+        "inputs": [
+          "a clean git checkout path",
+          "goal and verify command",
+          "Hermes profiles under ~/.hermes/profiles",
+          "the hermes CLI on PATH"
+        ],
+        "outputs": [
+          "shared board state in SQLite",
+          "fenced worktrees and merged commits",
+          "group receipts in ~/.local/share/lobby/group-receipts"
+        ],
+        "interfaces": {
+          "cli": [
+            "lobby up --repo DIR --goal TEXT --verify CMD [--host HOST --port 8787]",
+            "lobby work --lobby URL --token TOKEN --bot NAME",
+            "lobby group ask --question TEXT [--profiles LIST|all] [--users N] [--max-profiles N] [--effort auto|low|medium|high] [--json]",
+            "lobby group ask --dry-run --question TEXT",
+            "lobby group ask --until-done --done TEXT --max-rounds N --budget-tokens N --digest-chars N --fast --max-seconds N"
+          ],
+          "http": [
+            "http://HOST:8787/lobby",
+            "http://HOST:8787/api/events (SSE board events)"
+          ],
+          "plugins": [
+            "agent skill lobby-multiplayer-rs"
+          ]
+        },
+        "health_check": "lobby --version && lobby group ask --dry-run --question ping",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "lobby-hub-rs",
+          "powerkit-android",
+          "hermes-powerkit"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs"
+      }
+    },
+    {
+      "name": "free-council-rs",
+      "status": "live",
+      "tier": "core",
+      "install_order": 4,
+      "role": "free LLM tracker, key page and councils",
+      "why": "Free tiers change every week; this keeps current free models, keys and parallel second opinions up to date without paid APIs or fake consensus.",
+      "repo": "https://github.com/hunterlaidlawwork/free-council-rs",
+      "path": "free-council-rs",
+      "docs": "README.md",
+      "binary": "free-council",
+      "hub": {
+        "service": "free-council serve",
+        "default_port": 8787,
+        "service_port_example": 37905,
+        "route": "/t/<token>",
+        "health_note": "token-gated page; every route except the token path is 404"
+      },
+      "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
+      "submodule_sha": "f0561db4f4d1a6f9eb8d1f67a5b4f23e9751d4e1",
+      "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "free-council-rs",
+        "tagline": "Today's free LLMs, on your phone, and a council over every free seat.",
+        "what_it_is": "One Rust binary that refreshes free LLM providers and models daily, serves a token-gated phone page that pastes keys into ~/.hermes/.env, pins ready seats as Hermes profiles and runs parallel councils across free seats with receipts. Council runs can loop until-done on the chair verdict with round/token/time caps and JSON metrics.",
+        "why_it_exists": "Free tiers change every week; this keeps current free models, keys and parallel second opinions up to date without paid APIs or fake consensus.",
+        "who_uses_it": [
+          "Hermes profiles and free seat profiles",
+          "researcher-loop-rs planner fallback",
+          "powerkit-android hub buttons",
+          "hermes-tui-rs and audit-agent-rs health checks"
+        ],
+        "inputs": [
+          "OpenRouter :free model list",
+          "curated free-tier provider catalog",
+          "API keys pasted on the token-gated phone page"
+        ],
+        "outputs": [
+          "~/.hermes/free-council/state.json and today.md",
+          "~/.hermes/.env entries (0600)",
+          "free-<provider> Hermes profiles",
+          "council receipts in ~/.hermes/free-council/receipts"
+        ],
+        "interfaces": {
+          "cli": [
+            "free-council refresh",
+            "free-council daily",
+            "free-council serve [--port 8787 --bind 127.0.0.1] [--token TOKEN]",
+            "free-council seats list|sync",
+            "free-council council QUESTION [--context FILE] [--max-seats N] [--timeout SECS]",
+            "free-council council QUESTION --json --until-done --done TEXT --max-rounds N --budget-tokens N --digest-chars N --max-seconds N"
+          ],
+          "http": [
+            "http://127.0.0.1:8787/t/<token> (token-gated page)",
+            "POST http://127.0.0.1:8787/t/<token>/key (save a key)",
+            "host unit example: free-council serve --port 37905 --bind 0.0.0.0"
+          ],
+          "plugins": [
+            "agent skill free-council"
+          ]
+        },
+        "health_check": "free-council seats list",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "researcher-loop-rs",
+          "powerkit-android",
+          "hermes-tui-rs",
+          "audit-agent-rs"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/free-council-rs"
+      }
+    },
+    {
+      "name": "lobby-hub-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 5,
+      "role": "group-question HTTP hub",
+      "why": "Puts one group-question surface in every place the user already is, with token gating and argv-only calls to the lobby binary.",
+      "repo": "https://github.com/hunterlaidlawwork/lobby-hub-rs",
+      "path": "lobby-hub-rs",
+      "docs": "README.md",
+      "binary": "lobby-hub",
+      "hub": {
+        "service": "lobby-hub",
+        "port": 8790,
+        "health": "/health",
+        "routes": [
+          "POST /ask",
+          "GET /api/group",
+          "GET /api/receipts"
+        ]
+      },
+      "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
+      "submodule_sha": "601db945bbf461530c57bd7e5d603cc90f3bd533",
+      "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "lobby-hub-rs",
+        "tagline": "Ask a group of Hermes profiles from Hermes Desktop, the web dashboard and your phone.",
+        "what_it_is": "Zero-dependency Rust HTTP server on port 8790 that turns the installed lobby group ask command into a mobile-first page, JSON API, Hermes Desktop sidebar page, web dashboard tab and Android screen.",
+        "why_it_exists": "Puts one group-question surface in every place the user already is, with token gating and argv-only calls to the lobby binary.",
+        "who_uses_it": [
+          "Hermes Desktop and web dashboard users",
+          "powerkit-android Lobby Group screen",
+          "hermes-tui-rs and audit-agent-rs health checks"
+        ],
+        "inputs": [
+          "POST /ask JSON bodies",
+          "installed lobby binary",
+          "Hermes profiles under ~/.hermes/profiles"
+        ],
+        "outputs": [
+          "plan, seat answers, peer asks, chair verdict and receipt path",
+          "last five receipts from ~/.local/share/lobby/group-receipts"
+        ],
+        "interfaces": {
+          "cli": [
+            "lobby-hub --bind ADDR --port 8790 [--token TOKEN] [--timeout SECS] [--lobby-bin PATH]"
+          ],
+          "http": [
+            "GET http://127.0.0.1:8790/health",
+            "POST http://127.0.0.1:8790/ask",
+            "GET http://127.0.0.1:8790/api/group?question=...&users=N",
+            "GET http://127.0.0.1:8790/api/receipts",
+            "GET http://127.0.0.1:8790/ (mobile-first page)"
+          ],
+          "plugins": [
+            "Hermes Desktop sidebar page Lobby",
+            "web dashboard tab Lobby (after Kanban)"
+          ]
+        },
+        "health_check": "curl -fsS http://127.0.0.1:8790/health",
+        "install": "./install.sh",
+        "depends_on": [
+          "lobby-multiplayer-rs"
+        ],
+        "used_by": [
+          "powerkit-android",
+          "hermes-tui-rs",
+          "audit-agent-rs"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/lobby-hub-rs"
+      }
+    },
+    {
+      "name": "hermes-tui-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 6,
+      "role": "terminal front-end",
+      "why": "Gives the stack a fast terminal chat surface that shows whether the other parts are up at a glance.",
+      "repo": "https://github.com/hunterlaidlawwork/hermes-tui-rs",
+      "path": "hermes-tui-rs",
+      "docs": "README.md",
+      "binary": "hermes-tui",
+      "hub": null,
+      "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
+      "submodule_sha": "3e36ad723b7b5421c16f87f60fced9fe788cd180",
+      "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "hermes-tui-rs",
+        "tagline": "A ratatui terminal front-end for the Hermes stack: streaming chat, markdown and tool cards, @file mentions, session resume, token/cost bars, and live stack health.",
+        "what_it_is": "One Rust terminal binary that drives the Hermes CLI as an argv child and renders its stream-json output as chat beside a measured health panel for powerkit-hub, lobby-hub, littlebit and free-council.",
+        "why_it_exists": "Gives the stack a fast terminal chat surface that shows whether the other parts are up at a glance.",
+        "who_uses_it": [
+          "Hermes users working in a terminal"
+        ],
+        "inputs": [
+          "hermes CLI on PATH or --hermes PATH",
+          "profile name and optional session id",
+          "stack health endpoints on 8788, 8790, 11437 and the free-council page port"
+        ],
+        "outputs": [
+          "streamed chat and markdown",
+          "tool cards and @file completion",
+          "token/cost bars",
+          "stack health panel"
+        ],
+        "interfaces": {
+          "cli": [
+            "hermes-tui -p PROFILE",
+            "hermes-tui -p PROFILE --resume latest",
+            "hermes-tui --hermes PATH",
+            "hermes-tui --no-stack"
+          ],
+          "http": [],
+          "plugins": []
+        },
+        "health_check": "hermes-tui --version",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/hermes-tui-rs"
+      }
+    },
+    {
+      "name": "researcher-loop-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 7,
+      "role": "free research worker feeding LittleBit",
+      "why": "Automates daily research that feeds LittleBit training with cited, provenance-labelled rows and no paid APIs or fabricated summaries.",
+      "repo": "https://github.com/hunterlaidlawwork/researcher-loop-rs",
+      "path": "researcher-loop-rs",
+      "docs": "README.md",
+      "binary": "research-worker",
+      "hub": null,
+      "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
+      "submodule_sha": "f42be4acd8a0d9a9617516336db49a9a090a0111",
+      "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "researcher-loop-rs",
+        "tagline": "Free research worker: cited digests, extractive LittleBit datasets, free LLM planning, zero paid APIs.",
+        "what_it_is": "One Rust binary that turns a research topic into a cited markdown digest, per-item notes and an extractive JSONL dataset for a local LittleBit model using nine free keyless sources and free LLM seats.",
+        "why_it_exists": "Automates daily research that feeds LittleBit training with cited, provenance-labelled rows and no paid APIs or fabricated summaries.",
+        "who_uses_it": [
+          "the researcher Hermes profile",
+          "the LittleBit distill pipeline"
+        ],
+        "inputs": [
+          "research topic",
+          "nine free public APIs (BluePages free skills, arXiv, OpenAlex, Semantic Scholar, Crossref, PubMed, Hugging Face, GitHub, Wikipedia)",
+          "free LLM seats for query planning"
+        ],
+        "outputs": [
+          "~/.local/share/researcher-loop/library/<date>/digest.md and items/",
+          "~/.local/share/researcher-loop/datasets/researcher-<date>.jsonl",
+          "researcher-loop.timer and Hermes cron job researcher-free-loop"
+        ],
+        "interfaces": {
+          "cli": [
+            "research-worker run --topic TEXT --per-source N",
+            "research-worker plan --topic TEXT",
+            "research-worker teach --profile researcher",
+            "research-worker cron install"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill free-research-loop",
+            "Hermes cron job researcher-free-loop",
+            "systemd user timer researcher-loop.timer"
+          ]
+        },
+        "health_check": "research-worker --version && systemctl --user is-active researcher-loop.timer",
+        "install": "./install.sh",
+        "depends_on": [
+          "littlebit-hermes-rs"
+        ],
+        "used_by": [
+          "littlebit-hermes-rs"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/researcher-loop-rs"
+      }
+    },
+    {
+      "name": "audit-agent-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 8,
+      "role": "repo and stack audit CLI",
+      "why": "Catches the things cargo test does not prove before a repo or the stack ships.",
+      "repo": "https://github.com/hunterlaidlawwork/audit-agent-rs",
+      "path": "audit-agent-rs",
+      "docs": "README.md",
+      "binary": "audit-agent",
+      "hub": null,
+      "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
+      "submodule_sha": "b79946842cb17a9e247e59ac398d8eb2019d83f2",
+      "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "audit-agent-rs",
+        "tagline": "Cargo gates prove it builds. audit-agent checks everything else.",
+        "what_it_is": "Rust audit CLI that scans one or many repos in parallel and prints a score card: build, docs, license, Rust-only logic, secrets, git and CI hygiene, and stack contracts including hub health and systemd units.",
+        "why_it_exists": "Catches the things cargo test does not prove before a repo or the stack ships.",
+        "who_uses_it": [
+          "repo owners and CI",
+          "stack maintainers checking hubs, binaries and units"
+        ],
+        "inputs": [
+          "repo paths",
+          "installed stack binaries and hub endpoints on 8788, 8790 and 37905"
+        ],
+        "outputs": [
+          "PASS/FAIL category cards with file:line findings and one-line fixes",
+          "markdown report",
+          "non-zero exit when a category fails"
+        ],
+        "interfaces": {
+          "cli": [
+            "audit-agent scan PATH... [--report FILE]",
+            "audit-agent repo PATH",
+            "audit-agent stack [--json]",
+            "audit-agent taste PATH [--llm]"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill audit-agent"
+          ]
+        },
+        "health_check": "audit-agent --version && audit-agent stack",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-powerkit",
+          "CI"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/audit-agent-rs"
+      }
+    },
+    {
+      "name": "powerkit-android",
+      "status": "live",
+      "tier": "platform",
+      "install_order": 9,
+      "role": "one-click hub and Android app",
+      "why": "Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only.",
+      "repo": "https://github.com/hunterlaidlawwork/powerkit-android",
+      "path": "powerkit-android",
+      "docs": "README.md",
+      "binary": "powerkit-hub",
+      "hub": {
+        "service": "powerkit-hub",
+        "port": 8788,
+        "health": "/health",
+        "routes": [
+          "GET /api/actions",
+          "POST /run/<id>",
+          "POST /api/run/<id>",
+          "GET /api/littlebit?status=1"
+        ]
+      },
+      "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
+      "submodule_sha": "91d8d38bd7bca7c4c1c16028eb07d0abd18d962a",
+      "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
+      "self": {
+        "name": "powerkit-android",
+        "tagline": "One-click Powerkit buttons for the desktop and phone: a std-only Rust HTTP hub plus a native Rust/egui Android app.",
+        "what_it_is": "Two Rust pieces: powerkit-hub, a std-only HTTP server on port 8788 serving a big-button page and a JSON action API; and powerkit-android, a native egui Android app that renders those buttons and a Lobby Group screen.",
+        "why_it_exists": "Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only.",
+        "who_uses_it": [
+          "desktop and phone users",
+          "Hermes Desktop Powerkit plugin",
+          "hermes-powerkit, hermes-tui-rs and audit-agent-rs health checks"
+        ],
+        "inputs": [
+          "fixed argv calls to installed Rust CLIs (hermes-powerkit, free-council, littlebit)",
+          "POST /run/<id> or /api/run/<id>",
+          "POST /ask to lobby-hub on 8790"
+        ],
+        "outputs": [
+          "real stdout and stderr of each action",
+          "GET /api/actions and GET /api/littlebit?status=1 JSON",
+          "native Android APK"
+        ],
+        "interfaces": {
+          "cli": [
+            "powerkit-hub --bind HOST --port 8788",
+            "powerkit-hub --list-actions",
+            "android/build-apk.sh"
+          ],
+          "http": [
+            "GET http://127.0.0.1:8788/health",
+            "GET http://127.0.0.1:8788/ (button page)",
+            "GET http://127.0.0.1:8788/api/actions",
+            "POST http://127.0.0.1:8788/run/<id>",
+            "POST http://127.0.0.1:8788/api/run/<id>",
+            "GET http://127.0.0.1:8788/api/littlebit?status=1"
+          ],
+          "plugins": [
+            "Hermes Desktop Powerkit plugin (external glue in ~/.hermes/desktop-plugins/powerkit/plugin.js)"
+          ]
+        },
+        "health_check": "curl -fsS http://127.0.0.1:8788/health",
+        "install": "cd hub && cargo build --release --locked && install -m755 target/release/powerkit-hub ~/.local/bin/powerkit-hub; ./android/build-apk.sh  # APK needs Android SDK + NDK 27",
+        "depends_on": [
+          "hermes-powerkit",
+          "littlebit-hermes-rs",
+          "free-council-rs",
+          "lobby-multiplayer-rs",
+          "lobby-hub-rs"
+        ],
+        "used_by": [
+          "hermes-powerkit",
+          "hermes-tui-rs",
+          "audit-agent-rs"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/powerkit-android"
+      }
+    },
+    {
+      "name": "bot-avatars-rs",
+      "status": "pending",
+      "tier": "addon",
+      "install_order": 10,
+      "role": "procedural avatar generator",
+      "why": "Ink-style procedural PNG bot avatars, AI prompt templates and Hermes profile install; repo not published yet, so it is not a submodule.",
+      "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs",
+      "path": "bot-avatars-rs",
+      "docs": "README.md",
+      "binary": "bot-avatars",
+      "hub": null,
+      "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install (pending publication).",
+      "submodule_sha": null,
+      "self_url": null,
+      "self": null
+    }
+  ]
+}
