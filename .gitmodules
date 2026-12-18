@@ -57,3 +57,7 @@
 	path = claude-code-rs
 	url = git@github.com:hunterlaidlawwork/claude-code-rs.git
 	branch = main
+[submodule "imgrid-rs"]
+	path = imgrid-rs
+	url = git@github.com:hunterlaidlawwork/imgrid-rs.git
+	branch = main

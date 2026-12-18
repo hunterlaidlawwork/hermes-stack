@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "7bd8dbe74006bcca17d091a1c80f56910d1dd183",
+      "submodule_sha": "4cef72ab84b2aab426138f3cddb8fbfc24aaf599",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -118,7 +118,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "2ad359b896b06c21e27b813fa6d4aacc33def9f1",
+      "submodule_sha": "218b94ee423d6b730314004f0bc51adf7e848fda",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -199,7 +199,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "be281a800e9a1d9090adf453f70c8881929bb418",
+      "submodule_sha": "6b8f61b8283d38a99511d4f323faf7ade44514a2",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -270,7 +270,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "f8539684c7e0adec033fc6ccd1f6fb3f21697b11",
+      "submodule_sha": "f45ea07abdb3141acdc5a4f7cf998a875c3312e1",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "c8c811c3972ca4cd35ddc3f867479b59c8639c6d",
+      "submodule_sha": "d9946d907925016d3ba2e3a2ee52a2d0e8c8eb96",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -411,7 +411,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "c8d496e9676c24451665901ed60b5e5862f883da",
+      "submodule_sha": "230ba4b6a531678a06cac9663fff81425081136b",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -463,7 +463,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "1101c1707d3cbf413d002dd7e64894bf7d7a0516",
+      "submodule_sha": "42539303d347bb89894949484b023dbb4fbd463d",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -523,7 +523,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "68626bdfd1b37e630ae1017fe4a72eb52ff71729",
+      "submodule_sha": "ecf3d0e5090082710ac0d499a6b72d3e4e107aef",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -589,7 +589,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "e463a9dbadc5af695c4603c21acc998f5144f558",
+      "submodule_sha": "4aa9ae3ba43a8e6631277a33aac72a8502d6429c",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -660,7 +660,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "ee64d238a303d7189ef58844d6b4bed29a325771",
+      "submodule_sha": "46236ad4e4e5576092ad76f5e38f79ca4ba63cdb",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -719,7 +719,7 @@
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + windows setup-gnu|cross|run-wine + linux vm list|create|run|check + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "5d7932a4d4753955be7e16c63e52c471d6b62e5f",
+      "submodule_sha": "2a342381b85d4c06e7b142c62d398b8841ef2b00",
       "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -782,7 +782,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "0ec88e10f5d5842792744a0f3d64bac96f8f432a",
+      "submodule_sha": "0591c4a2519fb5e733190dcd420736d92e6420ff",
       "self_url": "https://github.com/hunterlaidlawwork/claude-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -848,7 +848,7 @@
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "4ba852a48fbcfacdac400597eeb690706cb3b977",
+      "submodule_sha": "39aaf2e584cf62368f9bea450787870920d28f72",
       "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
@@ -914,7 +914,7 @@
         "note": "loopback only; token required on every route except /health"
       },
       "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
-      "submodule_sha": "7148129e623565aa626b433f152758e92a26c566",
+      "submodule_sha": "22f497342ba3da1d7808790ab53a9573b987db47",
       "self_url": "https://github.com/hunterlaidlawwork/host-exec-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -984,7 +984,7 @@
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "c93e301002ca7292e281d767e8b9f478f005cb1f",
+      "submodule_sha": "c68a32ec54a6be2f4ca57e5ca7e34883b7590972",
       "self_url": "https://github.com/hunterlaidlawwork/claude-code-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1041,6 +1041,79 @@
         ],
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/claude-code-rs"
+      }
+    },
+    {
+      "name": "imgrid-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 16,
+      "role": "image-grid cut/pack and text-to-PNG token savings CLI + skill",
+      "why": "One image generation can carry a grid of N tiles that are cut apart, and long text rendered to a PNG can be read by a vision model at image-token cost; imgrid packages both tricks with honest labelled estimates and a Hermes plugin/skill.",
+      "repo": "https://github.com/hunterlaidlawwork/imgrid-rs",
+      "path": "imgrid-rs",
+      "docs": "README.md",
+      "binary": "imgrid",
+      "hub": null,
+      "contract": "CLI cut|pack|prompt|text|savings (JSON reports; every token figure is a labelled estimate, not a measurement; no HTTP listener, no network); cut splits a grid sheet into tile-r{row}c{col}.png with per-tile border-colour trim; pack tiles images into one sheet; prompt prints a grid prompt; text renders text to PNG (bundled 5x7 bitmap font or TTF); savings estimates reading tokens, generations N->1 and text-vs-grid cost; Hermes plugin imgrid (/imgrid, hermes imgrid, GET /api/plugins/imgrid/status, POST cut|pack|prompt|text|savings; fixed argv); skill engineering/imgrid; IMGRID_BIN overrides the binary.",
+      "submodule_sha": "625266c2f2c3b303caa8b983ddf46ff09d09718e",
+      "self_url": "https://github.com/hunterlaidlawwork/imgrid-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "imgrid-rs",
+        "tagline": "Image grids and text-in-image token savings: cut a generated grid into tiles, pack tiles into a sheet, print grid prompts, render text to PNG.",
+        "what_it_is": "Rust CLI (`imgrid`) and Hermes plugin/skill for two token-saving tricks plus the tools around them. `imgrid cut sheet.png --cols N --rows M [--trim]` splits one generated grid image into N*M tiles named tile-r1c1.png ... with per-tile border-colour whitespace trim and a JSON report; `imgrid pack dir --cols N [--gutter] [--bg] [--labels]` is the inverse; `imgrid prompt --n N --cols C --subject ...` prints a ready grid-generation prompt (one image, N equal tiles, clean white gutters, same character consistent); `imgrid text file --out text.png` renders long text to a crisp high-contrast PNG (bundled 5x7 bitmap ASCII font or a TTF via ab_glyph) and prints a labelled estimate of text tokens vs image tokens; `imgrid savings --text TOKENS --tiles N` estimates reading tokens, generations and text-vs-grid cost. Every token figure is an estimate (4 chars/text token, 1500 px/image token), never a measurement. Hermes plugin adds /imgrid, `hermes imgrid`, GET /api/plugins/imgrid/status and POST cut/pack/prompt/text/savings with fixed argv.",
+        "why_it_exists": "Image models are cheaper per image when one generation contains a grid of N tiles that are then cut apart; and long text rendered into an image can be read by a vision model at image-token cost instead of text-token cost. imgrid packages both tricks with honest labelled estimates and documents when each one does not pay off (per-tile resolution, re-roll cost, short text losing, exact-quote/OCR limits).",
+        "who_uses_it": [
+          "Hermes profiles and the Rust Hermes app",
+          "anyone generating sprite sheets, avatars, icons or character variants with an image model",
+          "anyone sending long text to a vision model (including claude-code-rs `fable` / claude-fable-5-2 and other models) who wants to compare token cost"
+        ],
+        "inputs": [
+          "a grid sheet image (png/jpg) + cols/rows for `cut`",
+          "a directory of png/jpg images for `pack`",
+          "subject/style text for `prompt`",
+          "a text file or stdin for `text`",
+          "token and tile counts for `savings`",
+          "~/.hermes/plugins/imgrid/ and ~/.agents/skills/engineering/imgrid/SKILL.md (installed by install.sh); env override IMGRID_BIN"
+        ],
+        "outputs": [
+          "tile-r1c1.png ... image files + JSON/text report (sizes, positions, trimmed flags)",
+          "one packed sheet PNG/JPEG + JSON/text report",
+          "grid-generation prompt text (or JSON)",
+          "rendered text PNG + JSON/text estimate (chars, png_bytes, est_text_tokens, est_image_tokens, assumptions, note)",
+          "savings JSON/text (grid_sheet_tokens, separate_tile_tokens, generation_factor, text_vs_grid_ratio, cheaper)"
+        ],
+        "interfaces": {
+          "cli": [
+            "imgrid cut <sheet.png> --cols N --rows M [--out DIR] [--trim] [--tolerance N] [--pad N] [--json]",
+            "imgrid pack <dir> --cols N [--rows M] [--out sheet.png] [--gutter PX] [--bg HEX] [--labels] [--json]",
+            "imgrid prompt --n N --cols C --subject '...' [--style '...'] [--rows R] [--gutter PX] [--json]",
+            "imgrid text <file|-> --out text.png [--wrap COLS] [--size PX] [--font PATH] [--invert] [--margin PX] [--json]",
+            "imgrid savings --text TOKENS --tiles N [--tile-px PX] [--json]",
+            "hermes imgrid ... (plugin CLI command)"
+          ],
+          "http": [
+            "GET /api/plugins/imgrid/status",
+            "POST /api/plugins/imgrid/cut",
+            "POST /api/plugins/imgrid/pack",
+            "POST /api/plugins/imgrid/prompt",
+            "POST /api/plugins/imgrid/text",
+            "POST /api/plugins/imgrid/savings"
+          ],
+          "plugins": [
+            "Hermes plugin imgrid (~/.hermes/plugins/imgrid/): /imgrid slash command, hermes imgrid CLI command, dashboard routes",
+            "Hermes skill engineering/imgrid (~/.agents/skills/engineering/imgrid/SKILL.md)"
+          ]
+        },
+        "health_check": "imgrid --version && imgrid savings --text 900 --tiles 4",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-mobile"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/imgrid-rs"
       }
     }
   ]
