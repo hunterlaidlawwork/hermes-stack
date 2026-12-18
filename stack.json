@@ -5,8 +5,8 @@
   "target": "Rust 2021",
   "license": "MIT OR Apache-2.0",
   "tagline": "One clone, every part — separate repos, visible folders",
-  "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
-  "org": "hunterlaidlawwork",
+  "repo": "https://github.com/Hermes-cli-rs/hermes-stack",
+  "org": "Hermes-cli-rs",
   "updated": "2026-12-18",
   "canonical": {
     "manifest": "stack.json",
@@ -27,7 +27,7 @@
       "install_order": 1,
       "role": "setup and control plane",
       "why": "One command installs, repairs and inspects a Hermes machine without hand-editing config, SOULs or skill folders, and keeps every profile aligned with the same rules and tools.",
-      "repo": "https://github.com/hunterlaidlawwork/hermes-powerkit",
+      "repo": "https://github.com/Hermes-cli-rs/hermes-powerkit",
       "path": "hermes-powerkit",
       "docs": "README.md",
       "binary": "hermes-powerkit",
@@ -38,8 +38,8 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "6cd69a6c4afbfa50e25d1c0687e0931b97b742f4",
-      "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
+      "submodule_sha": "d02260566e2c8187127a02103ade5effaf472040",
+      "self_url": "https://github.com/Hermes-cli-rs/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "hermes-powerkit",
@@ -100,7 +100,7 @@
           "powerkit-android"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/hermes-powerkit"
+        "repo": "https://github.com/Hermes-cli-rs/hermes-powerkit"
       }
     },
     {
@@ -110,7 +110,7 @@
       "install_order": 2,
       "role": "local skill runtime and tiny models",
       "why": "Keeps repeat and cheap work local on verified models and abstains with a reason when a skill is untrained instead of inventing an answer.",
-      "repo": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs",
+      "repo": "https://github.com/Hermes-cli-rs/littlebit-hermes-rs",
       "path": "littlebit-hermes-rs",
       "docs": "README.md",
       "binary": "littlebit",
@@ -121,8 +121,8 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "b3aab3e53c8057d431d49ed3d23e5412a5946477",
-      "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
+      "submodule_sha": "2d8d432110e370add36ed44b94a1641933c75f15",
+      "self_url": "https://github.com/Hermes-cli-rs/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
         "tagline": "Abstain first. A local skill runtime that refuses until it is trained.",
@@ -181,7 +181,7 @@
           "hermes-tui-rs"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs"
+        "repo": "https://github.com/Hermes-cli-rs/littlebit-hermes-rs"
       }
     },
     {
@@ -191,7 +191,7 @@
       "install_order": 3,
       "role": "multi-agent build board and group council",
       "why": "Lets several bots, possibly on different machines, build one repo without colliding files, re-running checks or hand-merging branches.",
-      "repo": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs",
+      "repo": "https://github.com/Hermes-cli-rs/lobby-multiplayer-rs",
       "path": "lobby-multiplayer-rs",
       "docs": "README.md",
       "binary": "lobby",
@@ -202,8 +202,8 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "d1d7ace059e54a2610ebb9bd9d70526b4066a451",
-      "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
+      "submodule_sha": "636a0db5b43bb1518d4f2d7ea08c4aa039717c1d",
+      "self_url": "https://github.com/Hermes-cli-rs/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
         "tagline": "One invite code, any number of bots, one shared build.",
@@ -251,7 +251,7 @@
           "hermes-powerkit"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs"
+        "repo": "https://github.com/Hermes-cli-rs/lobby-multiplayer-rs"
       }
     },
     {
@@ -261,7 +261,7 @@
       "install_order": 4,
       "role": "free LLM tracker, key page and councils",
       "why": "Free tiers change every week; this keeps current free models, keys and parallel second opinions up to date without paid APIs or fake consensus.",
-      "repo": "https://github.com/hunterlaidlawwork/free-council-rs",
+      "repo": "https://github.com/Hermes-cli-rs/free-council-rs",
       "path": "free-council-rs",
       "docs": "README.md",
       "binary": "free-council",
@@ -273,8 +273,8 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "cc7c1398d63f16a07c97164ff0ad0d246c39270c",
-      "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
+      "submodule_sha": "3a30a86c214584de58051ce1a17cf07711e93a21",
+      "self_url": "https://github.com/Hermes-cli-rs/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
         "tagline": "Today's free LLMs, on your phone, and a council over every free seat.",
@@ -325,7 +325,7 @@
           "audit-agent-rs"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/free-council-rs"
+        "repo": "https://github.com/Hermes-cli-rs/free-council-rs"
       }
     },
     {
@@ -335,7 +335,7 @@
       "install_order": 5,
       "role": "group-question HTTP hub",
       "why": "Puts one group-question surface in every place the user already is, with token gating and argv-only calls to the lobby binary.",
-      "repo": "https://github.com/hunterlaidlawwork/lobby-hub-rs",
+      "repo": "https://github.com/Hermes-cli-rs/lobby-hub-rs",
       "path": "lobby-hub-rs",
       "docs": "README.md",
       "binary": "lobby-hub",
@@ -350,8 +350,8 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "6ad6e0d51c9bbb73f0eb4d873904f0300ce1f54c",
-      "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
+      "submodule_sha": "27038fc0caa63ca35a5ed4911e66201926c75d2b",
+      "self_url": "https://github.com/Hermes-cli-rs/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
         "tagline": "Ask a group of Hermes profiles from Hermes Desktop, the web dashboard and your phone.",
@@ -398,7 +398,7 @@
           "audit-agent-rs"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/lobby-hub-rs"
+        "repo": "https://github.com/Hermes-cli-rs/lobby-hub-rs"
       }
     },
     {
@@ -408,14 +408,14 @@
       "install_order": 6,
       "role": "terminal front-end",
       "why": "Gives the stack a fast terminal chat surface that shows whether the other parts are up at a glance.",
-      "repo": "https://github.com/hunterlaidlawwork/hermes-tui-rs",
+      "repo": "https://github.com/Hermes-cli-rs/hermes-tui-rs",
       "path": "hermes-tui-rs",
       "docs": "README.md",
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "fdba6b7d7a986d365d5343a577a7fee56536e1f8",
-      "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
+      "submodule_sha": "32d5bf9dfbd3c8775abaac1779af5a849b0eb81e",
+      "self_url": "https://github.com/Hermes-cli-rs/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
         "tagline": "A ratatui terminal front-end for the Hermes stack: streaming chat, markdown and tool cards, @file mentions, session resume, token/cost bars, and live stack health.",
@@ -450,7 +450,7 @@
         "depends_on": [],
         "used_by": [],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/hermes-tui-rs"
+        "repo": "https://github.com/Hermes-cli-rs/hermes-tui-rs"
       }
     },
     {
@@ -460,14 +460,14 @@
       "install_order": 7,
       "role": "free research worker feeding LittleBit",
       "why": "Automates daily research that feeds LittleBit training with cited, provenance-labelled rows and no paid APIs or fabricated summaries.",
-      "repo": "https://github.com/hunterlaidlawwork/researcher-loop-rs",
+      "repo": "https://github.com/Hermes-cli-rs/researcher-loop-rs",
       "path": "researcher-loop-rs",
       "docs": "README.md",
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "ef8e3ec23b685791077aec76315a1953e00f65bf",
-      "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
+      "submodule_sha": "1e2f85f69fb9570f7087a7aa5c4cf9cb3f6589bd",
+      "self_url": "https://github.com/Hermes-cli-rs/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
         "tagline": "Free research worker: cited digests, extractive LittleBit datasets, free LLM planning, zero paid APIs.",
@@ -510,7 +510,7 @@
           "littlebit-hermes-rs"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/researcher-loop-rs"
+        "repo": "https://github.com/Hermes-cli-rs/researcher-loop-rs"
       }
     },
     {
@@ -520,14 +520,14 @@
       "install_order": 8,
       "role": "repo and stack audit CLI",
       "why": "Catches the things cargo test does not prove before a repo or the stack ships.",
-      "repo": "https://github.com/hunterlaidlawwork/audit-agent-rs",
+      "repo": "https://github.com/Hermes-cli-rs/audit-agent-rs",
       "path": "audit-agent-rs",
       "docs": "README.md",
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "e586337ba26849a0f627de8f3439410d658e750c",
-      "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
+      "submodule_sha": "ad394a32860711564d344fec6e13adc612ed3532",
+      "self_url": "https://github.com/Hermes-cli-rs/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
         "tagline": "Cargo gates prove it builds. audit-agent checks everything else.",
@@ -566,7 +566,7 @@
           "CI"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/audit-agent-rs"
+        "repo": "https://github.com/Hermes-cli-rs/audit-agent-rs"
       }
     },
     {
@@ -576,7 +576,7 @@
       "install_order": 9,
       "role": "one-click hub and Android app",
       "why": "Makes installed stack actions reachable from a phone, a desktop page and the Hermes Desktop plugin without typing commands, using fixed argv actions only.",
-      "repo": "https://github.com/hunterlaidlawwork/powerkit-android",
+      "repo": "https://github.com/Hermes-cli-rs/powerkit-android",
       "path": "powerkit-android",
       "docs": "README.md",
       "binary": "powerkit-hub",
@@ -592,8 +592,8 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "b0d275ca56145038d9e58ce0656c32ba6db9c139",
-      "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
+      "submodule_sha": "457faeb7141b26f8ba4a8f07caaa31f114ced0fd",
+      "self_url": "https://github.com/Hermes-cli-rs/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
         "tagline": "One-click Powerkit buttons for the desktop and phone: a std-only Rust HTTP hub plus a native Rust/egui Android app.",
@@ -647,7 +647,7 @@
           "audit-agent-rs"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/powerkit-android"
+        "repo": "https://github.com/Hermes-cli-rs/powerkit-android"
       }
     },
     {
@@ -657,14 +657,14 @@
       "install_order": 10,
       "role": "procedural avatar generator",
       "why": "Ink-style procedural PNG bot avatars, AI prompt templates, real AI backends and Hermes profile install; published as a submodule.",
-      "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs",
+      "repo": "https://github.com/Hermes-cli-rs/bot-avatars-rs",
       "path": "bot-avatars-rs",
       "docs": "README.md",
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "8eb6237c935937cda124711e2aaac122da4ae427",
-      "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
+      "submodule_sha": "26e2b1828c72ddf1046784047e81f23715f96ec3",
+      "self_url": "https://github.com/Hermes-cli-rs/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "bot-avatars-rs",
@@ -706,7 +706,7 @@
           "hermes-mobile (src/avatars.rs)"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs"
+        "repo": "https://github.com/Hermes-cli-rs/bot-avatars-rs"
       }
     },
     {
@@ -716,14 +716,14 @@
       "install_order": 11,
       "role": "multi-platform dev and emulation CLI + skills",
       "why": "One Rust CLI and four skills cover Android, Apple (iOS/macOS), Windows and Linux dev + emulation: real tool inventory (adb/emulator, qemu, KVM, docker, wine/mingw, Xcode), AVD/simulator control, adb, NDK cross-compile, Gradle, scrcpy, GNU/Windows cross-builds, Wine, a full QEMU/KVM Windows VM lifecycle (overlay disks, QMP screenshot/stop, share, guest-agent exec), an honest QEMU/KVM macOS orchestrator (OVMF + OpenCore, own Apple image) + osxcross builds, Linux QEMU VMs and Docker distro containers, with honest host checks.",
-      "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs",
+      "repo": "https://github.com/Hermes-cli-rs/platform-dev-rs",
       "path": "platform-dev-rs",
       "docs": "README.md",
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + apple vm create|run|list|stop|screenshot + apple cross + windows setup-gnu|cross|run-wine + windows vm create|run|list|stop|screenshot|share|exec|smoke-test + linux vm list|create|run|check + linux container run|list|stop + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "d809f0fd758099f982c8d40d617bb3b8cca8cb0d",
-      "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
+      "submodule_sha": "601db48da35b4972be6b57a2f658bf0b14658ea9",
+      "self_url": "https://github.com/Hermes-cli-rs/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "platform-dev-rs",
@@ -776,7 +776,7 @@
           "hermes-mobile (Platform Dev screen)"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs"
+        "repo": "https://github.com/Hermes-cli-rs/platform-dev-rs"
       }
     },
     {
@@ -786,14 +786,14 @@
       "install_order": 12,
       "role": "agent CLI (Claude Code) config interop and inspector",
       "why": "Turns Claude Code commands, agents, skills, memory, hook matchers and permission modes into inspectable, portable Hermes skills with original clean-room Rust tooling.",
-      "repo": "https://github.com/hunterlaidlawwork/config-ref-rs",
+      "repo": "https://github.com/Hermes-cli-rs/config-ref-rs",
       "path": "config-ref-rs",
       "docs": "README.md",
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "9d061a08943957a94ed0c6a0b8cee0656d99f617",
-      "self_url": "https://github.com/hunterlaidlawwork/config-ref-rs/blob/main/stack-part.json",
+      "submodule_sha": "9a9eb3e1d0bc22ffbbec2ceaa85cbf942a24bb13",
+      "self_url": "https://github.com/Hermes-cli-rs/config-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "config-ref-rs",
@@ -842,7 +842,7 @@
           "hermes-mobile (Claude Ref screen)"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/config-ref-rs"
+        "repo": "https://github.com/Hermes-cli-rs/config-ref-rs"
       }
     },
     {
@@ -852,14 +852,14 @@
       "install_order": 13,
       "role": "licence policy check and licence-writing CLI + skill",
       "why": "Makes the house licence rules automatic: permissive-only for anything sold or published, copyleft only when the whole project adopts it, proprietary or leaked code is reference-only, and unknown licences fail closed.",
-      "repo": "https://github.com/hunterlaidlawwork/license-guard-rs",
+      "repo": "https://github.com/Hermes-cli-rs/license-guard-rs",
       "path": "license-guard-rs",
       "docs": "README.md",
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "2270425a0aab5c75ff37acfe4fde60b187ce0357",
-      "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
+      "submodule_sha": "7f1f9a76ba24ad1baafe96ee279467399ee5bf3f",
+      "self_url": "https://github.com/Hermes-cli-rs/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
         "tagline": "State the licence as you build. license-guard enforces it on every dependency.",
@@ -902,7 +902,7 @@
           "CI"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/license-guard-rs"
+        "repo": "https://github.com/Hermes-cli-rs/license-guard-rs"
       }
     },
     {
@@ -912,7 +912,7 @@
       "install_order": 14,
       "role": "token-gated loopback host-command bridge",
       "why": "Keeps operator profiles on the host terminal and untrusted code in the sandbox, while giving sandboxed agents one auditable path to host-only commands with token auth, argv allowlist, path jail and receipts.",
-      "repo": "https://github.com/hunterlaidlawwork/host-exec-rs",
+      "repo": "https://github.com/Hermes-cli-rs/host-exec-rs",
       "path": "host-exec-rs",
       "docs": "README.md",
       "binary": "host-exec",
@@ -924,8 +924,8 @@
         "note": "loopback only; token required on every route except /health"
       },
       "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
-      "submodule_sha": "7f26c28d517f049c67d9bf29a90e3df4133406c7",
-      "self_url": "https://github.com/hunterlaidlawwork/host-exec-rs/blob/main/stack-part.json",
+      "submodule_sha": "9a89668d226d9a38d87122f17c89b7fb2cb19666",
+      "self_url": "https://github.com/Hermes-cli-rs/host-exec-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "host-exec-rs",
@@ -978,7 +978,7 @@
           "Hermes dashboard"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/host-exec-rs"
+        "repo": "https://github.com/Hermes-cli-rs/host-exec-rs"
       }
     },
     {
@@ -988,14 +988,14 @@
       "install_order": 15,
       "role": "clean-room agentic coding CLI",
       "why": "Clean-room MIT Rust agentic CLI: REPL, headless -p and ACP agent server (`claude-code-rs acp`), Anthropic Messages API with prompt caching, the core tools, permission modes and hooks, CLAUDE.md/commands/agents/skills and JSONL sessions kept under our own directory; registered as the Hermes CLI provider `claude-code-rs`.",
-      "repo": "https://github.com/hunterlaidlawwork/agent-cli-rs",
+      "repo": "https://github.com/Hermes-cli-rs/agent-cli-rs",
       "path": "agent-cli-rs",
       "docs": "README.md",
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "de504b686986c93bcb26f494db95c59ab98a5eae",
-      "self_url": "https://github.com/hunterlaidlawwork/agent-cli-rs/blob/main/stack-part.json",
+      "submodule_sha": "dfb606481b215871ff92c566a3badb8eb8f1c87f",
+      "self_url": "https://github.com/Hermes-cli-rs/agent-cli-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "agent-cli-rs",
@@ -1050,7 +1050,7 @@
           "standalone"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/agent-cli-rs"
+        "repo": "https://github.com/Hermes-cli-rs/agent-cli-rs"
       }
     },
     {
@@ -1060,14 +1060,14 @@
       "install_order": 16,
       "role": "image-grid cut/pack and text-to-PNG token savings CLI + skill",
       "why": "One image generation can carry a grid of N tiles that are cut apart, and long text rendered to a PNG can be read by a vision model at image-token cost; imgrid packages both tricks with honest labelled estimates and a Hermes plugin/skill.",
-      "repo": "https://github.com/hunterlaidlawwork/imgrid-rs",
+      "repo": "https://github.com/Hermes-cli-rs/imgrid-rs",
       "path": "imgrid-rs",
       "docs": "README.md",
       "binary": "imgrid",
       "hub": null,
       "contract": "CLI cut|pack|prompt|text|savings (JSON reports; every token figure is a labelled estimate, not a measurement; no HTTP listener, no network); cut splits a grid sheet into tile-r{row}c{col}.png with per-tile border-colour trim; pack tiles images into one sheet; prompt prints a grid prompt; text renders text to PNG (bundled 5x7 bitmap font or TTF); savings estimates reading tokens, generations N->1 and text-vs-grid cost; Hermes plugin imgrid (/imgrid, hermes imgrid, GET /api/plugins/imgrid/status, POST cut|pack|prompt|text|savings; fixed argv); skill engineering/imgrid; IMGRID_BIN overrides the binary.",
-      "submodule_sha": "d5a4861ffa6aaccc09b4e4fa56b14924e566606e",
-      "self_url": "https://github.com/hunterlaidlawwork/imgrid-rs/blob/main/stack-part.json",
+      "submodule_sha": "970f43dbb6ec90379058a84e1c53e8b33e1a4134",
+      "self_url": "https://github.com/Hermes-cli-rs/imgrid-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "imgrid-rs",
@@ -1123,7 +1123,7 @@
           "hermes-mobile"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/imgrid-rs"
+        "repo": "https://github.com/Hermes-cli-rs/imgrid-rs"
       }
     },
     {
@@ -1134,13 +1134,13 @@
       "install_order": 17,
       "role": "self-authorized security testing (web DAST, SAST sinks, LLM probes, AI-defense adversary) + SARIF and fix queue",
       "why": "Cargo gates and repo hygiene checks do not prove an app is hard to break; Triad Forge attacks your own localhost app, keeps response evidence, and turns findings into SARIF, fixes and a fix queue. New part, not an audit-agent-rs module: the overlap is literal secret scanning only, which stays in audit-agent-rs; this part owns active DAST/LLM/adversary checks plus SAST sink/config findings (docs/SPLIT.md).",
-      "repo": "https://github.com/hunterlaidlawwork/triad-forge-rs",
+      "repo": "https://github.com/Hermes-cli-rs/triad-forge-rs",
       "path": "triad-forge-rs",
       "docs": "README.md",
       "binary": "triad-forge",
       "hub": null,
       "contract": "CLI web|sast|llm|adversary|scans|findings|fix|status|sarif|dashboard|demo|serve (--json on every scan/list command, --sarif FILE, --fail-on LEVEL; active engines require --scope-ok and default to loopback with --allow-remote opt-in; rate-limited via --delay-ms); HTTP serve 127.0.0.1:8400 GET /health, GET /, GET /api/dashboard, GET|POST /api/scans, GET /api/scans/{id}, GET /api/findings, POST /api/findings/{id}/status|fix, GET /api/report/sarif, optional --token/X-Triad-Forge-Token; SARIF 2.1.0; SQLite fix queue at ~/.local/share/triad-forge/triad-forge.db; skill engineering/triad-forge; literal secret scanning stays in audit-agent-rs.",
-      "submodule_sha": "b925f3f2fba8712ef997877749e5bd2b1fc0a773",
+      "submodule_sha": "57df3c5309c7932af16c87c0d1984352f1e3b32f",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1198,7 +1198,7 @@
           "CI"
         ],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/triad-forge-rs"
+        "repo": "https://github.com/Hermes-cli-rs/triad-forge-rs"
       }
     },
     {
@@ -1209,13 +1209,13 @@
       "install_order": 18,
       "role": "repo inventory, git-bundle backup, restore proof, encrypted single-repo snapshot and GitHub hardening CLI + skill",
       "why": "A repo with no remote or unpushed commits has one copy; secure-tree bundles owned repos, hashes them, proves every bundle restores, snapshots one repo (optionally gpg AES-256 encrypted) and hardens public main branches.",
-      "repo": "https://github.com/hunterlaidlawwork/secure-tree-rs",
+      "repo": "https://github.com/Hermes-cli-rs/secure-tree-rs",
       "path": "secure-tree-rs",
       "docs": "README.md",
       "binary": "secure-tree",
       "hub": null,
       "contract": "CLI inventory|backup|restore-test|verify|copy-out|harden|snapshot|all (JSON reports; no HTTP listener; --dry-run on every mutating step; --yes or interactive yes required to overwrite a day/snapshot directory, replace a non-empty scratch dir, or mutate GitHub; atomic writes; existing directories archived as *.prev-<epoch>, never deleted); discovery: .git marker under --root (default $HOME) up to --depth N (default 4), owned = no remote / remote mentions owner / unpushed commits; backup: <out>/<day>/ with <name>.bundle (git bundle --all), <name>.git.tar.gz (shallow), <name>.worktree.tar.gz (no commits), <name>.dirty.tar.gz (tracked patch + untracked tar), MANIFEST.tsv, manifest.json, SHA256SUMS; restore-test: sha256 verify + bundle clone --mirror + git fsck + tar extracts + dirty patch read (warn on shallow fsck); verify: checksums + manifest only; copy-out: mount-guarded copy to <target>/git-bundles/<name>/ and checksum verify on target (--plain-dir for non-mount); harden: gh api PATCH secret scanning + push protection and PUT main protection on PUBLIC repos only; snapshot (alias binary secure-tree-rs REPO): <label>-<day>-<head7>/ bundle + dirty tar + manifest.json + SHA256SUMS, --encrypt gpg = gpg --symmetric --cipher-algo AES256 payload.tar.gz.gpg with 0600 --passphrase-file (never printed); external fixed-argv tools git, tar, gpg (encrypted snapshot), gh (inventory GitHub section + harden); skill engineering/secure-tree.",
-      "submodule_sha": "c8ba234d8933f0d6a25e6a2d11212aa3757c75e1",
+      "submodule_sha": "43f599153cea56f00d77926dfc401e92c7dde99b",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1230,7 +1230,7 @@
         ],
         "inputs": [
           "scan roots (default $HOME) and a depth for `.git` discovery (default 4)",
-          "GitHub owner for the ownership rule and harden (default hunterlaidlawwork)",
+          "GitHub owner for the ownership rule and harden (default Hermes-cli-rs)",
           "backup output dir on local disk (default ~/backups/git-bundles) and day name (default today UTC)",
           "a git repo path for snapshot, optional label and --encrypt gpg with a 0600 passphrase file",
           "backup target mount for copy-out (default /media/<user>/Backup)",
@@ -1274,7 +1274,7 @@
           "Hermes operators backing up local repositories"
         ],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/secure-tree-rs"
+        "repo": "https://github.com/Hermes-cli-rs/secure-tree-rs"
       }
     },
     {
@@ -1285,13 +1285,13 @@
       "install_order": 19,
       "role": "encrypted messaging core: identities, sealed envelopes, encrypted group state, local blind relay",
       "why": "The old CipherSphere suite was a complete 4.9k-LOC TypeScript app with a sound crypto core (AES-256-GCM, HKDF per-conversation keys, Argon2id) and the stack had no encrypted-messaging part. This MIT Rust MVP ports that core (identities, groups, envelopes, relay, audit chain) with tests and states its scope honestly in PARITY.md.",
-      "repo": "https://github.com/hunterlaidlawwork/ciphersphere-rs",
+      "repo": "https://github.com/Hermes-cli-rs/ciphersphere-rs",
       "path": "ciphersphere-rs",
       "docs": "README.md",
       "binary": "ciphersphere",
       "hub": null,
       "contract": "CLI ciphersphere identity new|show|verify, group create|show|verify|channel-add, send, read, verify, inspect, relay init|post|list|pull|log, selftest; global --json with stable error codes (exit 0 ok, 1 runtime/verify error, 2 usage); Ed25519/X25519 identities with Argon2id-locked vault option, AES-256-GCM envelopes with HKDF per-conversation key and Ed25519 signature, encrypted group state with signed roster and per-member key wraps, local blind relay with SHA-256 hash-chained audit; passphrases only via --passphrase-env; no HTTP listener, no network, no server; skill engineering/ciphersphere; MVP scope and roadmap in PARITY.md.",
-      "submodule_sha": "d39a63a9bcae3981e7dc134b1ca4373cd3cc43ce",
+      "submodule_sha": "0c05b19e7b1f01d48a772bddf59f270f54a92350",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1341,7 +1341,7 @@
         "depends_on": [],
         "used_by": [],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/ciphersphere-rs"
+        "repo": "https://github.com/Hermes-cli-rs/ciphersphere-rs"
       }
     },
     {
@@ -1352,13 +1352,13 @@
       "install_order": 20,
       "role": "investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes",
       "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like — with measured caveats and a not-financial-advice disclaimer in every output.",
-      "repo": "https://github.com/hunterlaidlawwork/ballast-rs",
+      "repo": "https://github.com/Hermes-cli-rs/ballast-rs",
       "path": "ballast-rs",
       "docs": "README.md",
       "binary": "ballast",
       "hub": null,
       "contract": "CLI fetch|advise|strategies|plan|calc|fees|compare|risk|market|quotes|crypto; global --json and --prices PATH; wide CSV or folder via --prices (wide date,SYM,... or SYM_1d.csv folder) or ~/.local/share/ballast/prices.csv; 10 static strategies with vol-targeted de-risk-only sizing capped at 1.0x (no leverage), 2 bps slippage; summary stats, daily/monthly bootstrap distributions with deterministic seed, fee drag, wrapper costs, plan drift orders (SYM=UNITS) and compare dollar holdings; risk quiz; live public endpoints Yahoo Finance chart, Kraken Ticker/OHLC, CNBC RSS; no broker connection, no orders, no bundled market data; every text output ends with disclaimer and every JSON payload has not_financial_advice=true and disclaimer; skill finance/ballast.",
-      "submodule_sha": "48b34973334c3682d45fa2b5f221e97c906ed70b",
+      "submodule_sha": "dd0f0dd04b2eb30c3053d20ef67b18a7835472f0",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1405,7 +1405,7 @@
         "depends_on": [],
         "used_by": [],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/ballast-rs"
+        "repo": "https://github.com/Hermes-cli-rs/ballast-rs"
       }
     },
     {
@@ -1416,7 +1416,7 @@
       "install_order": 21,
       "role": "voice assistant core, VR client protocol hub and installable WebXR app for Hermes",
       "why": "Clean-room Rust rebuild of a prior voice-assistant core: tested wake-word, intent and TTS-chunk rules, an explicit route table that cannot claim a missing capability, an optional OpenAI-compatible brain bridge, and a token-gated WebSocket protocol for VR/companion clients.",
-      "repo": "https://github.com/hunterlaidlawwork/jarvis-vr-rs",
+      "repo": "https://github.com/Hermes-cli-rs/jarvis-vr-rs",
       "path": "jarvis-vr-rs",
       "docs": "README.md",
       "binary": "jarvis",
@@ -1429,7 +1429,7 @@
         "note": "WebSocket protocol 1 at /ws; ?token=... or Authorization: Bearer when a token is configured; a non-loopback bind without a token is refused; no TLS in this build"
       },
       "contract": "CLI chat|classify|speech|routes|brain show|check|hermes check|sessions|serve|probe; WS ws://127.0.0.1:7777/ws frames hello/say/utterance/spoke/stop/ping -> welcome/client/transcript/intent/reply/listening/notice/error/pong plus additive 0.3.0 hermes_sessions/open/chat/new/skills and apps_list/open -> hermes_status/sessions/messages/delta/reply/skills/error and apps/apps_opened; Hermes gateway bridge GET /api/health, GET /api/sessions, GET /api/sessions/{id}/messages, POST /api/sessions, POST /api/sessions/{id}/chat/stream (SSE), GET /api/skills with token from JARVIS_HERMES_TOKEN or ~/.hermes/webapp/deployment-token; craft-bridge apps --json and craft-bridge open <installed slug> only; optional brain bridge POST {JARVIS_BRAIN_URL}/chat/completions and GET /models (env JARVIS_BRAIN_URL/MODEL/KEY/TIMEOUT); flags --mock --web --hermes-url --hermes-token --no-hermes --no-apps --token; installable WebXR PWA (manifest.webmanifest, sw.js, icon-192/512.png); skill engineering/jarvis-vr.",
-      "submodule_sha": "3beb1ab744cbfddd82a70130a98ea29ea5d27396",
+      "submodule_sha": "40f831efcc53269a5510812ce85c0519a2182d03",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1484,7 +1484,7 @@
           "hermes profiles"
         ],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/jarvis-vr-rs"
+        "repo": "https://github.com/Hermes-cli-rs/jarvis-vr-rs"
       }
     },
     {
@@ -1495,13 +1495,13 @@
       "install_order": 22,
       "role": "Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue, storefront serve/export, egui floor window",
       "why": "Turns visitor requests into measured, priced, publishable products under a daily cap.",
-      "repo": "https://github.com/hunterlaidlawwork/demiurge-rs",
+      "repo": "https://github.com/Hermes-cli-rs/demiurge-rs",
       "path": "demiurge-rs",
       "docs": "README.md",
       "binary": "demiurge",
       "hub": null,
       "contract": "CLI init|kinds|request new|list|cycle|gate|review|price calc|set|publish|export --site DIR|serve|floor|budget status|set-cap|spend|pause|resume|status|products|show|audit; every command prints JSON and refusals exit 1; serve is a token-gated tiny_http storefront on 127.0.0.1:8781 (GET /,/shop/,/p/<slug>/,/style.css,/api/storefront,/api/state,/arena/state.json,/health,/robots.txt; POST /api/request|pause|resume); export --site DIR writes the static site; floor opens the egui window (read-only); no network; local SQLite store (--store / $DEMIURGE_STORE / ~/.local/share/demiurge); publish writes a static catalogue directory only; skill engineering/demiurge-rs.",
-      "submodule_sha": "9b843b089b34689c22d23b2e7005f796ae7c26df",
+      "submodule_sha": "f3cb6d95ec49bffcbdef11f8c0a213cd6e3a1e96",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1569,7 +1569,7 @@
           "Hermes profiles running the Demiurge studio"
         ],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/demiurge-rs"
+        "repo": "https://github.com/Hermes-cli-rs/demiurge-rs"
       }
     },
     {
@@ -1580,13 +1580,13 @@
       "install_order": 23,
       "role": "release announcer for X and LinkedIn",
       "why": "Announces new GitHub releases to X (xurl) and LinkedIn (outbox + manual step) with honest composition, dedupe state and rate limits, so new builds are visible without a browser poster.",
-      "repo": "https://github.com/hunterlaidlawwork/announce-rs",
+      "repo": "https://github.com/Hermes-cli-rs/announce-rs",
       "path": "announce-rs",
       "docs": "README.md",
       "binary": "announce",
       "hub": null,
       "contract": "CLI watch|compose|post|list (global --json, --state FILE); watch uses gh (repo list, latest non-draft release, version-looking tag fallback) and writes state.json atomically (seen/queued/posted, baseline on first run); post --to x runs `xurl -X POST /2/tweets -d {\"text\":\"...\"}` (success = data.id, failures reported and stay pending), --to linkedin appends outbox.jsonl and prints the manual step; --max-posts 3 per channel per run, --min-gap 30s; skill engineering/announce-rs.",
-      "submodule_sha": "765e88e79602c700586fac1d0e41c3bac02cebf9",
+      "submodule_sha": "975d955ee245cdac285b757a56d29fd5eca83cf4",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1632,7 +1632,7 @@
           "hermes profiles"
         ],
         "license": "MIT",
-        "repo": "https://github.com/hunterlaidlawwork/announce-rs"
+        "repo": "https://github.com/Hermes-cli-rs/announce-rs"
       }
     },
     {
@@ -1643,13 +1643,13 @@
       "install_order": 24,
       "role": "parity smoke test",
       "why": "Rust rebuild of oldpy (print(1)); proves the port pipeline end to end",
-      "repo": "https://github.com/hunterlaidlawwork/oldpy-rs",
+      "repo": "https://github.com/Hermes-cli-rs/oldpy-rs",
       "path": "oldpy-rs",
       "docs": "README.md",
       "binary": "oldpy",
       "hub": null,
       "contract": "CLI oldpy: prints 1 + newline, exit 0, empty stderr, ignores trailing args; flags --version and --help; library oldpy_rs (one(), line(), VALUE); skill utility/oldpy.",
-      "submodule_sha": "572c2eb1b45fc0bf5cb9581e1858a7ddee2bbe86",
+      "submodule_sha": "580d32017e2a6bd6e9ba2d0f40516096076a2471",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1685,7 +1685,7 @@
           "hermes-stack"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/oldpy-rs"
+        "repo": "https://github.com/Hermes-cli-rs/oldpy-rs"
       }
     },
     {
@@ -1696,13 +1696,13 @@
       "install_order": 24,
       "role": "port a machine's prior AI setup into Hermes — scan, plan, safe apply, Rust rebuild plans",
       "why": "Adopting Hermes must not lose prior provider keys, chats, skills or projects; one tool inventories them without leaking a secret and ports them in with backups.",
-      "repo": "https://github.com/hunterlaidlawwork/hermes-port-rs",
+      "repo": "https://github.com/Hermes-cli-rs/hermes-port-rs",
       "path": "hermes-port-rs",
       "docs": "README.md",
       "binary": "hermes-port",
       "hub": null,
       "contract": "CLI scan|plan|apply [--dry-run] [--yes] [--force] [--run-auth]|report|rebuild-plan|rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] [--public --licence dual|mit|apache]|publish list|publish check <repo|--all>|publish make-public --repo <name|path> --licence dual|mit|apache [--yes] [--dry-run] (all --json); global --root DIR (repeatable, extra roots read-only) --no-env --no-projects; every command prints JSON, refusals exit 2; apply writes nothing without --yes (dry run otherwise), backs up replaced files, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-claude|imported-codex/, exports sessions to ~/.hermes/port/imported-sessions/ (never state.db), keys in 0600 files under ~/hermes-port/keys/ with `hermes auth add` command (value on stdin); rebuild writes SPEC.md work orders + ~/hermes-port/rebuild-jobs.json and spawns $HERMES_PORT_RUNNER with --yes, rebuilt repos PRIVATE by default (--public refused without --licence + passing preflight); publish list lists ported/rebuilt repos (rebuild queue + repos.json) with remote, visibility (gh api), licence files and preflight state (~/hermes-port/publish-state.json); publish check runs the public-release gate over working tree + full git history (secrets, tracked .env, configurable private names, absolute /home paths, device serials) plus licence files/Cargo.toml field, README sections, CI, tests, .gitignore .env*, committed Cargo.lock for bins, credits; publish make-public refuses unless the gate passes, applies missing licence files (dual default LICENSE+LICENSE-MIT+LICENSE-APACHE), commits, pushes, runs gh repo edit --visibility public (with --accept-visibility-change-consequences when gh supports it), confirms via gh repo view --json isPrivate, ONE repo per invocation (never --all); no model; Hermes plugin port (/port, hermes port, /api/plugins/port/* incl. POST publish/check and confirm-gated publish/make-public); skill engineering/hermes-port.",
-      "submodule_sha": "e53ab5be9280916cec654697e81bd84a961a969e",
+      "submodule_sha": "4da9ad9399847efa2a050c7726698858c23c5e87",
       "self_url": null,
       "self": {
         "schema": 1,
@@ -1753,7 +1753,7 @@
           "hermes profiles"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/hermes-port-rs"
+        "repo": "https://github.com/Hermes-cli-rs/hermes-port-rs"
       }
     },
     {
@@ -1763,14 +1763,14 @@
       "install_order": 25,
       "role": "bridge and control client for 19 installed design apps",
       "why": "One Rust bridge for 19 installed design apps: per-app auth adapters for their loopback JSON-lines control ports, AppImage open with token setup, headless -cli wrapper, Hermes plugin and skill.",
-      "repo": "https://github.com/hunterlaidlawwork/artbridge-rs",
+      "repo": "https://github.com/Hermes-cli-rs/artbridge-rs",
       "path": "artbridge-rs",
       "docs": "README.md",
       "binary": "craft-bridge",
       "hub": null,
       "contract": "CLI craft-bridge apps|open|call|methods|run|shot|cli; loopback 127.0.0.1 JSON-lines control with per-app auth shapes (per-request token/key, connection auth frame, HMAC-SHA256 auth.challenge, none) and auto-fallback; tokens in 0600 files only; open extracts the AppImage, passes --control + --control-token-file/env token + --automation-read-root/--automation-write-root (texture --read-root/--write-root); cli runs headless <app>-cli; Hermes plugin rustadobe (/adobe, hermes rustadobe, GET /api/plugins/rustadobe/apps, GET /methods?app=, POST /call, POST /open; fixed argv); skill creative/rust-adobe; CRAFT_BRIDGE_BIN overrides the binary.",
-      "submodule_sha": "eb98d97dbeac9bfd7c074716403420f70809a7a1",
-      "self_url": "https://github.com/hunterlaidlawwork/artbridge-rs/blob/main/stack-part.json",
+      "submodule_sha": "4c5ae33fc044901acb32c79c5d98f1232581bd10",
+      "self_url": "https://github.com/Hermes-cli-rs/artbridge-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "artbridge-rs",
@@ -1821,7 +1821,7 @@
           "demiurge-rs"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/artbridge-rs"
+        "repo": "https://github.com/Hermes-cli-rs/artbridge-rs"
       }
     },
     {
@@ -1831,14 +1831,14 @@
       "install_order": 26,
       "role": "token cost and spend analysis",
       "why": "Hermes records tokens per session, powerkit/mcomp/RTK each count their own savings, Claude Code sits in a subscription: nobody adds them up. One store, one report, one price table answer what usage costs, what was saved and what this month will cost.",
-      "repo": "https://github.com/hunterlaidlawwork/token-spend-rs",
+      "repo": "https://github.com/Hermes-cli-rs/token-spend-rs",
       "path": "token-spend-rs",
       "docs": "README.md",
       "binary": "spend",
       "hub": null,
       "contract": "CLI spend scan [--json] [--offline] | report [--since 1d|7d|30d|12h|YYYY-MM-DD] [--by model|provider|profile|session|day|source] [--json] | savings [--since] [--json] | chart [--since] [--json] | prices [--json] [--prices FILE] | live | gui; exit 0 ok, 1 error, 2 bad args, 3 budget breached; store ~/.local/share/spend-rs/usage.db (SQLite, idempotent by (source,id)); budget ~/.config/spend-rs/config.json (daily_usd, monthly_usd, warn_pct); embedded price table data/prices.json (recorded Hermes costs win, estimates labelled); Hermes plugin spend (/spend, /spend savings, hermes spend, GET /api/plugins/spend/report|summary|savings|chart, POST /api/plugins/spend/scan, auto triggers [token cost, spending, usage, how much did i spend, cost analysis, budget]); skill engineering/spend; Rust Hermes screen Spend.",
-      "submodule_sha": "16172fd969d7296ad6710cf1f6ee5079667971ac",
-      "self_url": "https://github.com/hunterlaidlawwork/token-spend-rs/blob/main/stack-part.json",
+      "submodule_sha": "d26f04f550d61ed4eedd2f555d5127915f0c986f",
+      "self_url": "https://github.com/Hermes-cli-rs/token-spend-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "token-spend-rs",
@@ -1904,7 +1904,67 @@
           "Hermes dashboard"
         ],
         "license": "MIT OR Apache-2.0",
-        "repo": "https://github.com/hunterlaidlawwork/token-spend-rs"
+        "repo": "https://github.com/Hermes-cli-rs/token-spend-rs"
+      },
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "errfix-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 27,
+      "role": "report errors and fix them",
+      "why": "Hermes errors are scattered across gateway.log, journald, desktop logs, plugins, config issues and doctor output, repeated hundreds of times; one deduplicated store, exact fast-path fixes with backup+verify, and an agent work order for the rest.",
+      "repo": "https://github.com/Hermes-cli-rs/errfix-rs",
+      "path": "errfix-rs",
+      "docs": "README.md",
+      "binary": "errfix",
+      "hub": null,
+      "contract": "CLI errfix scan [--json] [--offline] [--source NAME] | report <id> [--json] | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> [--note TEXT]; exit 0 ok, 1 runtime error, 2 unknown id/usage, 4 confirmation required; store ~/.local/share/errfix/reports.json + jobs.json (atomic 0600); backups ~/.local/share/errfix/backups/; sources gateway.log, journalctl hermes-gateway, hermes-rs-desktop.log, plugins list failures, /api/config/issues (loopback), powerkit doctor, stack-sync check, optional adb logcat; fast paths dashboard-bind-refusal, unknown-config-key, plugin-import-error, plugin-manifest-field (auto config/plugin.yaml edit with backup+verify), gateway-port-in-use, missing-token, state-db-replaced, live-voice-auth, profile-workers-retained (manual remedy); agent work order SPEC.md + RESULT.json via hermes -z; plugin errfix (/errors, hermes errfix, GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/<id>, dashboard page /errors, desktop page + Report errors sidebar row, auto triggers [error, errors, bug, crash, broken, fix, report errors]); skill engineering/errfix; Rust Hermes Screen::ErrFix; hermes-tui-rs /errors.",
+      "submodule_sha": "1c810fa28a6a76937eb2e3c1f1bf8996e29f5e76",
+      "self_url": "https://github.com/Hermes-cli-rs/errfix-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "errfix-rs",
+        "tagline": "Report errors for Hermes: scan logs, journal, plugins, config and doctor; dedupe by signature; fast-path known fixes plus an agent that diagnoses and repairs the rest.",
+        "what_it_is": "Rust crate and CLI `errfix` that collects Hermes errors from gateway.log, the hermes-gateway user journal, hermes-rs-desktop.log, plugin load failures, /api/config/issues, `hermes-powerkit doctor` and `stack-sync check` (optional adb logcat) into one report store at ~/.local/share/errfix/reports.json, deduplicated by normalized signature (numbers, hex ids, uuids and session ids collapsed). Known errors use exact Rust fast paths: automatic config edits with a timestamped backup and verification (dashboard bind refusal, unknown config key, plugin import error) and manual remedies recorded as needs-human (gateway port in use, provider 401/missing token, state.db replaced, live-voice auth, retained profile workers). Other errors spawn a Hermes agent run (`hermes -z SPEC.md`) with a strict work order; the agent writes RESULT.json and the CLI reconciles, re-checks the source and marks the report resolved only when the error is gone. Ships an OG Hermes plugin (slash /errors, hermes errfix, dashboard routes GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, dashboard page /errors, native desktop page + Report errors sidebar row, auto triggers), a Rust Hermes Report errors screen, hermes-tui-rs /errors, and a skill.",
+        "why_it_exists": "Hermes errors are scattered across gateway.log, systemd journal, desktop logs, plugin discovery, config issues and doctor output, repeated hundreds of times per signature, with no single place to see them or fix them. errfix gives one deduplicated list, fixes common misconfigurations automatically with a backup and a verification step, and routes the rest to an agent with a strict diagnose-fix-verify contract and no access to secrets.",
+        "who_uses_it": [
+          "Hermes operators reporting and fixing errors (slash /errors, dashboard /errors page, desktop sidebar Report errors)",
+          "the Rust Hermes app (Report errors screen)",
+          "hermes-tui-rs (/errors command)",
+          "anyone triaging repeated gateway warnings or config failures"
+        ],
+        "inputs": [
+          "~/.hermes/logs/gateway.log (ERROR/WARNING/Traceback blocks)",
+          "journalctl --user -u hermes-gateway (last 7 days)",
+          "~/.hermes/logs/hermes-rs-desktop.log (tracing ERROR/WARN, panic blocks)",
+          "`hermes plugins list --json` (failed/error plugin entries)",
+          "GET /api/config/issues on the local dashboard (default http://127.0.0.1:9120)",
+          "`hermes-powerkit doctor` failure lines",
+          "`stack-sync check` in the hermes-stack checkout",
+          "optional `adb logcat -d -t 300` when ERRFIX_ANDROID_LOGCAT=1",
+          "~/.hermes/config.yaml (for fast-path edits)"
+        ],
+        "outputs": [
+          "~/.local/share/errfix/reports.json (atomic, 0600): deduplicated error entries with resolved state",
+          "text and JSON output of `errfix scan` / `errfix report <id>`",
+          "~/.local/share/errfix/jobs.json and jobs/<id>/{SPEC.md,agent.log,RESULT.json}",
+          "~/.local/share/errfix/backups/config.yaml.bak-errfix-<ts> before fast-path edits",
+          "plugin routes GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/{id}"
+        ],
+        "interfaces": "errfix scan [--json] [--offline] [--source NAME] | report <id> | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> --note; slash /errors; hermes errfix; dashboard /errors; desktop Report errors; skill engineering/errfix",
+        "health_check": "errfix scan --offline --json && errfix fix --status --json",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "Hermes plugin errfix (slash /errors, dashboard page and routes, desktop page + sidebar)",
+          "Hermes dashboard (/errors page)",
+          "hermes-mobile (Screen::ErrFix, Report errors)",
+          "hermes-tui-rs (/errors)"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/errfix-rs"
       },
       "license": "MIT OR Apache-2.0"
     }

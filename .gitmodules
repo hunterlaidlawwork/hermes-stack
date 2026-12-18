@@ -104,3 +104,7 @@
 	path = token-spend-rs
 	url = git@github.com:hunterlaidlawwork/token-spend-rs.git
 	branch = main
+[submodule "errfix-rs"]
+	path = errfix-rs
+	url = https://github.com/Hermes-cli-rs/errfix-rs.git
+	branch = main
