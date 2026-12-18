@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "target": "Rust 2021",
   "license": "MIT",
-  "tagline": "One clone, every part \u2014 separate repos, visible folders",
+  "tagline": "One clone, every part — separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
   "updated": "2026-12-18",
@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "0df8236e641762b987855bfc1dd4bf85370cffcd",
+      "submodule_sha": "4cdf708f08aa479bedfaf3c71665edf2d93398f0",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -649,20 +649,62 @@
     },
     {
       "name": "bot-avatars-rs",
-      "status": "pending",
+      "status": "live",
       "tier": "addon",
       "install_order": 10,
       "role": "procedural avatar generator",
-      "why": "Ink-style procedural PNG bot avatars, AI prompt templates and Hermes profile install; repo not published yet, so it is not a submodule.",
+      "why": "Ink-style procedural PNG bot avatars, AI prompt templates, real AI backends and Hermes profile install; published as a submodule.",
       "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs",
       "path": "bot-avatars-rs",
       "docs": "README.md",
       "binary": "bot-avatars",
       "hub": null,
-      "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install (pending publication).",
-      "submodule_sha": "5bf0d4bf8ec5bcc5d3a52bb287df9b159777914d",
-      "self_url": null,
-      "self": null
+      "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
+      "submodule_sha": "fe7692601680f840b19e865ae683fd27fee8f189",
+      "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "bot-avatars-rs",
+        "tagline": "Ink-style avatars for every Hermes profile, procedural or AI.",
+        "what_it_is": "Rust binary that draws deterministic black-ink avatars for Hermes profiles (tiny-skia vector paths, no ML), prints the locked style prompt, generates AI illustrations through a real backend (Pollinations keyless by default, OpenRouter reference-guided optional), and installs assets/avatar.png into each profile with backups.",
+        "why_it_exists": "Every Hermes profile gets a consistent hand-drawn avatar from one reference drawing without any manual image work.",
+        "who_uses_it": [
+          "Hermes profile setup",
+          "the Rust Hermes app (avatars.rs screen)"
+        ],
+        "inputs": [
+          "profile slug and role hint",
+          "Hermes profiles under ~/.hermes/profiles",
+          "optional AI backend (Pollinations keyless, or OpenRouter key)"
+        ],
+        "outputs": [
+          "procedural 512x512 PNG avatars",
+          "AI-generated PNG avatars",
+          "assets/avatar.png written atomically into each profile"
+        ],
+        "interfaces": {
+          "cli": [
+            "bot-avatars make <slug> [--out PNG] [--role TEXT] [--size 512]",
+            "bot-avatars prompt <slug> [--role TEXT]",
+            "bot-avatars ai-image <slug> [--out PNG] [--using BACKEND] [--model ID]",
+            "bot-avatars sheet --out DIR [--ai] [--using B]",
+            "bot-avatars install [--profile NAME] [--dry-run] [--ai]",
+            "bot-avatars grid --dir DIR --out PNG",
+            "bot-avatars reference [--out PNG]",
+            "bot-avatars profiles"
+          ],
+          "http": [],
+          "plugins": []
+        },
+        "health_check": "bot-avatars --version && bot-avatars profiles",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-mobile (src/avatars.rs)"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs"
+      }
     }
   ]
 }
