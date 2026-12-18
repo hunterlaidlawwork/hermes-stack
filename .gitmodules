@@ -34,3 +34,6 @@
 	path = powerkit-android
 	url = https://github.com/hunterlaidlawwork/powerkit-android.git
 	branch = main
+[submodule "bot-avatars-rs"]
+	path = bot-avatars-rs
+	url = https://github.com/hunterlaidlawwork/bot-avatars-rs
