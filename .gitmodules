@@ -49,3 +49,7 @@
 	path = license-guard-rs
 	url = git@github.com:hunterlaidlawwork/license-guard-rs.git
 	branch = main
+[submodule "host-exec-rs"]
+	path = host-exec-rs
+	url = https://github.com/hunterlaidlawwork/host-exec-rs.git
+	branch = main

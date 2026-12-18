@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "target": "Rust 2021",
   "license": "MIT",
-  "tagline": "One clone, every part \u2014 separate repos, visible folders",
+  "tagline": "One clone, every part — separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
   "updated": "2026-12-18",
@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "83e6fa2f81e5efb686a50949899203996f60c875",
+      "submodule_sha": "b0665eb30718e34577df2393df22c5fee87428b4",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -118,7 +118,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "e461538fdeb92eb1bec7a35008063a42f58164a8",
+      "submodule_sha": "14b556af6266a799833b3ba52ab9cbcb66bc8a98",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -199,7 +199,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "99b49758eb94026122e7a9b225a2b6caa688354d",
+      "submodule_sha": "08a3455d724e93e2e6c98e76c759e7272a8b11b5",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -270,7 +270,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "a66af43f9a2594bb6e04baf74068994dc577dcff",
+      "submodule_sha": "4bc7ecfbfc83090be29c5e2678a42a05a391c5f2",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "bd02da912111d17d45d83e0fd00bdb7f9f23140f",
+      "submodule_sha": "372664e880fa79536c12a3181276a8676f22b1a8",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -411,7 +411,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "59daabcf19bea31c54a8822b809f61f8d024ec7f",
+      "submodule_sha": "035f399743a525673647f082b19b86f42ad0e06f",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -463,7 +463,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "8018ae1a5699866803d3579f64d61fa6dbe9da3e",
+      "submodule_sha": "a6d5648771dd14ceec7313ae5725ac95dd9ebc80",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -523,7 +523,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "6e7b2e930be6b89b9f947c5c953c860c4e584e3b",
+      "submodule_sha": "2efde5a98acd2e98aff9f3b2955afdf6e84c571f",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -589,7 +589,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "1e4653afd591f13e32dee8f115a3366412f6ce64",
+      "submodule_sha": "a7971cd0612d598426d394ce2c8816cb7046999e",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -660,7 +660,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "ad48d019bc74c0bcc7194e89dfc763c55c782b27",
+      "submodule_sha": "6ac651dddbe025d3c2237c8ce703ee25fea66af2",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -719,7 +719,7 @@
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + windows setup-gnu|cross|run-wine + linux vm list|create|run|check + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "a1ba8d77e2a041ec738b628c33acb73400d91719",
+      "submodule_sha": "bd7ec2504732f08b9eb8fcbdfe9c1f443b2b3c65",
       "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -782,7 +782,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "a9a9f291f312b6d1948bef7531d050f0b0cdf770",
+      "submodule_sha": "8cd91fa4d9f493c68a21791afe05cb8a847f9eb4",
       "self_url": "https://github.com/hunterlaidlawwork/claude-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -848,7 +848,7 @@
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "aa681198d4c3dc416c9106d815483bfb31c02fed",
+      "submodule_sha": "fe1b755a7961608f1fa1c2fe4fb47f544e71dc8b",
       "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
@@ -893,6 +893,82 @@
         ],
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/license-guard-rs"
+      }
+    },
+    {
+      "name": "host-exec-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 14,
+      "role": "token-gated loopback host-command bridge",
+      "why": "Keeps operator profiles on the host terminal and untrusted code in the sandbox, while giving sandboxed agents one auditable path to host-only commands with token auth, argv allowlist, path jail and receipts.",
+      "repo": "https://github.com/hunterlaidlawwork/host-exec-rs",
+      "path": "host-exec-rs",
+      "docs": "README.md",
+      "binary": "host-exec",
+      "hub": {
+        "service": "host-exec serve",
+        "port": 8786,
+        "bind": "127.0.0.1",
+        "health": "/health",
+        "note": "loopback only; token required on every route except /health"
+      },
+      "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
+      "submodule_sha": "7406a013cbe4153c39bee338da9d3c05bc7a2ad1",
+      "self_url": "https://github.com/hunterlaidlawwork/host-exec-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "host-exec-rs",
+        "tagline": "Token-gated loopback bridge for host-only commands: argv allowlist, path jail, confirm-gated destructive verbs and receipts.",
+        "what_it_is": "Rust HTTP bridge (127.0.0.1:8786) and CLI `host-exec` that lets a sandboxed or remote Hermes profile run fixed-argv host commands under a default-deny allowlist, path jail, forbidden-pattern refusals, confirm-gated destructive verbs and JSONL receipts. Ships a Hermes plugin (`/hostexec`, dashboard status/exec routes), a skill and a Rust Hermes app screen, plus a documented sandbox-with-mounts config using the real terminal keys.",
+        "why_it_exists": "Docker terminal backends with no host mounts lock agents out of ~/projects and ~/.hermes, while mounting the whole host or a docker socket gives away isolation. Operator profiles should stay on terminal.backend local; untrusted code runs in the sandbox and reaches host-only commands through one auditable, token-gated bridge.",
+        "who_uses_it": [
+          "Hermes profiles running in the docker sandbox that need host-only commands (systemctl, docker, git, gh, cargo, hermes, journalctl)",
+          "operators configuring secure host terminal access (local backend for operator profiles, sandbox for untrusted code)",
+          "the Rust Hermes app (HostExec screen) and the Hermes dashboard"
+        ],
+        "inputs": [
+          "POST /exec JSON {argv:[...], cwd?, timeout_ms?, confirm?}",
+          "token file ~/.config/hermes-hubs/host-exec.token (0600, auto-created)",
+          "allowlist file ~/.config/hermes-hubs/host-exec.allow (default deny; 7 default commands)",
+          "GET /receipts?limit=N, GET /policy, GET /health"
+        ],
+        "outputs": [
+          "POST /exec JSON {ok, exit_code, stdout, stderr, timed_out, truncated, duration_ms, cwd, receipt_id}",
+          "JSONL receipts at ~/.config/hermes-hubs/host-exec-receipts.jsonl (allowed, refused, confirm_required, error)",
+          "GET /policy JSON (allowlist, allowed/denied roots, forbidden patterns, confirm rules)",
+          "CLI serve/call/status/policy/receipts; plugin /hostexec and dashboard routes"
+        ],
+        "interfaces": {
+          "cli": [
+            "host-exec serve [--port N] [--token-file PATH] [--allow-file PATH] [--receipts-file PATH]",
+            "host-exec call [--port N] [--token-file PATH] [--cwd DIR] [--timeout-ms N] [--confirm] -- ARGV...",
+            "host-exec status [--port N] [--token-file PATH] [--json]",
+            "host-exec policy [--allow-file PATH] [--json]",
+            "host-exec receipts [--port N] [--token-file PATH] [--limit N] [--json]"
+          ],
+          "http": [
+            "GET /health (public)",
+            "POST /exec (X-Host-Exec-Token)",
+            "GET /receipts?limit=N (X-Host-Exec-Token)",
+            "GET /policy (X-Host-Exec-Token)"
+          ],
+          "plugins": [
+            "Hermes plugin host-exec (~/.hermes/plugins/host-exec/): /hostexec slash, hermes host-exec CLI, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec",
+            "Hermes skill engineering/host-exec (~/.agents/skills/engineering/host-exec/SKILL.md)",
+            "Rust Hermes screen HostExec (hermes-mobile src/host_exec.rs)"
+          ]
+        },
+        "health_check": "host-exec status --json && curl -fsS http://127.0.0.1:8786/health",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-mobile (HostExec screen)",
+          "Hermes plugin host-exec",
+          "Hermes dashboard"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/host-exec-rs"
       }
     }
   ]

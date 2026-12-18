@@ -49,6 +49,9 @@ Hermes Agent gateway + profiles
         ├── lobby-hub :8790 (lobby-hub-rs)
         │     └─ POST /ask -> installed `lobby group ask --json` (argv, no shell)
         │     └─ Hermes Lobby tab + Android Lobby Group screen
+        ├── host-exec :8786 (host-exec-rs, loopback only)
+        │     └─ token-gated POST /exec (fixed argv, allowlist, cwd jail, confirm, JSONL receipts)
+        │     └─ Hermes plugin /hostexec + dashboard status/exec + Rust Hermes HostExec screen
         ├── lobby-multiplayer-rs: board on :8787 + `lobby group ask`
         │     └─ parallel `hermes -p <profile> chat` -> ASK peer asks -> chair `default`
         │     └─ receipts ~/.local/share/lobby/group-receipts/
@@ -78,6 +81,7 @@ Key links, with their evidence:
 | powerkit-hub → CLIs | Fixed argv actions (no request-supplied command text) call `hermes-powerkit`, `free-council`, `littlebit` | `powerkit-android/hub/src/main.rs` `ACTIONS` |
 | lobby-hub → lobby | `POST /ask` validates JSON then runs the installed `lobby` binary with an argv list and `--json` | `lobby-hub-rs/README.md`; `lobby-hub --help`; `src/server.rs`, `src/validate.rs` |
 | lobby → Hermes profiles | `lobby group ask` discovers `~/.hermes/profiles/*/SOUL.md`, scores, calls `hermes -p <profile> chat`, chairs with `default` | `lobby-multiplayer-rs/crates/lobby-cli/src/group.rs` |
+| host-exec → host commands | Loopback bridge on `127.0.0.1:8786`; `POST /exec` with `X-Host-Exec-Token` runs a fixed argv list directly (no shell) after allowlist, path jail, forbidden-pattern and confirm checks; every call recorded as JSONL receipt | `host-exec-rs/src/server.rs`, `src/policy.rs`, `src/exec.rs`, `tests/bridge.rs`; `host-exec policy --json`; `curl :8786/health` |
 | littlebit → profile alias | `littlebit-wire` writes `model.aliases.littlebit` (`model: littlebit`, `provider: custom`, `base_url: http://127.0.0.1:8081/v1`, `api_key: local`) + SOUL local-seat section | `hermes-powerkit/src/littlebit_wire.rs` |
 | free-council → `~/.hermes/.env` | Key paste writes provider key to `~/.hermes/.env` with mode 0600; lookup checks default `.env` first, then a configured fallback profile | `free-council-rs/src/envfile.rs` (`ENV_MODE = 0o600`), `src/state.rs`, `src/server.rs` |
 | free-council → profiles | `seats sync` creates `free-<provider>` Hermes profiles and copies the key into the profile `.env` (0600) | `free-council-rs/src/seats.rs` |
@@ -435,6 +439,7 @@ the pushed `lobby group ask`:
 |---|---|---|---|
 | 8788 | `powerkit-hub` (`powerkit-android/hub`) | `--bind` / `--port` args; host unit binds `0.0.0.0` | `GET /health` returns `ok`; `/api/actions`, `/run/<id>`, `/api/run/<id>`, `/api/littlebit?status=1` |
 | 8790 | `lobby-hub` (`lobby-hub-rs`) | `--bind` default `0.0.0.0`, `--port` default 8790 | `GET /health` JSON (`ok`, `service`, `version`, `lobby_group_available`, `lobby_binary`, `receipts_dir`, `host`, `port`) |
+| 8786 | `host-exec` (`host-exec-rs`) | loopback only (`127.0.0.1` enforced), `--port` default 8786 | `GET /health` public JSON (`ok`, `service`, `version`, `bind`, `port`, `default_deny`, `allow_count`, `receipts_file`); `POST /exec`, `GET /receipts`, `GET /policy` need `X-Host-Exec-Token` |
 | 8787 | `lobby up` board (`lobby-multiplayer-rs`) | `--port 8787` in docs/quick start | `GET /lobby` page, `GET /api/events` SSE |
 | 8787 (default) / 37905 (service example) | `free-council serve` | binary default `--port 8787 --bind 127.0.0.1`; host unit example uses `--port 37905 --bind 0.0.0.0 --token <secret>` | token path `/t/<token>`; every other route 404 |
 | 11437 | `littlebit serve` (`littlebit-hermes-rs`) | `127.0.0.1` default host | `/api/health`, `/api/status`, `/api/hardware`, `/api/reflex/*`, `/api/packs/verify`, `/api/chat_proxy` |
@@ -466,8 +471,9 @@ the pushed `lobby group ask`:
 | `~/.local/share/littlebit/seats.json` | `littlebit multi start/stop` | multi-seat runtime state (`--state-dir` overrides) |
 | `~/.local/share/lobby/group-receipts/` | `lobby group ask` | one JSON receipt per group run |
 | `~/.local/share/researcher-loop/{library,datasets}/` | `research-worker` | dated digests, per-item notes, extractive JSONL datasets |
-| `~/.local/bin/<binary>` | part `install.sh` | `hermes-powerkit`, `littlebit`, `lobby`, `lobby-hub`, `free-council`, `hermes-tui`, `research-worker`, `audit-agent`, `powerkit-hub`, `stack-sync` |
-| `~/.config/systemd/user/*.service|.timer` | installers | `powerkit-hub`, `lobby-hub`, `free-council-serve`, `free-council-daily.timer`, `researcher-loop.timer`, `hermes-gateway`, `hermes-stack-sync.timer` |
+| `~/.local/bin/<binary>` | part `install.sh` | `hermes-powerkit`, `littlebit`, `lobby`, `lobby-hub`, `free-council`, `hermes-tui`, `research-worker`, `audit-agent`, `powerkit-hub`, `host-exec`, `stack-sync` |
+| `~/.config/hermes-hubs/host-exec.{token,allow}` + `host-exec-receipts.jsonl` | `host-exec serve` | 0600 loopback token, default-deny allowlist (7 commands), JSONL receipts for every `/exec` call |
+| `~/.config/systemd/user/*.service|.timer` | installers | `powerkit-hub`, `lobby-hub`, `host-exec`, `free-council-serve`, `free-council-daily.timer`, `researcher-loop.timer`, `hermes-gateway`, `hermes-stack-sync.timer` |
 
 ---
 
@@ -481,6 +487,7 @@ the pushed `lobby group ask`:
 | `littlebit` | littlebit-hermes-rs | `packs verify|from-profile|create|list`, `reflex evaluate`, `ledger`, `compound build|list|verify|quant-estimate`, `distill build|traces`, `multi start|status|stop|plan`, `runtime start|stop|status`, `serve`, `doctor` | `multi status --json`, `compound list --json`, `reflex evaluate` output; abstain reasons |
 | `lobby` | lobby-multiplayer-rs | `up`, `work`, `group ask --question ... [--json] [--dry-run]` | `group ask --json`; receipts in `~/.local/share/lobby/group-receipts/` |
 | `lobby-hub` | lobby-hub-rs | `--bind`, `--port`, `--token`, `--timeout`, `--lobby-bin`, `--receipts-dir`, `--profiles-dir` | HTTP JSON; argv-only call to `lobby` |
+| `host-exec` | host-exec-rs | `serve [--port --token-file --allow-file --receipts-file --bind]`, `call [--cwd --timeout-ms --confirm] -- ARGV...`, `status [--json]`, `policy [--json]`, `receipts [--limit] [--json]` | `/exec` JSON `{ok,exit_code,stdout,stderr,receipt_id}`; policy refusal exit 2; remote exit code preserved; loopback only |
 | `free-council` | free-council-rs | `refresh`, `daily`, `serve`, `seats list|sync`, `council "Q" [--max-seats N] [--timeout S]` | prints `SINGLE-MODEL` unless 2+ seats answer; receipts |
 | `hermes-tui` | hermes-tui-rs | `-p PROFILE`, `--resume latest`, `--hermes PATH`, `--no-stack`, `--theme` | spawns `hermes ... --format stream-json`; stack panel |
 | `research-worker` | researcher-loop-rs | `run`, `plan`, `teach`, `cron install` | JSONL datasets with `provenance: extractive`; `source_url` |
@@ -495,6 +502,7 @@ the pushed `lobby group ask`:
 |---|---|---|
 | `powerkit-hub` (:8788) | `GET /`, `GET /health`, `GET /api/actions`, `GET /api/littlebit?status=1`, `POST /run/<id>`, `POST /api/run/<id>` | 12 fixed actions: `knowledge`, `consolidate`, `usage`, `packs`, `verify-models`, `sync-souls`, `organize-skills`, `free-council`, `council-seats`, `doctor`, `tiny-status`, `small-models-report` |
 | `lobby-hub` (:8790) | `GET /`, `GET /health`, `POST /ask`, `GET /api/group?question=...&users=N`, `GET /api/receipts` | mobile page + JSON API; token via `X-Lobby-Token` or `?token=` |
+| `host-exec` (:8786) | `GET /health` (public), `POST /exec`, `GET /receipts?limit=N`, `GET /policy` | fixed-argv host command bridge; `X-Host-Exec-Token` on everything except `/health`; plugin adds `GET /api/plugins/host-exec/status`, `POST /api/plugins/host-exec/exec` |
 | `lobby up` (:8787) | `GET /lobby`, `GET /api/events` | board page (worker bootstrap `curl .../lobby`), SSE events |
 | `littlebit serve` (:11437) | `GET /api/health`, `/api/status`, `/api/hardware`, `/api/packs/verify`, `/api/chat_proxy`, `/api/reflex/{ledger,packs,hotload_status,evaluate,hotload_sync,install_pack}`, `/api/serve`, `/api/stop` | mission-control hub (loopback) |
 | `free-council serve` (8787 default; 37905 service example) | `GET /t/<token>`, `POST /t/<token>/key` | token-gated page + key paste; everything else 404 |
@@ -533,6 +541,7 @@ the pushed `lobby group ask`:
 | Whole-stack status looks wrong | stale binaries, service down, hub down, pack not verified | `hermes-powerkit stack-status` (or `--json`); `hermes-powerkit doctor` | hermes-powerkit |
 | `:8788` does not answer | `powerkit-hub` not running or wrong bind | `curl -fsS http://127.0.0.1:8788/health`; `systemctl --user status powerkit-hub`; `powerkit-hub --list-actions` | powerkit-android |
 | `:8790` does not answer or `/ask` fails | `lobby-hub` down, `lobby` binary missing, token mismatch | `curl -fsS http://127.0.0.1:8790/health`; `lobby --version`; `lobby group ask --dry-run --question ping` | lobby-hub-rs / lobby-multiplayer-rs |
+| `:8786` does not answer or `/exec` is refused | `host-exec` unit down, token file missing/mismatch, command not allowlisted, cwd outside jail, `confirm_required` | `host-exec status --json`; `host-exec policy`; `host-exec receipts --limit 5`; `curl -fsS http://127.0.0.1:8786/health` | host-exec-rs |
 | Group ask picks wrong profiles or seems slow | relevance score/auto effort, low `--users`, timeout | `lobby group ask --dry-run --question "..." --json` shows plan/scores/effort | lobby-multiplayer-rs |
 | Local seat 404 / connection refused | no `littlebit multi` seat running, port collision on 8081, alias missing | `littlebit multi status --json`; `littlebit packs verify`; `hermes-powerkit littlebit-wire --status` / `verify-models`; check `model.aliases.littlebit.base_url` | littlebit-hermes-rs / hermes-powerkit |
 | Model answers instead of abstaining | skill not trained/verified | `littlebit reflex evaluate --prompt "..."`; `littlebit ledger`; retrain/eval before use | littlebit-hermes-rs |
@@ -578,6 +587,7 @@ the pushed `lobby group ask`:
 | 21 | Mobile app connects through `hermes-mobile-app-connector` platform plugin | `plugin.yaml` (`kind: platform`, mobile tools); config `plugins.enabled` | partially verified; pairing/connection flow **to verify** |
 | 22 | `approvals.mode: "off"` is set; choices manual/smart/off; `hermes approvals test` dry-runs guards with hardline/deny before yolo/off bypass | `~/.hermes/config.yaml`; `hermes-agent/hermes_cli/web_server_config.py:145`; `hermes approvals test --help`; `approvals_test.py` comments | verified |
 | 23 | Plugin/theme hot-reload cache semantics need restart or reload? | not tested on Electron/webapp | **to verify** |
+| 28 | `host-exec` bridge (:8786): loopback-only bind, 0600 token, default-deny allowlist (7 commands), cwd jail `~/projects` + `~/.hermes`, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; plugin + skill + HostExec screen | `host-exec-rs/tests/bridge.rs` (9 integration tests), 33 unit tests; `host-exec policy --json`; `host-exec status --json`; release `v0.1.0` assets + `SHA256SUMS.txt` | verified (local tests + release workflow; live host service install checked separately) |
 | 24 | `bot-avatars-rs` exists locally with binary `bot-avatars` and repo URL, but is not published | local `Cargo.toml`; `gh repo view` failed; `stack.json` status pending | verified (pending); CLI/profile flow **to verify** |
 | 25 | `stack-sync check`/`apply`/`watch` behavior, generated markers, systemd timer, CI job | `src/main.rs`; unit tests; `cargo test`; `stack-sync check` run after setup | verified by this repo's tests/run; see CHANGELOG/commit |
 | 26 | Rule source of truth: `hermes-powerkit/assets/SOUL.md`, deployed to `~/.hermes/SOUL.md` + all profiles with 600 modes | deployed by this task's verification (19/19 files, rules 1–70); backup in `attic/` | verified |
