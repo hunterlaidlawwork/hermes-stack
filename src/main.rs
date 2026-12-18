@@ -370,9 +370,12 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
         return;
     }
     let dir = root.join(path);
+    if is_private(p) && !dir.join(".git").exists() {
+        // Private parts are not cloneable by public CI; skip when not checked out.
+        return;
+    }
     if !dir.is_dir() {
         if is_private(p) {
-            // Private parts are not cloneable by public CI; skip when absent.
             return;
         }
         errors.push(format!(
