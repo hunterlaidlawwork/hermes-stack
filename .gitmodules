@@ -73,3 +73,7 @@
 	path = ciphersphere-rs
 	url = git@github.com:hunterlaidlawwork/ciphersphere-rs.git
 	branch = main
+[submodule "ballast-rs"]
+	path = ballast-rs
+	url = git@github.com:hunterlaidlawwork/ballast-rs.git
+	branch = main

@@ -1330,6 +1330,69 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/ciphersphere-rs"
       }
+    },
+    {
+      "name": "ballast-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 20,
+      "role": "investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes",
+      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like — with measured caveats and a not-financial-advice disclaimer in every output.",
+      "repo": "https://github.com/hunterlaidlawwork/ballast-rs",
+      "path": "ballast-rs",
+      "docs": "README.md",
+      "binary": "ballast",
+      "hub": null,
+      "contract": "CLI fetch|advise|strategies|plan|calc|fees|compare|risk|market|quotes|crypto; global --json and --prices PATH; wide CSV or folder via --prices (wide date,SYM,... or SYM_1d.csv folder) or ~/.local/share/ballast/prices.csv; 10 static strategies with vol-targeted de-risk-only sizing capped at 1.0x (no leverage), 2 bps slippage; summary stats, daily/monthly bootstrap distributions with deterministic seed, fee drag, wrapper costs, plan drift orders (SYM=UNITS) and compare dollar holdings; risk quiz; live public endpoints Yahoo Finance chart, Kraken Ticker/OHLC, CNBC RSS; no broker connection, no orders, no bundled market data; every text output ends with disclaimer and every JSON payload has not_financial_advice=true and disclaimer; skill finance/ballast.",
+      "submodule_sha": "a71f68baae95a03d3fbabb09082dc23b14d81a7b",
+      "self_url": "https://github.com/hunterlaidlawwork/ballast-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "ballast-rs",
+        "tagline": "Measured investing strategies, portfolio sizing and drift, bootstrap contribution ranges, risk quiz and live public quotes. Educational, not advice.",
+        "what_it_is": "Rust library and CLI (`ballast`) for an honest investing workflow. Ten documented static strategies measured on one window; volatility-targeted sizing capped at 1.0x (de-risk only, no leverage); target dollars/units and drift orders from units held; a bootstrap distribution for contribution plans and forward ranges (p10/median/p90, P(loss), worst trough), deterministic per seed; fee drag and account-wrapper costs; a holdings-vs-strategy comparison from dollar values; a five-question risk quiz; live quotes from Yahoo Finance and Kraken plus CNBC RSS headlines; real historical crypto risk statistics. Every text output ends with a not-financial-advice disclaimer and every JSON payload carries not_financial_advice and disclaimer. No broker connection, no orders, no bundled market data.",
+        "why_it_exists": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like, with measured caveats instead of return promises.",
+        "who_uses_it": [
+          "Hermes profiles and operators who want measured portfolio maths",
+          "anyone comparing a real holdings list against a documented allocation",
+          "CI or scripts that need a deterministic, JSON-addressable risk calculator"
+        ],
+        "inputs": [
+          "daily closes CSV (wide `date,SYM,...`) or a folder of SYM_1d.csv files via --prices, $BALLAST_PRICES, or ~/.local/share/ballast/prices.csv",
+          "public endpoints for fetch/quotes/crypto: Yahoo Finance chart API, Kraken Ticker/OHLC, CNBC RSS",
+          "user inputs: balance, wrapper (RRSP/TFSA/TAXABLE), strategy name, holdings or current units, quiz answers"
+        ],
+        "outputs": [
+          "text reports (advise, strategies, plan, calc, fees, compare, risk, market, quotes, crypto) with disclaimer",
+          "JSON payloads with not_financial_advice=true and disclaimer (global --json)",
+          "fetched wide price CSV via `ballast fetch`"
+        ],
+        "interfaces": {
+          "cli": [
+            "ballast fetch [--range 20y] [--symbols LIST] [--out FILE]",
+            "ballast advise [--balance N] [--wrapper RRSP|TFSA|TAXABLE] [--strategy NAME] [--current SYM=UNITS] [--json]",
+            "ballast strategies [--balance N] [--json]",
+            "ballast plan [--balance N] [--strategy NAME] [--current SYM=UNITS] [--json]",
+            "ballast calc [--initial N] [--monthly N] [--years N] [--strategy NAME] [--paths N] [--seed N] [--json]",
+            "ballast fees [--monthly N] [--years N] [--json]",
+            "ballast compare --holdings SYM=DOLLARS[,...] [--strategy NAME] [--balance N] [--json]",
+            "ballast risk [--answers 0-3,...] [--json]",
+            "ballast market [--json]",
+            "ballast quotes [--stocks LIST] [--coins LIST] [--news] [--json]",
+            "ballast crypto [--coins LIST] [--json]"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill finance/ballast (skills/ballast/SKILL.md)"
+          ]
+        },
+        "health_check": "ballast --version && ballast strategies --json",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/ballast-rs"
+      }
     }
   ]
 }
