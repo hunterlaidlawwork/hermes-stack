@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "target": "Rust 2021",
   "license": "MIT",
-  "tagline": "One clone, every part \u2014 separate repos, visible folders",
+  "tagline": "One clone, every part — separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
   "updated": "2026-12-18",
@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "36e349db97104bbd8722b9f7ed47a652f8fd58de",
+      "submodule_sha": "3a884189ae60bda40b5dd49abe6bb69e7ff3ea01",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "2655eb61e83b865b2a2c03551e07d9c910f0d5b3",
+      "submodule_sha": "c8c811c3972ca4cd35ddc3f867479b59c8639c6d",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -984,7 +984,7 @@
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "de9de6213ceacf9c4126add7364f3fb34f0e3ac6",
+      "submodule_sha": "c93e301002ca7292e281d767e8b9f478f005cb1f",
       "self_url": "https://github.com/hunterlaidlawwork/claude-code-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
