@@ -39,15 +39,15 @@
 	url = https://github.com/hunterlaidlawwork/bot-avatars-rs
 [submodule "platform-dev-rs"]
 	path = platform-dev-rs
-	url = git@github.com:hunterlaidlawwork/platform-dev-rs.git
+	url = https://github.com/hunterlaidlawwork/platform-dev-rs.git
 	branch = main
 [submodule "config-ref-rs"]
 	path = config-ref-rs
-	url = git@github.com:hunterlaidlawwork/config-ref-rs.git
+	url = https://github.com/hunterlaidlawwork/config-ref-rs.git
 	branch = main
 [submodule "license-guard-rs"]
 	path = license-guard-rs
-	url = git@github.com:hunterlaidlawwork/license-guard-rs.git
+	url = https://github.com/hunterlaidlawwork/license-guard-rs.git
 	branch = main
 [submodule "host-exec-rs"]
 	path = host-exec-rs
@@ -55,48 +55,48 @@
 	branch = main
 [submodule "agent-cli-rs"]
 	path = agent-cli-rs
-	url = git@github.com:hunterlaidlawwork/agent-cli-rs.git
+	url = https://github.com/hunterlaidlawwork/agent-cli-rs.git
 	branch = main
 [submodule "imgrid-rs"]
 	path = imgrid-rs
-	url = git@github.com:hunterlaidlawwork/imgrid-rs.git
+	url = https://github.com/hunterlaidlawwork/imgrid-rs.git
 	branch = main
 [submodule "triad-forge-rs"]
 	path = triad-forge-rs
-	url = git@github.com:hunterlaidlawwork/triad-forge-rs.git
+	url = https://github.com/hunterlaidlawwork/triad-forge-rs.git
 	branch = main
 [submodule "secure-tree-rs"]
 	path = secure-tree-rs
-	url = git@github.com:hunterlaidlawwork/secure-tree-rs.git
+	url = https://github.com/hunterlaidlawwork/secure-tree-rs.git
 	branch = main
 [submodule "ciphersphere-rs"]
 	path = ciphersphere-rs
-	url = git@github.com:hunterlaidlawwork/ciphersphere-rs.git
+	url = https://github.com/hunterlaidlawwork/ciphersphere-rs.git
 	branch = main
 [submodule "ballast-rs"]
 	path = ballast-rs
-	url = git@github.com:hunterlaidlawwork/ballast-rs.git
+	url = https://github.com/hunterlaidlawwork/ballast-rs.git
 [submodule "jarvis-vr-rs"]
 	path = jarvis-vr-rs
-	url = ssh://git@github.com/hunterlaidlawwork/jarvis-vr-rs.git
+	url = https://github.com/hunterlaidlawwork/jarvis-vr-rs.git
 	branch = main
 [submodule "demiurge-rs"]
 	path = demiurge-rs
-	url = git@github.com:hunterlaidlawwork/demiurge-rs.git
+	url = https://github.com/hunterlaidlawwork/demiurge-rs.git
 	branch = main
 [submodule "announce-rs"]
 	path = announce-rs
-	url = git@github.com:hunterlaidlawwork/announce-rs.git
+	url = https://github.com/hunterlaidlawwork/announce-rs.git
 	branch = main
 [submodule "oldpy-rs"]
 	path = oldpy-rs
-	url = git@github.com:hunterlaidlawwork/oldpy-rs.git
+	url = https://github.com/hunterlaidlawwork/oldpy-rs.git
 	branch = main
 [submodule "hermes-port-rs"]
 	path = hermes-port-rs
-	url = git@github.com:hunterlaidlawwork/hermes-port-rs.git
+	url = https://github.com/hunterlaidlawwork/hermes-port-rs.git
 	branch = main
 [submodule "artbridge-rs"]
 	path = artbridge-rs
-	url = git@github.com:hunterlaidlawwork/artbridge-rs.git
+	url = https://github.com/hunterlaidlawwork/artbridge-rs.git
 	branch = main
