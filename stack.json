@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "bdb6e919bc7c50b76d8fdbc6aa9a3ca85d799b02",
+      "submodule_sha": "431d27ff47bed5ed41fc0a2b69bcc89165280a85",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -463,7 +463,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "b8d8f13abcec2a9a567905a6a2bd3003d120df77",
+      "submodule_sha": "38f0271f4e1633f5f7faa5c047983cb4054baf5a",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
