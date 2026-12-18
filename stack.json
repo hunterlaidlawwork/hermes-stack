@@ -1613,6 +1613,75 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/announce-rs"
       }
+    },
+    {
+      "name": "oldpy-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 24,
+      "role": "parity smoke test",
+      "why": "Rust rebuild of oldpy (print(1)); proves the port pipeline end to end",
+      "repo": "https://github.com/hunterlaidlawwork/oldpy-rs",
+      "path": "oldpy-rs",
+      "docs": "README.md",
+      "binary": "oldpy",
+      "hub": null,
+      "contract": "CLI oldpy: prints 1 + newline, exit 0, empty stderr, ignores trailing args; flags --version and --help; library oldpy_rs (one(), line(), VALUE); skill utility/oldpy.",
+      "submodule_sha": "e1d5800490dda4f1e6e25bbc9121720f44b93034",
+      "self_url": "https://github.com/hunterlaidlawwork/oldpy-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "oldpy-rs",
+        "tagline": "Rust rebuild of oldpy: prints 1.",
+        "what_it_is": "Rust library (`oldpy_rs`) and CLI (`oldpy`) that reproduce the original one-line Python program `print(1)` byte-for-byte: stdout `1\\n`, exit 0, empty stderr, trailing args ignored, plus clap `--version` and `--help`.",
+        "why_it_exists": "Small parity target that proves the hermes-port Rust rebuild pipeline end to end: repo shape, behaviour tests, CI, release and stack part.",
+        "who_uses_it": [
+          "hermes-stack",
+          "parity and CI smoke checks for the port pipeline"
+        ],
+        "inputs": [
+          "no arguments (any trailing arguments are accepted and ignored, matching Python argv behavior)"
+        ],
+        "outputs": [
+          "stdout line `1` (with trailing newline)"
+        ],
+        "interfaces": {
+          "cli": [
+            "oldpy",
+            "oldpy --version",
+            "oldpy --help"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill utility/oldpy (skills/oldpy/SKILL.md)"
+          ]
+        },
+        "health_check": "oldpy --version && test \"$(oldpy)\" = \"1\"",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-stack"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/oldpy-rs"
+      }
+    },
+    {
+      "name": "hermes-port-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 24,
+      "role": "port a machine's prior AI setup into Hermes \u2014 scan, plan, safe apply, Rust rebuild plans",
+      "why": "Adopting Hermes must not lose prior provider keys, chats, skills or projects; one tool inventories them without leaking a secret and ports them in with backups.",
+      "repo": "git@github.com:hunterlaidlawwork/hermes-port-rs.git",
+      "path": "hermes-port-rs",
+      "docs": "README.md",
+      "binary": "hermes-port",
+      "hub": null,
+      "contract": "",
+      "submodule_sha": "02ddb9941b0a651b03e659e0155ebda00fb77fac",
+      "self_url": null,
+      "self": null
     }
   ]
 }

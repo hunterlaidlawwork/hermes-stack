@@ -88,3 +88,11 @@
 	path = announce-rs
 	url = git@github.com:hunterlaidlawwork/announce-rs.git
 	branch = main
+[submodule "oldpy-rs"]
+	path = oldpy-rs
+	url = git@github.com:hunterlaidlawwork/oldpy-rs.git
+	branch = main
+[submodule "hermes-port-rs"]
+	path = hermes-port-rs
+	url = git@github.com:hunterlaidlawwork/hermes-port-rs.git
+	branch = main
