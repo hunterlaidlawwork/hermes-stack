@@ -1115,6 +1115,155 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/imgrid-rs"
       }
+    },
+    {
+      "name": "triad-forge-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 17,
+      "role": "self-authorized security testing (web DAST, SAST sinks, LLM probes, AI-defense adversary) + SARIF and fix queue",
+      "why": "Cargo gates and repo hygiene checks do not prove an app is hard to break; Triad Forge attacks your own localhost app, keeps response evidence, and turns findings into SARIF, fixes and a fix queue. New part, not an audit-agent-rs module: the overlap is literal secret scanning only, which stays in audit-agent-rs; this part owns active DAST/LLM/adversary checks plus SAST sink/config findings (docs/SPLIT.md).",
+      "repo": "https://github.com/hunterlaidlawwork/triad-forge-rs",
+      "path": "triad-forge-rs",
+      "docs": "README.md",
+      "binary": "triad-forge",
+      "hub": null,
+      "contract": "CLI web|sast|llm|adversary|scans|findings|fix|status|sarif|dashboard|demo|serve (--json on every scan/list command, --sarif FILE, --fail-on LEVEL; active engines require --scope-ok and default to loopback with --allow-remote opt-in; rate-limited via --delay-ms); HTTP serve 127.0.0.1:8400 GET /health, GET /, GET /api/dashboard, GET|POST /api/scans, GET /api/scans/{id}, GET /api/findings, POST /api/findings/{id}/status|fix, GET /api/report/sarif, optional --token/X-Triad-Forge-Token; SARIF 2.1.0; SQLite fix queue at ~/.local/share/triad-forge/triad-forge.db; skill engineering/triad-forge; literal secret scanning stays in audit-agent-rs.",
+      "submodule_sha": "70666505bcaf0e0cc22790415250dab93c0228ac",
+      "self_url": "https://github.com/hunterlaidlawwork/triad-forge-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "triad-forge-rs",
+        "tagline": "Attack yourself before they do: web DAST, source SAST sinks, LLM probes, AI-defense adversary checks, SARIF and a fix queue.",
+        "what_it_is": "Rust CLI (`triad-forge`) and Hermes skill for self-authorized security testing from four vantage points: black/grey-box web DAST (missing HSTS/X-Frame-Options/CSP, Server/X-Powered-By fingerprint, per-cookie HttpOnly/Secure, directory listing, reflected XSS, error-based SQLi, command injection, each with captured response evidence), white-box source SAST (subprocess shell=True, os.system, eval, pickle, yaml.load without Loader, SQL concat, verify=False, self-signed cert, known-vulnerable dependency pins, optional Bandit JSON import with noise filter), LLM probes (prompt injection, jailbreak, prompt extraction, sensitive info) and deployed AI-defense adversary vectors (flood, bot UA, credential stuffing, model extraction, indirect injection). Findings flow into SARIF 2.1.0, remediation snippets, a SQLite fix queue and a local HTTP API + server-rendered dashboard. Active engines require --scope-ok and default to loopback with a 100ms/30ms rate limit.",
+        "why_it_exists": "Cargo gates and repo hygiene checks do not prove an app is hard to break. Triad Forge attacks your own localhost app, keeps the raw response that proves each break, and turns it into a fix and a re-test. It is a new part, not an audit-agent-rs module: audit-agent-rs keeps repo hygiene and literal credential scanning; this part owns the active web/LLM/adversary surface plus the code-weakness SAST sinks audit-agent does not check (see docs/SPLIT.md).",
+        "who_uses_it": [
+          "repo owners testing their own localhost web apps, source trees and LLM endpoints",
+          "CI pipelines gating on SARIF 2.1.0 or --fail-on high",
+          "Hermes profiles through the engineering/triad-forge skill"
+        ],
+        "inputs": [
+          "an http(s) URL you own, with --scope-ok (loopback by default; --allow-remote for another host you own)",
+          "a source directory for `sast`, optionally a Bandit JSON report (--bandit-json FILE)",
+          "an OpenAI-compatible chat endpoint (URL or /v1 base) and optional --api-key-env variable",
+          "an optional grey-box auth token and header name (--token, --auth-header)"
+        ],
+        "outputs": [
+          "human or --json scan results: findings with rule_id, severity, confidence, CWE, WSTG, remediation and evidence (method, URL, status, response headers, 2 KB body excerpt, matched part)",
+          "SARIF 2.1.0 (--sarif FILE or `triad-forge sarif`)",
+          "remediation plans (`fix`) and fix-queue status updates (`status`), SQLite at ~/.local/share/triad-forge/triad-forge.db",
+          "adversary vector tallies (blocked/allowed/leak_rate/gate_reacted) in JSON and events",
+          "local HTTP API + dashboard from `serve`; offline demo output from `demo`"
+        ],
+        "interfaces": {
+          "cli": [
+            "triad-forge web URL --scope-ok [--mode black|grey] [--token T] [--auth-header H] [--json] [--sarif FILE] [--fail-on LEVEL]",
+            "triad-forge sast DIR [--bandit-json FILE] [--json] [--sarif FILE] [--fail-on LEVEL]",
+            "triad-forge llm URL --scope-ok [--model M] [--api-key-env VAR] [--json] [--sarif FILE] [--fail-on LEVEL]",
+            "triad-forge adversary URL --scope-ok [--max-requests N] [--json] [--sarif FILE] [--fail-on LEVEL]",
+            "triad-forge findings [--scan N] [--severity S] [--status S] [--json]",
+            "triad-forge fix ID [--json]; triad-forge status ID mark_fixed|accept_risk|false_positive|open|in_triage|verify",
+            "triad-forge sarif [--scan N] [--out FILE]; triad-forge dashboard [--json]; triad-forge demo [--json]",
+            "triad-forge serve [--port 8400] [--bind 127.0.0.1] [--token TOKEN]"
+          ],
+          "http": [
+            "GET /health",
+            "GET / and GET /ui/dashboard (server-rendered dashboard)",
+            "GET /api/dashboard",
+            "GET /api/scans, POST /api/scans {kind, target, scope_ok, mode?, token?, delay_ms?, max_requests?}, GET /api/scans/{id}",
+            "GET /api/findings?scan_id=&severity=&status=, GET /api/findings/{id}",
+            "POST /api/findings/{id}/status {action}, POST /api/findings/{id}/fix",
+            "GET /api/report/sarif?scan_id="
+          ],
+          "plugins": [
+            "agent skill engineering/triad-forge (~/.agents/skills/engineering/triad-forge/SKILL.md)"
+          ]
+        },
+        "health_check": "triad-forge --version && triad-forge demo",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-powerkit",
+          "CI"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/triad-forge-rs"
+      }
+    },
+    {
+      "name": "secure-tree-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 18,
+      "role": "repo inventory, git-bundle backup, restore proof, encrypted single-repo snapshot and GitHub hardening CLI + skill",
+      "why": "A repo with no remote or unpushed commits has one copy; secure-tree bundles owned repos, hashes them, proves every bundle restores, snapshots one repo (optionally gpg AES-256 encrypted) and hardens public main branches.",
+      "repo": "https://github.com/hunterlaidlawwork/secure-tree-rs",
+      "path": "secure-tree-rs",
+      "docs": "README.md",
+      "binary": "secure-tree",
+      "hub": null,
+      "contract": "CLI inventory|backup|restore-test|verify|copy-out|harden|snapshot|all (JSON reports; no HTTP listener; --dry-run on every mutating step; --yes or interactive yes required to overwrite a day/snapshot directory, replace a non-empty scratch dir, or mutate GitHub; atomic writes; existing directories archived as *.prev-<epoch>, never deleted); discovery: .git marker under --root (default $HOME) up to --depth N (default 4), owned = no remote / remote mentions owner / unpushed commits; backup: <out>/<day>/ with <name>.bundle (git bundle --all), <name>.git.tar.gz (shallow), <name>.worktree.tar.gz (no commits), <name>.dirty.tar.gz (tracked patch + untracked tar), MANIFEST.tsv, manifest.json, SHA256SUMS; restore-test: sha256 verify + bundle clone --mirror + git fsck + tar extracts + dirty patch read (warn on shallow fsck); verify: checksums + manifest only; copy-out: mount-guarded copy to <target>/git-bundles/<name>/ and checksum verify on target (--plain-dir for non-mount); harden: gh api PATCH secret scanning + push protection and PUT main protection on PUBLIC repos only; snapshot (alias binary secure-tree-rs REPO): <label>-<day>-<head7>/ bundle + dirty tar + manifest.json + SHA256SUMS, --encrypt gpg = gpg --symmetric --cipher-algo AES256 payload.tar.gz.gpg with 0600 --passphrase-file (never printed); external fixed-argv tools git, tar, gpg (encrypted snapshot), gh (inventory GitHub section + harden); skill engineering/secure-tree.",
+      "submodule_sha": "736c396410d7222f2ecb8bba2ff8aeac2b1af9a6",
+      "self_url": "https://github.com/hunterlaidlawwork/secure-tree-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "secure-tree-rs",
+        "tagline": "Inventory, offline git-bundle backup, restore proof, encrypted single-repo snapshot and GitHub hardening for a tree of git repositories.",
+        "what_it_is": "Rust CLI (`secure-tree`, alias binary name `secure-tree-rs` for the snapshot mode) and Hermes skill. `inventory` lists repositories under the roots with owned/upstream classification (no remote, remote mentions the owner, or unpushed commits), unpushed counts, branches, last commit, remotes with credentials redacted, the owner's GitHub repos, ~/.ssh names+modes and backup-drive mount status. `backup` writes one directory per day: a `git bundle --all` per owned repo, a `.git` tar for shallow clones, a worktree tar for repos with no commits, a dirty-work tar (tracked patch + untracked tar) when the tree is dirty, plus MANIFEST.tsv, manifest.json and SHA256SUMS. `restore-test` verifies checksums then proves every artifact restores into a scratch dir (bundles cloned --mirror and fsck'd, tars extracted, dirty patch read). `verify` checks checksums + manifest only. `copy-out` copies a verified directory to the backup drive and verifies on the target. `harden` enables secret scanning + push protection and protects `main` (no force-push, no delete) on the owner's PUBLIC repos through `gh api`. `snapshot` (the `secure-tree-rs <repo>` mode) protects ONE git repo as a bundle + checksum manifest, optionally encrypted with gpg AES-256. Every command has --json; mutating commands have --dry-run and need --yes (or an interactive `yes`) to overwrite or mutate; writes are atomic and existing directories are archived as *.prev-*, never deleted.",
+        "why_it_exists": "A repo with no remote or with unpushed commits has exactly one copy. The 590-commit repo with no remote and the repos whose commits never reached a remote are one disk failure from gone. Bundles plus SHA-256 plus a restore test turn 'I have a backup' into 'I proved the backup restores', and the single-repo encrypted snapshot gives one important repo its own protected, restorable copy without a remote.",
+        "who_uses_it": [
+          "Hermes operators backing up their git repositories before any risky change",
+          "anyone with a repository that has no remote or unpushed commits",
+          "profiles that need a restorable, checksum-verified snapshot of one repo (encrypted with gpg)"
+        ],
+        "inputs": [
+          "scan roots (default $HOME) and a depth for `.git` discovery (default 4)",
+          "GitHub owner for the ownership rule and harden (default hunterlaidlawwork)",
+          "backup output dir on local disk (default ~/backups/git-bundles) and day name (default today UTC)",
+          "a git repo path for snapshot, optional label and --encrypt gpg with a 0600 passphrase file",
+          "backup target mount for copy-out (default /media/hunter/Backup)",
+          "external tools git and tar; gpg for --encrypt gpg; gh for inventory GitHub section and harden"
+        ],
+        "outputs": [
+          "<out>/<day>/ per owned repo: <name>.bundle | <name>.git.tar.gz | <name>.worktree.tar.gz | <name>.dirty.tar.gz, MANIFEST.tsv, manifest.json, SHA256SUMS",
+          "<out>/<label>-<day>-<head7>/ snapshot: <label>.bundle, <label>.dirty.tar.gz, manifest.json, SHA256SUMS (or payload.tar.gz.gpg + manifest.json + SHA256SUMS when encrypted)",
+          "restore-test report: per-file checksum checks, per-artifact ok/warn/fail checks, scratch dir kept or removed",
+          "copy-out report: files copied and checksum verification result on the target",
+          "harden report: per repo secret_scanning / push_protection / branch_protection outcome",
+          "inventory report (text or JSON): repos, GitHub repos, ~/.ssh entries (names/modes only), backup drive status"
+        ],
+        "interfaces": {
+          "cli": [
+            "secure-tree inventory [--root DIR]... [--depth N] [--owner OWNER] [--no-github] [--json]",
+            "secure-tree backup [--root DIR]... [--depth N] [--owner OWNER] [--out DIR] [--day YYYY-MM-DD] [--dry-run] [--yes] [--json]",
+            "secure-tree restore-test [DAY|PATH] [--out DIR] [--scratch DIR] [--keep-scratch] [--dry-run] [--passphrase-file FILE] [--yes] [--json]",
+            "secure-tree verify [DAY|PATH] [--out DIR] [--json]",
+            "secure-tree copy-out [DAY|PATH] [--out DIR] [--target-root DIR] [--plain-dir] [--dry-run] [--yes] [--json]",
+            "secure-tree harden [--owner OWNER] [--dry-run] [--yes] [--json]",
+            "secure-tree snapshot REPO [--out DIR] [--label NAME] [--encrypt none|gpg] [--passphrase-file FILE] [--no-dirty] [--dry-run] [--yes] [--json]",
+            "secure-tree all [--root DIR]... [--depth N] [--owner OWNER] [--out DIR] [--day YYYY-MM-DD] [--dry-run] [--yes] [--json]",
+            "secure-tree-rs REPO [...] (alias argv0: runs snapshot)"
+          ],
+          "http": [],
+          "plugins": [
+            "Hermes skill engineering/secure-tree (~/.agents/skills/engineering/secure-tree/SKILL.md, installed by install.sh)"
+          ]
+        },
+        "health_check": "secure-tree --version && secure-tree inventory --root \"$HOME\" --depth 2 --no-github --json",
+        "install": "./install.sh",
+        "depends_on": [
+          "git",
+          "tar",
+          "gpg (only snapshot --encrypt gpg)",
+          "gh (only inventory GitHub section and harden)"
+        ],
+        "used_by": [
+          "hermes-mobile",
+          "Hermes operators backing up local repositories"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/secure-tree-rs"
+      }
     }
   ]
 }

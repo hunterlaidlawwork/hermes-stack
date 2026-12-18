@@ -61,3 +61,11 @@
 	path = imgrid-rs
 	url = git@github.com:hunterlaidlawwork/imgrid-rs.git
 	branch = main
+[submodule "triad-forge-rs"]
+	path = triad-forge-rs
+	url = git@github.com:hunterlaidlawwork/triad-forge-rs.git
+	branch = main
+[submodule "secure-tree-rs"]
+	path = secure-tree-rs
+	url = git@github.com:hunterlaidlawwork/secure-tree-rs.git
+	branch = main
