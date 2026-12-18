@@ -381,8 +381,8 @@ the pushed `lobby group ask`:
 
 - Local crate metadata: `bot-avatars-rs` — "Ink-style bot avatar generator:
   procedural PNG portraits, AI prompt templates and Hermes profile install",
-  binary `bot-avatars`, repo URL `hunterlaidlawwork/bot-avatars-rs`.
-- At writing `gh repo view hunterlaidlawwork/bot-avatars-rs` returns "Could
+  binary `bot-avatars`, repo URL `Hermes-cli-rs/bot-avatars-rs`.
+- At writing `gh repo view Hermes-cli-rs/bot-avatars-rs` returns "Could
   not resolve to a Repository", so it is **not** a submodule; `stack.json`
   lists it with `"status": "pending"`. Its CLI surface and profile-install
   flow are **to verify** once the repo is published.

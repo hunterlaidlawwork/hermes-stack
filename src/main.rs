@@ -21,7 +21,7 @@ use std::process::{Command, ExitCode};
 use std::thread;
 use std::time::Duration;
 
-const ORG: &str = "hunterlaidlawwork";
+const ORG: &str = "Hermes-cli-rs";
 const STACK_REPO: &str = "hermes-stack";
 const LIVE: &str = "live";
 const PENDING: &str = "pending";

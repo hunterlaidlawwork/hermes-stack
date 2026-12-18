@@ -1,110 +1,110 @@
 [submodule "hermes-powerkit"]
 	path = hermes-powerkit
-	url = https://github.com/hunterlaidlawwork/hermes-powerkit.git
+	url = https://github.com/Hermes-cli-rs/hermes-powerkit.git
 	branch = main
 [submodule "littlebit-hermes-rs"]
 	path = littlebit-hermes-rs
-	url = https://github.com/hunterlaidlawwork/littlebit-hermes-rs.git
+	url = https://github.com/Hermes-cli-rs/littlebit-hermes-rs.git
 	branch = main
 [submodule "lobby-multiplayer-rs"]
 	path = lobby-multiplayer-rs
-	url = https://github.com/hunterlaidlawwork/lobby-multiplayer-rs.git
+	url = https://github.com/Hermes-cli-rs/lobby-multiplayer-rs.git
 	branch = main
 [submodule "lobby-hub-rs"]
 	path = lobby-hub-rs
-	url = https://github.com/hunterlaidlawwork/lobby-hub-rs.git
+	url = https://github.com/Hermes-cli-rs/lobby-hub-rs.git
 	branch = main
 [submodule "free-council-rs"]
 	path = free-council-rs
-	url = https://github.com/hunterlaidlawwork/free-council-rs.git
+	url = https://github.com/Hermes-cli-rs/free-council-rs.git
 	branch = main
 [submodule "hermes-tui-rs"]
 	path = hermes-tui-rs
-	url = https://github.com/hunterlaidlawwork/hermes-tui-rs.git
+	url = https://github.com/Hermes-cli-rs/hermes-tui-rs.git
 	branch = main
 [submodule "researcher-loop-rs"]
 	path = researcher-loop-rs
-	url = https://github.com/hunterlaidlawwork/researcher-loop-rs.git
+	url = https://github.com/Hermes-cli-rs/researcher-loop-rs.git
 	branch = main
 [submodule "audit-agent-rs"]
 	path = audit-agent-rs
-	url = https://github.com/hunterlaidlawwork/audit-agent-rs.git
+	url = https://github.com/Hermes-cli-rs/audit-agent-rs.git
 	branch = main
 [submodule "powerkit-android"]
 	path = powerkit-android
-	url = https://github.com/hunterlaidlawwork/powerkit-android.git
+	url = https://github.com/Hermes-cli-rs/powerkit-android.git
 	branch = main
 [submodule "bot-avatars-rs"]
 	path = bot-avatars-rs
-	url = https://github.com/hunterlaidlawwork/bot-avatars-rs
+	url = https://github.com/Hermes-cli-rs/bot-avatars-rs
 [submodule "platform-dev-rs"]
 	path = platform-dev-rs
-	url = https://github.com/hunterlaidlawwork/platform-dev-rs.git
+	url = https://github.com/Hermes-cli-rs/platform-dev-rs.git
 	branch = main
 [submodule "config-ref-rs"]
 	path = config-ref-rs
-	url = https://github.com/hunterlaidlawwork/config-ref-rs.git
+	url = https://github.com/Hermes-cli-rs/config-ref-rs.git
 	branch = main
 [submodule "license-guard-rs"]
 	path = license-guard-rs
-	url = https://github.com/hunterlaidlawwork/license-guard-rs.git
+	url = https://github.com/Hermes-cli-rs/license-guard-rs.git
 	branch = main
 [submodule "host-exec-rs"]
 	path = host-exec-rs
-	url = https://github.com/hunterlaidlawwork/host-exec-rs.git
+	url = https://github.com/Hermes-cli-rs/host-exec-rs.git
 	branch = main
 [submodule "agent-cli-rs"]
 	path = agent-cli-rs
-	url = https://github.com/hunterlaidlawwork/agent-cli-rs.git
+	url = https://github.com/Hermes-cli-rs/agent-cli-rs.git
 	branch = main
 [submodule "imgrid-rs"]
 	path = imgrid-rs
-	url = https://github.com/hunterlaidlawwork/imgrid-rs.git
+	url = https://github.com/Hermes-cli-rs/imgrid-rs.git
 	branch = main
 [submodule "triad-forge-rs"]
 	path = triad-forge-rs
-	url = https://github.com/hunterlaidlawwork/triad-forge-rs.git
+	url = https://github.com/Hermes-cli-rs/triad-forge-rs.git
 	branch = main
 [submodule "secure-tree-rs"]
 	path = secure-tree-rs
-	url = https://github.com/hunterlaidlawwork/secure-tree-rs.git
+	url = https://github.com/Hermes-cli-rs/secure-tree-rs.git
 	branch = main
 [submodule "ciphersphere-rs"]
 	path = ciphersphere-rs
-	url = https://github.com/hunterlaidlawwork/ciphersphere-rs.git
+	url = https://github.com/Hermes-cli-rs/ciphersphere-rs.git
 	branch = main
 [submodule "ballast-rs"]
 	path = ballast-rs
-	url = https://github.com/hunterlaidlawwork/ballast-rs.git
+	url = https://github.com/Hermes-cli-rs/ballast-rs.git
 [submodule "jarvis-vr-rs"]
 	path = jarvis-vr-rs
-	url = https://github.com/hunterlaidlawwork/jarvis-vr-rs.git
+	url = https://github.com/Hermes-cli-rs/jarvis-vr-rs.git
 	branch = main
 [submodule "demiurge-rs"]
 	path = demiurge-rs
-	url = https://github.com/hunterlaidlawwork/demiurge-rs.git
+	url = https://github.com/Hermes-cli-rs/demiurge-rs.git
 	branch = main
 [submodule "announce-rs"]
 	path = announce-rs
-	url = https://github.com/hunterlaidlawwork/announce-rs.git
+	url = https://github.com/Hermes-cli-rs/announce-rs.git
 	branch = main
 [submodule "oldpy-rs"]
 	path = oldpy-rs
-	url = https://github.com/hunterlaidlawwork/oldpy-rs.git
+	url = https://github.com/Hermes-cli-rs/oldpy-rs.git
 	branch = main
 [submodule "hermes-port-rs"]
 	path = hermes-port-rs
-	url = https://github.com/hunterlaidlawwork/hermes-port-rs.git
+	url = https://github.com/Hermes-cli-rs/hermes-port-rs.git
 	branch = main
 [submodule "artbridge-rs"]
 	path = artbridge-rs
-	url = https://github.com/hunterlaidlawwork/artbridge-rs.git
+	url = https://github.com/Hermes-cli-rs/artbridge-rs.git
 	branch = main
 [submodule "token-spend-rs"]
 	path = token-spend-rs
-	url = git@github.com:hunterlaidlawwork/token-spend-rs.git
+	url = git@github.com:Hermes-cli-rs/token-spend-rs.git
 	branch = main
 [submodule "errfix-rs"]
 	path = errfix-rs
-	url = https://github.com/Hermes-cli-rs/errfix-rs.git
+	url = git@github.com:Hermes-cli-rs/errfix-rs.git
 	branch = main

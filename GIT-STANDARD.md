@@ -1,6 +1,6 @@
 # Git standard — every Hermes repo
 
-**Scope:** every repo under `github.com/hunterlaidlawwork` that is not an upstream fork.
+**Scope:** every repo under `github.com/Hermes-cli-rs` that is not an upstream fork.
 **Rule:** SOUL #80 — *Git professional standard: Conventional Commit subjects, main always
 green (fmt, clippy, test, release gates), semver tags vX.Y.Z matching Cargo.toml with
 CHANGELOG + GitHub release notes and artifacts, branch protection on main, repo
@@ -149,16 +149,16 @@ Every public repo (and every private repo on a plan that allows it):
 
 ```sh
 # 1. main green
-gh run list -R hunterlaidlawwork/<repo> -L 3
+gh run list -R Hermes-cli-rs/<repo> -L 3
 # 2. bump version in Cargo.toml + CHANGELOG.md/RELEASE_NOTES.md, commit
 git switch main && git pull --ff-only
 git commit -am "chore(release): vX.Y.Z" && git push
 # 3. wait for CI on that commit, then tag it
 git tag -a vX.Y.Z -m "vX.Y.Z" && git push origin vX.Y.Z
 # 4. watch release.yml
-gh run watch -R hunterlaidlawwork/<repo> $(gh run list -R hunterlaidlawwork/<repo> -L 1 --json databaseId --jq '.[0].databaseId')
+gh run watch -R Hermes-cli-rs/<repo> $(gh run list -R Hermes-cli-rs/<repo> -L 1 --json databaseId --jq '.[0].databaseId')
 # 5. verify release: published, notes, artifacts, checksums
-gh release view vX.Y.Z -R hunterlaidlawwork/<repo>
+gh release view vX.Y.Z -R Hermes-cli-rs/<repo>
 # 6. in hermes-stack: bump submodule + stack.json, stack-sync apply, stack-sync check, commit
 ```
 
