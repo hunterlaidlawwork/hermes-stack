@@ -1278,7 +1278,7 @@
       "binary": "ciphersphere",
       "hub": null,
       "contract": "CLI ciphersphere identity new|show|verify, group create|show|verify|channel-add, send, read, verify, inspect, relay init|post|list|pull|log, selftest; global --json with stable error codes (exit 0 ok, 1 runtime/verify error, 2 usage); Ed25519/X25519 identities with Argon2id-locked vault option, AES-256-GCM envelopes with HKDF per-conversation key and Ed25519 signature, encrypted group state with signed roster and per-member key wraps, local blind relay with SHA-256 hash-chained audit; passphrases only via --passphrase-env; no HTTP listener, no network, no server; skill engineering/ciphersphere; MVP scope and roadmap in PARITY.md.",
-      "submodule_sha": "ed410dea693ac63f477a319169c6abc181d704df",
+      "submodule_sha": "187ecc7dbab97af552b5669157b03924e83e3fff",
       "self_url": "https://github.com/hunterlaidlawwork/ciphersphere-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
