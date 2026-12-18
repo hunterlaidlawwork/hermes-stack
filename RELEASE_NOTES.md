@@ -6,10 +6,10 @@ First tagged release of the Hermes stack umbrella.
 
 - `stack.json` manifest: install order, repo, path, role, binary/hub contract,
   self-description for every part; `stack-part.json` per part.
-- 11 live parts pinned as git submodules in visible folders: hermes-powerkit,
+- 13 live parts pinned as git submodules in visible folders: hermes-powerkit,
   littlebit-hermes-rs, lobby-multiplayer-rs, free-council-rs, lobby-hub-rs,
   hermes-tui-rs, researcher-loop-rs, audit-agent-rs, powerkit-android,
-  bot-avatars-rs, platform-dev-rs.
+  bot-avatars-rs, platform-dev-rs, claude-ref-rs, license-guard-rs.
 - `stack-sync` (Rust): `check`, `apply`, `watch`; generated parts table and
   per-part stack blocks; `stack-sync check` CI job.
 - `GIT-STANDARD.md`: branches, Conventional Commits, CI gates, semver tags,
@@ -18,8 +18,9 @@ First tagged release of the Hermes stack umbrella.
   `CONTRIBUTING.md`, `SECURITY.md`, `CHANGELOG.md`.
 - `install.sh`, `scripts/add-part.sh`, `scripts/pull.sh`, `docs/CONSOLIDATION.md`,
   systemd user timer `hermes-stack-sync.timer`.
-- CI (`stack-sync check`), weekly cargo audit, and tag-triggered release workflow
-  shipping the `stack-sync` binary with checksums.
+- CI gates (fmt, clippy `-D warnings`, test, release build, rustdoc `-D warnings`, CLI
+  version, shell syntax) in `ci.yml`, `stack-sync check` sync gate, weekly cargo audit,
+  and tag-triggered release workflow shipping `stack-sync` with `SHA256SUMS.txt`.
 
 ## Artifacts
 

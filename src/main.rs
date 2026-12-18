@@ -72,7 +72,10 @@ fn git_out(cwd: &Path, args: &[&str]) -> Result<String, String> {
         .current_dir(cwd)
         .args(args)
         .env("GIT_TERMINAL_PROMPT", "0")
-        .env("GIT_SSH_COMMAND", "ssh -o BatchMode=yes -o ConnectTimeout=15")
+        .env(
+            "GIT_SSH_COMMAND",
+            "ssh -o BatchMode=yes -o ConnectTimeout=15",
+        )
         .output()
         .map_err(|e| format!("run git {}: {e}", args.join(" ")))?;
     if !out.status.success() {
@@ -262,9 +265,7 @@ fn render_part_block(manifest: &Value, excerpt: &str, part: &Value, base_sha: &s
 
 fn render_parts_table(manifest: &Value) -> String {
     let mut lines: Vec<String> = Vec::new();
-    lines.push(
-        "| Part | Role | Why it matters | Repo | Self-description | Commit |".to_string(),
-    );
+    lines.push("| Part | Role | Why it matters | Repo | Self-description | Commit |".to_string());
     lines.push("|---|---|---|---|---|---|".to_string());
     for p in parts(manifest, "all") {
         let name = s(p, "name");
@@ -272,9 +273,7 @@ fn render_parts_table(manifest: &Value) -> String {
         let url = repo_url(p);
         let link = format!("[{name}]({url})");
         let self_link = if status == LIVE {
-            format!(
-                "[stack-part.json](https://github.com/{ORG}/{name}/blob/main/stack-part.json)"
-            )
+            format!("[stack-part.json](https://github.com/{ORG}/{name}/blob/main/stack-part.json)")
         } else {
             "—".to_string()
         };
@@ -354,7 +353,9 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
     }
     let dir = root.join(path);
     if !dir.is_dir() {
-        errors.push(format!("{prefix} folder {path} missing (submodule not initialized?)"));
+        errors.push(format!(
+            "{prefix} folder {path} missing (submodule not initialized?)"
+        ));
         return;
     }
     // 1. stack-part.json matches the manifest mirror.
@@ -369,7 +370,8 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
                         let a = sp.get(*field);
                         let b = mirror.get(*field);
                         if a.is_none() {
-                            errors.push(format!("{prefix} stack-part.json missing field `{field}`"));
+                            errors
+                                .push(format!("{prefix} stack-part.json missing field `{field}`"));
                         } else if a != b {
                             errors.push(format!(
                                 "{prefix} stack-part.json field `{field}` differs from stack.json self"
@@ -380,7 +382,9 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
                 None => errors.push(format!("{prefix} manifest missing self mirror object")),
             }
             if s(&sp, "repo") != s(p, "repo") {
-                errors.push(format!("{prefix} stack-part.json repo differs from manifest"));
+                errors.push(format!(
+                    "{prefix} stack-part.json repo differs from manifest"
+                ));
             }
         }
         Err(e) => errors.push(format!("{prefix} {e}")),
@@ -392,7 +396,8 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
     }
     match read_text(&dir.join("README.md")) {
         Ok(readme) => {
-            if !readme.contains(&start_marker(PART_BLOCK)) || !readme.contains(&end_marker(PART_BLOCK))
+            if !readme.contains(&start_marker(PART_BLOCK))
+                || !readme.contains(&end_marker(PART_BLOCK))
             {
                 errors.push(format!("{prefix} README missing STACK:AUTO block"));
             }
@@ -409,7 +414,10 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
                 .map(|s| s.to_string())
         });
     let head = git_out(&dir, &["rev-parse", "HEAD"]).ok();
-    let recorded = p.get("submodule_sha").and_then(|x| x.as_str()).unwrap_or("");
+    let recorded = p
+        .get("submodule_sha")
+        .and_then(|x| x.as_str())
+        .unwrap_or("");
     match (gitlink.clone(), head.clone()) {
         (Some(g), Some(h)) => {
             if g != h {
@@ -443,7 +451,9 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
         }
         (g, h) => {
             if g.is_none() {
-                errors.push(format!("{prefix} not a submodule in HEAD (no gitlink for {path})"));
+                errors.push(format!(
+                    "{prefix} not a submodule in HEAD (no gitlink for {path})"
+                ));
             }
             if h.is_none() {
                 errors.push(format!("{prefix} cannot read checked-out HEAD in {path}"));
@@ -458,7 +468,12 @@ fn cmd_check(root: &Path, quiet: bool, no_remote: bool) -> Result<(), Vec<String
         Ok(m) => m,
         Err(e) => return Err(vec![e]),
     };
-    for rel in ["stack.json", "POSITIONING.md", "HOW-IT-WORKS.md", "stack-part.json"] {
+    for rel in [
+        "stack.json",
+        "POSITIONING.md",
+        "HOW-IT-WORKS.md",
+        "stack-part.json",
+    ] {
         if !root.join(rel).is_file() {
             errors.push(format!("canonical file {rel} missing"));
         }
@@ -486,8 +501,7 @@ fn cmd_check(root: &Path, quiet: bool, no_remote: bool) -> Result<(), Vec<String
     // README parts-table markers.
     match read_text(&root.join("README.md")) {
         Ok(doc) => {
-            if !doc.contains(&start_marker(PARTS_BLOCK))
-                || !doc.contains(&end_marker(PARTS_BLOCK))
+            if !doc.contains(&start_marker(PARTS_BLOCK)) || !doc.contains(&end_marker(PARTS_BLOCK))
             {
                 errors.push("README.md missing STACK:AUTO parts markers".into());
             }
@@ -571,7 +585,9 @@ fn parse_args() -> Result<(Opts, String), String> {
             "--no-remote" => no_remote = true,
             "--interval" => {
                 let v = args.next().ok_or("--interval needs seconds")?;
-                interval = v.parse::<u64>().map_err(|_| "--interval must be a number")?;
+                interval = v
+                    .parse::<u64>()
+                    .map_err(|_| "--interval must be a number")?;
             }
             "-h" | "--help" => {
                 print!("{}", usage());
@@ -657,7 +673,8 @@ mod tests {
     fn replace_block_replaces_between_markers() {
         let doc = "# T\n\n<!-- STACK:AUTO:START stack -->\nold\n<!-- STACK:AUTO:END stack -->\n\n## About\nx\n";
         let out = replace_block(doc, "stack", "new body").unwrap();
-        assert!(out.contains("<!-- STACK:AUTO:START stack -->\nnew body\n<!-- STACK:AUTO:END stack -->"));
+        assert!(out
+            .contains("<!-- STACK:AUTO:START stack -->\nnew body\n<!-- STACK:AUTO:END stack -->"));
         assert!(!out.contains("old"));
         assert!(out.ends_with("## About\nx\n"));
     }

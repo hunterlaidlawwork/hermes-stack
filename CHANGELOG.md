@@ -15,5 +15,6 @@ All notable changes to `hermes-stack` are recorded here.
   live parts table), `watch [--interval N]`.
 - `install.sh`, `scripts/add-part.sh`, `scripts/pull.sh`,
   `docs/CONSOLIDATION.md` new-part checklist.
-- `hermes-stack-sync.timer` systemd user timer (5 minutes) and CI job
-  `stack-sync check`.
+- `hermes-stack-sync.timer` systemd user timer (5 minutes), CI job `stack-sync check`,
+  and `ci.yml` gates (fmt, clippy, test, release build, rustdoc, CLI version, shell syntax).
+- Parts added since the first draft: claude-ref-rs, license-guard-rs (13 live parts).
