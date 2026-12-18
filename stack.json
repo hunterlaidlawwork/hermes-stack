@@ -1464,6 +1464,74 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/jarvis-vr-rs"
       }
+    },
+    {
+      "name": "demiurge-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 22,
+      "role": "Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue",
+      "why": "Turns visitor requests into measured, priced, publishable products under a daily cap.",
+      "repo": "https://github.com/hunterlaidlawwork/demiurge-rs",
+      "path": "demiurge-rs",
+      "docs": "README.md",
+      "binary": "demiurge",
+      "hub": null,
+      "contract": "CLI init|kinds|request new|list|cycle|gate|review|price calc|set|publish|budget status|set-cap|spend|pause|resume|status|products|show|audit; every command prints JSON and refusals exit 1; no network; local SQLite store (--store / $DEMIURGE_STORE / ~/.local/share/demiurge); publish writes a static catalogue directory only; skill engineering/demiurge-rs.",
+      "submodule_sha": "a3c505571bdad16976156d08187f3895f18f8c39",
+      "self_url": "https://github.com/hunterlaidlawwork/demiurge-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "demiurge-rs",
+        "tagline": "Demand in, measured products out: requests, kinds, a measured gate, deterministic pricing, a static catalogue and a $4/day cap.",
+        "what_it_is": "Rust library and CLI (`demiurge`) for the Demiurge studio core. A SQLite store holds visitor requests, ideas, products with an explicit state machine (candidate -> gated -> live, plus failed and internal), gate runs, a daily spend ledger and an audit log. A Kind registry builds real files: `code` writes a static counter web utility and `texture` writes a deterministic seamless procedural pattern as PNG; studio-internal kinds (site, app, network, training) are built and measured but never sold. The gate runs measured checks per kind, adds a SHA-256 content dedupe and requires an external reviewer's score of 7.0 or more before publishing. Pricing is the deterministic code/texture ladder from the old pricing.py with a cost floor, x.99 rounding, manual override and cost/fee/margin fields. publish writes a static catalogue (index.json, index.html, product JSON and page) with --dry-run and no network. budget::spend enforces a $4.00/day default cap and is the only write path to the ledger. No network, model, payment or deploy code.",
+        "why_it_exists": "The old studio's rules worth keeping — measured checks, never publishing internal work, a daily cap, a price that covers its cost — are small enough to rebuild as one tested Rust core instead of a large Python floor.",
+        "who_uses_it": [
+          "Hermes profiles running the Demiurge studio loop",
+          "operators who want a local, measured request -> product -> catalogue pipeline",
+          "CI that needs a deterministic pricing and gate check"
+        ],
+        "inputs": [
+          "requests via `demiurge request new` (title, kind, body, JSON spec, feature flags)",
+          "build specs: features/utility for code; size_px, seed, variants for texture",
+          "external reviewer scores via `demiurge review --score --by --note`",
+          "a local store directory: SQLite database plus build files under <store>/builds"
+        ],
+        "outputs": [
+          "SQLite store: requests, ideas, products, gates, kv, ledger, audit",
+          "built files under <store>/builds/idea-<id>/ (code: HTML/CSS/JS/README; texture: PNG albedo, 2x2 preview, README)",
+          "static catalogue: index.json, index.html, products/<slug>/product.json and index.html",
+          "JSON on stdout for every CLI command; refusals exit non-zero with JSON on stderr"
+        ],
+        "interfaces": {
+          "cli": [
+            "demiurge init | kinds",
+            "demiurge request new TITLE [--kind K] [--body TEXT] [--spec JSON] [--feature NAME]...",
+            "demiurge request list",
+            "demiurge cycle [--limit N] [--spend-cents C]",
+            "demiurge gate PRODUCT_ID",
+            "demiurge review PRODUCT_ID --score S --by WHO [--note TEXT]",
+            "demiurge price calc --kind K [--parts N] [--gate-score S] [--cost-usd-cents C] [--requested] [--free] [--override-cents C] [--creator-store]",
+            "demiurge price set PRODUCT_ID --cents C --reason TEXT",
+            "demiurge publish --out DIR [--dry-run]",
+            "demiurge budget status | set-cap --cents C | spend --cents C --note TEXT",
+            "demiurge pause | resume | status | products | show PRODUCT_ID | audit [--limit N]"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill engineering/demiurge-rs (skills/demiurge-rs/SKILL.md)"
+          ]
+        },
+        "health_check": "demiurge --version && demiurge kinds",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-stack",
+          "Hermes profiles running the Demiurge studio"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/demiurge-rs"
+      }
     }
   ]
 }
