@@ -121,7 +121,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "476c563de9920bf963db99c229e3718f57773970",
+      "submodule_sha": "b3aab3e53c8057d431d49ed3d23e5412a5946477",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -202,7 +202,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "30ad395830ac9d3b95e3e0767a966258426a1cb3",
+      "submodule_sha": "11d5d669c041780139c5572ce71a9b9948d6b010",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -273,7 +273,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "2510a455c590ec5e659cf0352498b2e2ccaba83b",
+      "submodule_sha": "cc7c1398d63f16a07c97164ff0ad0d246c39270c",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -350,7 +350,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "e74c1463915efb56e7481b4647f5459fc5216831",
+      "submodule_sha": "6ad6e0d51c9bbb73f0eb4d873904f0300ce1f54c",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -414,7 +414,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "e07ee12df315818db872f593253265051844e93d",
+      "submodule_sha": "5965fd5ee4fc09998b884e3d32ad7672b29e3be2",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -466,7 +466,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "5c73d2436e4cf8efcac1d85b6fda1e0d9a330257",
+      "submodule_sha": "e8adb3c31c9da12201f219dfffd39e21bda3a753",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -526,7 +526,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "24badd62f2eae14732efcd183614a624eff84dfd",
+      "submodule_sha": "c2ad5700abf24f8ce48e50e4aaadcb78172d7862",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -592,7 +592,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "c3ddb2403a279999bfa19b471c2d5780dec942ec",
+      "submodule_sha": "b3a3473e2bab0a635d087218d75f3ecd9976f98b",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -663,7 +663,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "5177eb9500f70e4214e14440e5c69609a5b14984",
+      "submodule_sha": "b49bc181c70b7ef998d9e6c39e90edc6701f69a8",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -722,7 +722,7 @@
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + apple vm create|run|list|stop|screenshot + apple cross + windows setup-gnu|cross|run-wine + windows vm create|run|list|stop|screenshot|share|exec|smoke-test + linux vm list|create|run|check + linux container run|list|stop + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "f13cca3c4db78a78c167a88d07ff0de168d5817e",
+      "submodule_sha": "979061ab0cfe32838db0a2541bce26a5e14f04db",
       "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -792,7 +792,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "b7a73fdeda1577d664d9601457f0c4871d7c8223",
+      "submodule_sha": "96b859fbdc761a85aa455105e714945e428b0426",
       "self_url": "https://github.com/hunterlaidlawwork/config-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -858,7 +858,7 @@
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "b08a63e6c376e738caf0e5692f263ff7a3f55eae",
+      "submodule_sha": "2270425a0aab5c75ff37acfe4fde60b187ce0357",
       "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
@@ -924,7 +924,7 @@
         "note": "loopback only; token required on every route except /health"
       },
       "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
-      "submodule_sha": "aeea3b4af89f3394584e2d6ee2903c0b866d0e23",
+      "submodule_sha": "85eefb22eb6c8606d6af83916e9dc7e87fb2f3ab",
       "self_url": "https://github.com/hunterlaidlawwork/host-exec-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -994,7 +994,7 @@
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "4eabaca507c265582a08ab2f134bee8c7976d352",
+      "submodule_sha": "de504b686986c93bcb26f494db95c59ab98a5eae",
       "self_url": "https://github.com/hunterlaidlawwork/agent-cli-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1066,7 +1066,7 @@
       "binary": "imgrid",
       "hub": null,
       "contract": "CLI cut|pack|prompt|text|savings (JSON reports; every token figure is a labelled estimate, not a measurement; no HTTP listener, no network); cut splits a grid sheet into tile-r{row}c{col}.png with per-tile border-colour trim; pack tiles images into one sheet; prompt prints a grid prompt; text renders text to PNG (bundled 5x7 bitmap font or TTF); savings estimates reading tokens, generations N->1 and text-vs-grid cost; Hermes plugin imgrid (/imgrid, hermes imgrid, GET /api/plugins/imgrid/status, POST cut|pack|prompt|text|savings; fixed argv); skill engineering/imgrid; IMGRID_BIN overrides the binary.",
-      "submodule_sha": "531aa3f32e372ce0a375dff8fdfe17de54518542",
+      "submodule_sha": "d5a4861ffa6aaccc09b4e4fa56b14924e566606e",
       "self_url": "https://github.com/hunterlaidlawwork/imgrid-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1762,7 +1762,7 @@
       "binary": "craft-bridge",
       "hub": null,
       "contract": "CLI craft-bridge apps|open|call|methods|run|shot|cli; loopback 127.0.0.1 JSON-lines control with per-app auth shapes (per-request token/key, connection auth frame, HMAC-SHA256 auth.challenge, none) and auto-fallback; tokens in 0600 files only; open extracts the AppImage, passes --control + --control-token-file/env token + --automation-read-root/--automation-write-root (texture --read-root/--write-root); cli runs headless <app>-cli; Hermes plugin rustadobe (/adobe, hermes rustadobe, GET /api/plugins/rustadobe/apps, GET /methods?app=, POST /call, POST /open; fixed argv); skill creative/rust-adobe; CRAFT_BRIDGE_BIN overrides the binary.",
-      "submodule_sha": "391071d34dde118755fc18d87d69a80607143960",
+      "submodule_sha": "eb98d97dbeac9bfd7c074716403420f70809a7a1",
       "self_url": "https://github.com/hunterlaidlawwork/artbridge-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
