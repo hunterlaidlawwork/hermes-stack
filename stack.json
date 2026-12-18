@@ -199,7 +199,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "a1bbca6ff090a7e6a4d5230e2756b054b4feb277",
+      "submodule_sha": "99b49758eb94026122e7a9b225a2b6caa688354d",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "918770e11b23dc76788507d6513d990af96b8d3e",
+      "submodule_sha": "bd02da912111d17d45d83e0fd00bdb7f9f23140f",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
