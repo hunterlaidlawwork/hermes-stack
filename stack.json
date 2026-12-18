@@ -1414,13 +1414,13 @@
         "note": "WebSocket protocol 1 at /ws; ?token=... or Authorization: Bearer when a token is configured; a non-loopback bind without a token is refused; no TLS in this build"
       },
       "contract": "CLI chat|classify|speech|routes|brain show|check|serve|probe; WS ws://127.0.0.1:7777/ws frames hello/say/utterance/spoke/stop/ping -> welcome/client/transcript/intent/reply/listening/notice/error/pong; optional brain bridge POST {JARVIS_BRAIN_URL}/chat/completions and GET /models (env JARVIS_BRAIN_URL/MODEL/KEY/TIMEOUT); flags --mock and --token; skill engineering/jarvis-vr.",
-      "submodule_sha": "15c565e11a0106402e8c2842f18608da98401372",
+      "submodule_sha": "3543ebf43d3b8a982622a77b177ca04dcb25b6d1",
       "self_url": "https://github.com/hunterlaidlawwork/jarvis-vr-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "jarvis-vr-rs",
-        "tagline": "Clean-room Rust rebuild of the Jarvis VR assistant core: wake gate, intent, routes, brain bridge, speech chunks and a WebSocket hub for VR/companion clients.",
-        "what_it_is": "One Rust library (jarvis_vr) and CLI (jarvis) implementing the assistant core of a mixed-reality workspace: a hands-free wake gate (wake word and mishearings, 12 s follow-up window after the client says it spoke, echoed-greeting guard, ack filter), a regex intent classifier (voice-control, game, dev, device, research, chat), an explicit route table with a declared capability need (local, provider, builder, headset), local voice commands with actions (stop_speaking, repeat, louder, ...), an optional OpenAI-compatible brain bridge (chat/completions over ureq; env-only config; failures reported in the reply), speakable text cleanup and TTS chunking (first clause after 12 chars, code fences skipped), and a WebSocket hub (jarvis serve, protocol 1 at /ws, token gate) with a probe client. Routes that need a capability this MVP lacks answer honestly instead of pretending.",
+        "tagline": "Clean-room Rust rebuild of the Jarvis VR assistant core: wake gate, intent, routes, brain bridge, speech chunks, a WebSocket hub and a three.js WebXR cockpit served by the hub.",
+        "what_it_is": "One Rust library (jarvis_vr) and CLI (jarvis) implementing the assistant core of a mixed-reality workspace: a hands-free wake gate (wake word and mishearings, 12 s follow-up window after the client says it spoke, echoed-greeting guard, ack filter), a regex intent classifier (voice-control, game, dev, device, research, chat), an explicit route table with a declared capability need (local, provider, builder, headset), local voice commands with actions (stop_speaking, repeat, louder, ...), an optional OpenAI-compatible brain bridge (chat/completions over ureq; env-only config; failures reported in the reply), speakable text cleanup and TTS chunking (first clause after 12 chars, code fences skipped), and a WebSocket hub (jarvis serve, protocol 1 at /ws, token gate) with a probe client. Routes that need a capability this MVP lacks answer honestly instead of pretending. Since 0.2.0 the same hub serves a three.js WebXR cockpit (jarvis serve --web): glowing orb state avatar, 6-glyph intent ring, curved conversation ribbon, wrist dock, one morphing right panel, additive-glow bloom and a flat 2D mouse/typed fallback; three.js r170 is vendored MIT and the runtime files are embedded in the binary.",
         "why_it_exists": "Rebuilds the old Jarvis VR assistant (Godot client + Node hub) in Rust, keeping its tested voice rules and intent classifier while replacing model-chosen tools with an explicit route table that cannot pick a capability the build does not have, and making provider failures visible instead of silent.",
         "who_uses_it": [
           "VR/AR/desktop clients speaking Jarvis protocol 1 over WebSocket",
@@ -1430,12 +1430,14 @@
         "inputs": [
           "text or a speech-to-text transcript (client frames say / utterance, hands_free flag)",
           "optional OpenAI-compatible endpoint via JARVIS_BRAIN_URL, JARVIS_BRAIN_MODEL, JARVIS_BRAIN_KEY, JARVIS_BRAIN_TIMEOUT",
-          "optional access token via --token or JARVIS_TOKEN"
+          "optional access token via --token or JARVIS_TOKEN",
+          "browser clients (WebXR cockpit over HTTP/WS, token via ?token=)"
         ],
         "outputs": [
           "routed answers (intent, route, need, text, source, chunks, action, optional error) as text or JSON",
           "WebSocket frames: welcome, client, transcript, intent, reply, listening, notice, error, pong",
-          "speakable TTS chunks, one job per sentence/clause"
+          "speakable TTS chunks, one job per sentence/clause",
+          "WebXR page + static assets on the same listener as /ws when --web / --web-dir is set"
         ],
         "interfaces": {
           "cli": [
@@ -1444,12 +1446,13 @@
             "jarvis speech [TEXT] [--json]",
             "jarvis routes [--json]",
             "jarvis brain show|check",
-            "jarvis serve [--bind 127.0.0.1] [--port 7777] [--token TOKEN] [--verbose]",
+            "jarvis serve [--bind 127.0.0.1] [--port 7777] [--token TOKEN] [--verbose] [--web] [--web-dir DIR]",
             "jarvis probe ws://127.0.0.1:7777/ws [--say TEXT] [--hands-free] [--token TOKEN] [--json]"
           ],
           "http": [
             "ws://127.0.0.1:7777/ws (WebSocket, JSON protocol v1; ?token= or Authorization: Bearer when a token is configured)",
-            "GET / ws://127.0.0.1:7777/ws is an alias; any other path is HTTP 404; missing token is HTTP 401"
+            "GET / ws://127.0.0.1:7777/ws is an alias; any other upgrade path is HTTP 404; missing token is HTTP 401",
+            "GET / (and /app.js, /state.js, /styles.css, /favicon.svg, /vendor/*): WebXR cockpit when serve --web is on; GET/HEAD only, 404 for unknown paths, static files are not token-gated"
           ],
           "plugins": [
             "agent skill engineering/jarvis-vr (skills/jarvis-vr/SKILL.md)"
