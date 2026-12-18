@@ -1546,7 +1546,7 @@
       "binary": "announce",
       "hub": null,
       "contract": "CLI watch|compose|post|list (global --json, --state FILE); watch uses gh (repo list, latest non-draft release, version-looking tag fallback) and writes state.json atomically (seen/queued/posted, baseline on first run); post --to x runs `xurl -X POST /2/tweets -d {\"text\":\"...\"}` (success = data.id, failures reported and stay pending), --to linkedin appends outbox.jsonl and prints the manual step; --max-posts 3 per channel per run, --min-gap 30s; skill engineering/announce-rs.",
-      "submodule_sha": "b1b9d90b172da3f2b4734da37d31bf3585d628f6",
+      "submodule_sha": "9c81b849bb7123cb4b15243bd5249112e1217617",
       "self_url": "https://github.com/hunterlaidlawwork/announce-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
