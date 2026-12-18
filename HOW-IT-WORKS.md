@@ -52,6 +52,8 @@ Hermes Agent gateway + profiles
         ├── host-exec :8786 (host-exec-rs, loopback only)
         │     └─ token-gated POST /exec (fixed argv, allowlist, cwd jail, confirm, JSONL receipts)
         │     └─ Hermes plugin /hostexec + dashboard status/exec + Rust Hermes HostExec screen
+        ├── jarvis-vr-rs: `jarvis` assistant core + WebSocket hub :7777 (protocol 1)
+        │     └─ wake gate -> intent -> route -> reply (local voice action | OpenAI-compatible) -> TTS chunks
         ├── lobby-multiplayer-rs: board on :8787 + `lobby group ask`
         │     └─ parallel `hermes -p <profile> chat` -> ASK peer asks -> chair `default`
         │     └─ receipts ~/.local/share/lobby/group-receipts/
@@ -429,6 +431,24 @@ the pushed `lobby group ask`:
 - Exit codes: 0 ok, 1 runtime failure, 2 usage, 3 not supported on this host. `cargo test --locked`
   (30 unit + 19 integration) and CI gates in `platform-dev-rs/.github/workflows/ci.yml`.
 
+### 2.13 Assistant core + VR client protocol (`jarvis-vr-rs`)
+
+- `jarvis classify "what battery is my headset on?"` runs the regex intent classifier and
+  route table with no network (`src/intent.rs`, `src/route.rs`); `jarvis routes` prints the six
+  routes and the capability each needs (`local`, `provider`, `builder`, `headset`).
+- `jarvis chat [--mock] [--hands-free]` applies the hands-free wake gate (wake word, 12 s
+  follow-up after speaking, echo guard; `src/wake.rs`), answers local voice commands with an
+  `action`, calls an OpenAI-compatible brain when `JARVIS_BRAIN_URL` + `JARVIS_BRAIN_MODEL` are
+  set (`src/brain.rs`, `POST {url}/chat/completions`), and returns honest local text for
+  `game.build` / `device.headset`, which this MVP does not implement (`PARITY.md`).
+- `jarvis serve --port 7777 --token T` speaks protocol 1 over WebSocket at `/ws`: `hello` ->
+  `client`, `say` / `utterance` -> `transcript` -> `intent` -> `reply` (`chunks` are TTS units)
+  -> `listening idle`; `spoke` opens the follow-up window; wrong or missing token is HTTP 401
+  (`src/server.rs`, `src/protocol.rs`, `docs/PROTOCOL.md`). `jarvis probe <url> --say ...` is
+  the reference client used by the tests and `examples/demo.sh`.
+- Tests: `cargo test --locked` = 56 unit + 15 CLI + 7 loopback WebSocket + 11 scripted-brain
+  HTTP + 1 doctest; `sh examples/demo.sh` runs the offline demo end to end.
+
 ---
 
 ## 3. Ports, files, configs and owners
@@ -440,6 +460,7 @@ the pushed `lobby group ask`:
 | 8788 | `powerkit-hub` (`powerkit-android/hub`) | `--bind` / `--port` args; host unit binds `0.0.0.0` | `GET /health` returns `ok`; `/api/actions`, `/run/<id>`, `/api/run/<id>`, `/api/littlebit?status=1` |
 | 8790 | `lobby-hub` (`lobby-hub-rs`) | `--bind` default `0.0.0.0`, `--port` default 8790 | `GET /health` JSON (`ok`, `service`, `version`, `lobby_group_available`, `lobby_binary`, `receipts_dir`, `host`, `port`) |
 | 8786 | `host-exec` (`host-exec-rs`) | loopback only (`127.0.0.1` enforced), `--port` default 8786 | `GET /health` public JSON (`ok`, `service`, `version`, `bind`, `port`, `default_deny`, `allow_count`, `receipts_file`); `POST /exec`, `GET /receipts`, `GET /policy` need `X-Host-Exec-Token` |
+| 7777 (default; only while `jarvis serve` runs) | `jarvis serve` (`jarvis-vr-rs`) | `--bind` default `127.0.0.1`, `--port` default 7777 | WebSocket protocol 1 at `/ws` (no HTTP health route; `jarvis probe ws://127.0.0.1:7777/ws --say hello` is the smoke test); token via `?token=` or `Authorization: Bearer`, non-loopback bind without a token is refused |
 | 8787 | `lobby up` board (`lobby-multiplayer-rs`) | `--port 8787` in docs/quick start | `GET /lobby` page, `GET /api/events` SSE |
 | 8787 (default) / 37905 (service example) | `free-council serve` | binary default `--port 8787 --bind 127.0.0.1`; host unit example uses `--port 37905 --bind 0.0.0.0 --token <secret>` | token path `/t/<token>`; every other route 404 |
 | 11437 | `littlebit serve` (`littlebit-hermes-rs`) | `127.0.0.1` default host | `/api/health`, `/api/status`, `/api/hardware`, `/api/reflex/*`, `/api/packs/verify`, `/api/chat_proxy` |
@@ -488,6 +509,7 @@ the pushed `lobby group ask`:
 | `lobby` | lobby-multiplayer-rs | `up`, `work`, `group ask --question ... [--json] [--dry-run]` | `group ask --json`; receipts in `~/.local/share/lobby/group-receipts/` |
 | `lobby-hub` | lobby-hub-rs | `--bind`, `--port`, `--token`, `--timeout`, `--lobby-bin`, `--receipts-dir`, `--profiles-dir` | HTTP JSON; argv-only call to `lobby` |
 | `host-exec` | host-exec-rs | `serve [--port --token-file --allow-file --receipts-file --bind]`, `call [--cwd --timeout-ms --confirm] -- ARGV...`, `status [--json]`, `policy [--json]`, `receipts [--limit] [--json]` | `/exec` JSON `{ok,exit_code,stdout,stderr,receipt_id}`; policy refusal exit 2; remote exit code preserved; loopback only |
+| `jarvis` | jarvis-vr-rs | `chat [--json] [--hands-free] [--mock]`, `classify [--json]`, `speech [--json]`, `routes [--json]`, `brain show|check`, `serve [--bind --port --token]`, `probe URL [--say --hands-free --token --json]` | `chat`/`classify`/`speech` JSON per line; WS protocol 1 frames; exit 0 ok, 1 runtime/auth/config error, 2 usage; offline unless `JARVIS_BRAIN_URL` is set |
 | `free-council` | free-council-rs | `refresh`, `daily`, `serve`, `seats list|sync`, `council "Q" [--max-seats N] [--timeout S]` | prints `SINGLE-MODEL` unless 2+ seats answer; receipts |
 | `hermes-tui` | hermes-tui-rs | `-p PROFILE`, `--resume latest`, `--hermes PATH`, `--no-stack`, `--theme` | spawns `hermes ... --format stream-json`; stack panel |
 | `research-worker` | researcher-loop-rs | `run`, `plan`, `teach`, `cron install` | JSONL datasets with `provenance: extractive`; `source_url` |
@@ -592,3 +614,4 @@ the pushed `lobby group ask`:
 | 25 | `stack-sync check`/`apply`/`watch` behavior, generated markers, systemd timer, CI job | `src/main.rs`; unit tests; `cargo test`; `stack-sync check` run after setup | verified by this repo's tests/run; see CHANGELOG/commit |
 | 26 | Rule source of truth: `hermes-powerkit/assets/SOUL.md`, deployed to `~/.hermes/SOUL.md` + all profiles with 600 modes | deployed by this task's verification (19/19 files, rules 1–70); backup in `attic/` | verified |
 | 27 | `platform-dev` CLI + 4 skills: doctor/targets, Android AVD/adb/NDK/Gradle/scrcpy, Apple simctl (macOS only, exit 3 elsewhere) + scaffolds, Windows GNU/Wine, Linux QEMU/KVM VM, embedded skills | `cargo test --locked` (30 unit + 19 integration), `platform-dev doctor`, `platform-dev skill print ...`; `platform-dev-rs/src/`, `skills/` | verified |
+| 29 | `jarvis-vr-rs`: assistant core (wake gate, regex intent, 6-route table, optional OpenAI-compatible bridge, speakable TTS chunks) + WebSocket protocol 1 hub at `/ws` with token gate; `game.build` and `device.headset` answer honestly (no builder or ADB bridge in this MVP) | `cargo test --locked` (56 unit + 15 CLI + 7 loopback WebSocket + 11 scripted-brain HTTP + 1 doctest); `sh examples/demo.sh`; `jarvis probe`; `stack-part.json`; release `v0.1.0` assets + `SHA256SUMS.txt`; `PARITY.md` | verified (tests + release workflow + one live turn against a local Hermes gateway reported `source=provider`); no VR client app, STT/TTS or persistence yet |

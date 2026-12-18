@@ -76,4 +76,7 @@
 [submodule "ballast-rs"]
 	path = ballast-rs
 	url = git@github.com:hunterlaidlawwork/ballast-rs.git
+[submodule "jarvis-vr-rs"]
+	path = jarvis-vr-rs
+	url = ssh://git@github.com/hunterlaidlawwork/jarvis-vr-rs.git
 	branch = main
