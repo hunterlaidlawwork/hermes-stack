@@ -1,9 +1,6 @@
 <div align="center">
 
-<pre>
-█░█ █▀▀ █▀█ ███ █▀▀ █▀ ░ █▀ ▀█▀ █▀█ █▀▀ █ █▀▄
-█▀█ ██▄ █▀▄ ░░█ ██▄ ▄█ ░ ▄█ ░█░ █▀█ █▄▄ █ █▄▀
-</pre>
+<img src="docs/hero.svg" width="1200" alt="hermes-stack — one clone, every part: separate repos, visible folders">
 
 **One clone, every part — separate repos, visible folders**
 
@@ -18,6 +15,13 @@
 
 ---
 
+## Start here
+
+> **New here?** Clone the stack and run `./install.sh` (below), then read [HOW-IT-WORKS.md](HOW-IT-WORKS.md)
+> for the full system map and the [parts table](#parts) for what each part does.
+> Want the app? [Hermes-Agent-Rs](https://github.com/hunterlaidlawwork/Hermes-Agent-Rs) is the desktop + Android
+> client; [hermes-powerkit](https://github.com/hunterlaidlawwork/hermes-powerkit) is the setup and control plane.
+
 ## About
 
 `hermes-stack` is the umbrella repo for the Hermes Rust stack. Each live part
@@ -26,6 +30,8 @@ repo checks every part out as a git submodule in a visible folder, pins the
 commit, mirrors its self-description in `stack.json`, and keeps the shared
 paradigm, parts table and system map live with the Rust `stack-sync` binary.
 No code is copied between parts.
+
+<img src="docs/stack.svg" width="1200" alt="How the Hermes Rust stack fits together: clients talk to the Hermes gateway; every part is its own Rust repo, pinned by hermes-stack">
 
 ## Quick start
 

@@ -1233,7 +1233,7 @@
           "GitHub owner for the ownership rule and harden (default hunterlaidlawwork)",
           "backup output dir on local disk (default ~/backups/git-bundles) and day name (default today UTC)",
           "a git repo path for snapshot, optional label and --encrypt gpg with a 0600 passphrase file",
-          "backup target mount for copy-out (default /media/hunter/Backup)",
+          "backup target mount for copy-out (default /media/<user>/Backup)",
           "external tools git and tar; gpg for --encrypt gpg; gh for inventory GitHub section and harden"
         ],
         "outputs": [
