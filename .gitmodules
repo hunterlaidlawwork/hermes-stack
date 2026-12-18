@@ -96,3 +96,7 @@
 	path = hermes-port-rs
 	url = git@github.com:hunterlaidlawwork/hermes-port-rs.git
 	branch = main
+[submodule "craft-bridge-rs"]
+	path = craft-bridge-rs
+	url = git@github.com:hunterlaidlawwork/craft-bridge-rs.git
+	branch = main
