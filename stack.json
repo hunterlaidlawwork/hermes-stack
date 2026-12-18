@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "4cdf708f08aa479bedfaf3c71665edf2d93398f0",
+      "submodule_sha": "a9ae47e0eba05bf6e6834b0655d79a22a576e65a",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -118,7 +118,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "a9cac8ab32545e51694c30f17b3c565334583af5",
+      "submodule_sha": "61f34bd57401e36b0021e6d3bc07338c23e21f07",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -199,7 +199,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "a54cb5958f778fb2696edf588ab036655a5621db",
+      "submodule_sha": "50d2b7ff425a67819dd5333878392d521f1e4d0f",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -270,7 +270,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "3e99d244b9628a1624c5c191f1c7842c5329c54f",
+      "submodule_sha": "6591fe43487702d7250d865b041972a8e875c3dd",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "ccfa6b223fafb20af70d00abc71bcf4214e8810f",
+      "submodule_sha": "57d5f2b695bd6045d9fab9281004bcf81635b95f",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -411,7 +411,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "3e36ad723b7b5421c16f87f60fced9fe788cd180",
+      "submodule_sha": "4f5d6c8f7e978cfb310a2785e6292d67d4db8d77",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -463,7 +463,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "f42be4acd8a0d9a9617516336db49a9a090a0111",
+      "submodule_sha": "b8d8f13abcec2a9a567905a6a2bd3003d120df77",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -523,7 +523,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "b79946842cb17a9e247e59ac398d8eb2019d83f2",
+      "submodule_sha": "53fcc20557bf933b2ed54f9222e0f942193ef47d",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -589,7 +589,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "91d8d38bd7bca7c4c1c16028eb07d0abd18d962a",
+      "submodule_sha": "503387d6cfce56df915ccc3451f1388d2c185e44",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -660,7 +660,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "fe7692601680f840b19e865ae683fd27fee8f189",
+      "submodule_sha": "2c28f40f159242873f8ec9a22cb67821e03987f2",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
