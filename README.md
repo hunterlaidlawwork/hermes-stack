@@ -213,7 +213,7 @@ Thank you to the Rust Project Developers and every crate author and maintainer.
 
 **AI-assisted:** Anthropic Claude via the Claude Code CLI (`claude -p`), OpenAI Codex CLI
 (`codex exec`), and DeepSeek (`deepseek/deepseek-v4.1-flash-1214` via OpenRouter) for delegated
-parts — run under the ENI/Hermes Agent profile and Hermes Powerkit tooling. Thank you to
+parts — run under the Hermes Agent profile and Hermes Powerkit tooling. Thank you to
 Anthropic, OpenAI, DeepSeek and Nous Research.
 
 People and roles: [CONTRIBUTORS.md](CONTRIBUTORS.md).
