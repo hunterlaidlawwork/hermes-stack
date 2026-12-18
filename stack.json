@@ -992,7 +992,7 @@
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "005cfdb2143172bcaa511fe6006efc0793af3f79",
+      "submodule_sha": "03647ba9917191e59d9e94065c46e82c7f0cfb96",
       "self_url": "https://github.com/hunterlaidlawwork/agent-cli-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1751,7 +1751,7 @@
       "binary": "craft-bridge",
       "hub": null,
       "contract": "CLI craft-bridge apps|open|call|methods|run|shot|cli; loopback 127.0.0.1 JSON-lines control with per-app auth shapes (per-request token/key, connection auth frame, HMAC-SHA256 auth.challenge, none) and auto-fallback; tokens in 0600 files only; open extracts the AppImage, passes --control + --control-token-file/env token + --automation-read-root/--automation-write-root (texture --read-root/--write-root); cli runs headless <app>-cli; Hermes plugin rustadobe (/adobe, hermes rustadobe, GET /api/plugins/rustadobe/apps, GET /methods?app=, POST /call, POST /open; fixed argv); skill creative/rust-adobe; CRAFT_BRIDGE_BIN overrides the binary.",
-      "submodule_sha": "0ed975fb29385fd1f3f07ec5479640252742fdce",
+      "submodule_sha": "2337933e166537c785498368760f6b5e89c095f6",
       "self_url": "https://github.com/hunterlaidlawwork/artbridge-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
