@@ -154,3 +154,5 @@ hermes-stack/
 ## Credits
 
 Presentation inspired by [@noname-tools/noname](https://github.com/noname-tools/noname). Not affiliated.
+
+Thank you to the creators of every repo this stack uses: [hermes-powerkit](https://github.com/hunterlaidlawwork/hermes-powerkit), [littlebit-hermes-rs](https://github.com/hunterlaidlawwork/littlebit-hermes-rs), [lobby-multiplayer-rs](https://github.com/hunterlaidlawwork/lobby-multiplayer-rs), [lobby-hub-rs](https://github.com/hunterlaidlawwork/lobby-hub-rs), [free-council-rs](https://github.com/hunterlaidlawwork/free-council-rs), [hermes-tui-rs](https://github.com/hunterlaidlawwork/hermes-tui-rs), [researcher-loop-rs](https://github.com/hunterlaidlawwork/researcher-loop-rs), [audit-agent-rs](https://github.com/hunterlaidlawwork/audit-agent-rs), [powerkit-android](https://github.com/hunterlaidlawwork/powerkit-android), [bot-avatars-rs](https://github.com/hunterlaidlawwork/bot-avatars-rs), and the upstream [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent).
