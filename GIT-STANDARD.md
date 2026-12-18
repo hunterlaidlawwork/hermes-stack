@@ -109,8 +109,10 @@ breaks, fixing it is the next commit.
 - **Description:** one sentence — what it is and why it exists. No emoji, no shouting.
 - **Topics:** 5–10 lowercase kebab topics: language (`rust`), ecosystem (`hermes`,
   `ai-agent`), and 3–5 domain words. No filler.
-- **Licence:** `LICENSE` (MIT) at root; `license = "MIT"` in the manifest; licence badge in
-  the README. No repo ships without a licence.
+- **Licence:** dual MIT OR Apache-2.0 (new repos default to it): `LICENSE` (dual statement
+  pointing at `LICENSE-MIT` and `LICENSE-APACHE`), both licence texts at root,
+  `license = "MIT OR Apache-2.0"` in the manifest, licence badge in the README. No repo ships
+  without a licence.
 - **README:** heading, one-line what, badges (licence, Rust, CI status for `ci.yml`,
   release), quick start with a real command, layout, links to `CHANGELOG.md`,
   `RELEASE_NOTES.md` and, for parts, `stack-part.json`. Credits where upstream work is

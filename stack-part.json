@@ -16,6 +16,6 @@
   "install": "./install.sh",
   "depends_on": ["hermes-powerkit", "littlebit-hermes-rs", "lobby-multiplayer-rs", "lobby-hub-rs", "free-council-rs", "hermes-tui-rs", "researcher-loop-rs", "audit-agent-rs", "powerkit-android"],
   "used_by": ["hermes-powerkit", "littlebit-hermes-rs", "lobby-multiplayer-rs", "lobby-hub-rs", "free-council-rs", "hermes-tui-rs", "researcher-loop-rs", "audit-agent-rs", "powerkit-android"],
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack"
 }

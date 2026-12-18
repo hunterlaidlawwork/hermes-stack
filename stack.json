@@ -3,7 +3,7 @@
   "name": "hermes-stack",
   "version": "0.1.0",
   "target": "Rust 2021",
-  "license": "MIT",
+  "license": "MIT OR Apache-2.0",
   "tagline": "One clone, every part \u2014 separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "940c0d065967316ca23ae0682cb97598ac94dede",
+      "submodule_sha": "7849da7b1186333d50f89abf6b8169879eda00d8",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -97,7 +97,7 @@
           "audit-agent-rs",
           "powerkit-android"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/hermes-powerkit"
       }
     },
@@ -119,7 +119,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "ee1658c665c69e0679a6184c0fa211cee8269da7",
+      "submodule_sha": "839b675e8d916b0ce33dfb51c7154d8b4cb4c053",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -178,7 +178,7 @@
           "powerkit-android",
           "hermes-tui-rs"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs"
       }
     },
@@ -200,7 +200,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "fa361d7433a2007ab1d0f7f56af251c88e153fff",
+      "submodule_sha": "b89b3101db9b3ba19ec8e560b75ca89bc1c413b2",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -248,7 +248,7 @@
           "powerkit-android",
           "hermes-powerkit"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs"
       }
     },
@@ -271,7 +271,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "d8644f126d517a2d204390150e5db8e246326ad6",
+      "submodule_sha": "9c454ab00a42d954937e0415ebc1e1d16ddb7f7a",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -322,7 +322,7 @@
           "hermes-tui-rs",
           "audit-agent-rs"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/free-council-rs"
       }
     },
@@ -348,7 +348,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "b0bb3c7a9d0766e0e76df8e3f847366e6904433d",
+      "submodule_sha": "3e98233255d4df0cc1c25294fd0799511e75eebe",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -395,7 +395,7 @@
           "hermes-tui-rs",
           "audit-agent-rs"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/lobby-hub-rs"
       }
     },
@@ -412,7 +412,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "130c90433ee228df5ed369cff6d2643874995e99",
+      "submodule_sha": "2de0f3102f53b279becc8451896c58e02cfebfde",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -447,7 +447,7 @@
         "install": "./install.sh",
         "depends_on": [],
         "used_by": [],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/hermes-tui-rs"
       }
     },
@@ -464,7 +464,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "a1312b10a7f67654994db6e9915f7e9d1ce992df",
+      "submodule_sha": "aaa238d87cf11de4707b427dd1252ba73236c3d9",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -507,7 +507,7 @@
         "used_by": [
           "littlebit-hermes-rs"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/researcher-loop-rs"
       }
     },
@@ -524,7 +524,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "3db92d1854251c80527ebc7164365d768922a8ad",
+      "submodule_sha": "f4cc8e01bd21c15cd4c73bd8ec46914964f22e0d",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -563,7 +563,7 @@
           "hermes-powerkit",
           "CI"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/audit-agent-rs"
       }
     },
@@ -590,7 +590,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "9d883075ff485e032171658dc68b55818918b8d0",
+      "submodule_sha": "5e636dbc3e17e0209b6a23d3aa074e73ef2c961f",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -644,7 +644,7 @@
           "hermes-tui-rs",
           "audit-agent-rs"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/powerkit-android"
       }
     },
@@ -661,7 +661,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "1e9418c0d9b23c015c510d06525f0eabff96316a",
+      "submodule_sha": "3ec2349a3295678f8d0f09042ddb420c1b73617e",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -703,7 +703,7 @@
         "used_by": [
           "hermes-mobile (src/avatars.rs)"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs"
       }
     },
@@ -720,7 +720,7 @@
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + apple vm create|run|list|stop|screenshot + apple cross + windows setup-gnu|cross|run-wine + windows vm create|run|list|stop|screenshot|share|exec|smoke-test + linux vm list|create|run|check + linux container run|list|stop + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "5bdece88ad86cee1bd94cd9896bf8168c309f5a5",
+      "submodule_sha": "b96c019b716fe8812b12030113319dc413754411",
       "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -773,7 +773,7 @@
         "used_by": [
           "hermes-mobile (Platform Dev screen)"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs"
       }
     },
@@ -790,7 +790,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "045828260457e98190b5c6474db80fb484c5dce0",
+      "submodule_sha": "3cb39d7570ea08a34ca3791bd45612efe18e688c",
       "self_url": "https://github.com/hunterlaidlawwork/claude-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -839,7 +839,7 @@
         "used_by": [
           "hermes-mobile (Claude Ref screen)"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/claude-ref-rs"
       }
     },
@@ -856,7 +856,7 @@
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "fc8e71d07a5f2400cbf7dfa335ddae72d00f2e09",
+      "submodule_sha": "a8d6e4ebf83d6270537f2f0c4aa3f9843e79aff4",
       "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
@@ -899,7 +899,7 @@
           "hermes-powerkit",
           "CI"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/license-guard-rs"
       }
     },
@@ -922,7 +922,7 @@
         "note": "loopback only; token required on every route except /health"
       },
       "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
-      "submodule_sha": "feb8067d88b69d535065912737c41bd7027c9731",
+      "submodule_sha": "7e5cd5994663538bdfcc31e279c4e67ab78d3035",
       "self_url": "https://github.com/hunterlaidlawwork/host-exec-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -975,7 +975,7 @@
           "Hermes plugin host-exec",
           "Hermes dashboard"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/host-exec-rs"
       }
     },
@@ -992,7 +992,7 @@
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "3f1b1a96d9e26e535eff6b2f1890fc631d6f16f5",
+      "submodule_sha": "f4d56a42e9f7c8b48a3d2aa36a7e9849625c2b59",
       "self_url": "https://github.com/hunterlaidlawwork/claude-code-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1047,7 +1047,7 @@
         "used_by": [
           "standalone"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/claude-code-rs"
       }
     },
@@ -1064,7 +1064,7 @@
       "binary": "imgrid",
       "hub": null,
       "contract": "CLI cut|pack|prompt|text|savings (JSON reports; every token figure is a labelled estimate, not a measurement; no HTTP listener, no network); cut splits a grid sheet into tile-r{row}c{col}.png with per-tile border-colour trim; pack tiles images into one sheet; prompt prints a grid prompt; text renders text to PNG (bundled 5x7 bitmap font or TTF); savings estimates reading tokens, generations N->1 and text-vs-grid cost; Hermes plugin imgrid (/imgrid, hermes imgrid, GET /api/plugins/imgrid/status, POST cut|pack|prompt|text|savings; fixed argv); skill engineering/imgrid; IMGRID_BIN overrides the binary.",
-      "submodule_sha": "d0d46af1aed6a799ab5621423245db4e06ee409b",
+      "submodule_sha": "e7e4785aacb89df5184462faa74fae47ca60c24c",
       "self_url": "https://github.com/hunterlaidlawwork/imgrid-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1120,7 +1120,7 @@
         "used_by": [
           "hermes-mobile"
         ],
-        "license": "MIT",
+        "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/imgrid-rs"
       }
     },
@@ -1738,6 +1738,6 @@
         "repo": "https://github.com/hunterlaidlawwork/hermes-port-rs"
       }
     },
-{"name": "craft-bridge-rs", "status": "live", "tier": "addon", "install_order": 25, "role": "bridge and control client for the 19 RUST ADOBE apps", "why": "One Rust bridge for the 19 RUST ADOBE (ArtCraft) apps: per-app auth adapters for their loopback JSON-lines control ports, AppImage open with token setup, headless -cli wrapper, Hermes plugin and skill.", "repo": "https://github.com/hunterlaidlawwork/craft-bridge-rs", "path": "craft-bridge-rs", "docs": "README.md", "binary": "craft-bridge", "hub": null, "contract": "CLI craft-bridge apps|open|call|methods|run|shot|cli; loopback 127.0.0.1 JSON-lines control with per-app auth shapes (per-request token/key, connection auth frame, HMAC-SHA256 auth.challenge, none) and auto-fallback; tokens in 0600 files only; open extracts the AppImage, passes --control + --control-token-file/env token + --automation-read-root/--automation-write-root (texture --read-root/--write-root); cli runs headless <app>-cli; Hermes plugin rustadobe (/adobe, hermes rustadobe, GET /api/plugins/rustadobe/apps, GET /methods?app=, POST /call, POST /open; fixed argv); skill creative/rust-adobe; CRAFT_BRIDGE_BIN overrides the binary.", "submodule_sha": "51b98f5f9bb2cde64950ad51ca5916913f415eb3", "self_url": "https://github.com/hunterlaidlawwork/craft-bridge-rs/blob/main/stack-part.json", "self": {"schema": 1, "name": "craft-bridge-rs", "tagline": "Bridge and control client for the 19 RUST ADOBE (ArtCraft) apps: per-app auth adapters, loopback JSON-lines control, headless -cli wrapper, Hermes plugin.", "what_it_is": "Rust CLI (`craft-bridge`) and Hermes plugin (`rustadobe`) that drive the 19 installed ArtCraft AppImages. `craft-bridge apps` inventories versions, paths, control support, auth shape, token location, ports and CLI verbs; `open <app> --port N --display :D [--read-root/--write-root]` extracts the AppImage, launches `usr/bin/<app> --control N`, sets up or discovers the token per the app's auth shape and waits for the port; `call <app> <method> [--params JSON]`, `methods <app>`, `run <app> <command> [--args JSON]` and `shot <app> --out f.png` speak the loopback JSON-lines protocol with the matching handshake (per-request token/key, connection auth frame, auth.challenge HMAC-SHA256 proof, or none) and auto-fallback; `cli <app> -- <args>` runs the headless `<app>-cli` inside the AppImage. Plugin routes: GET /api/plugins/rustadobe/apps, GET /api/plugins/rustadobe/methods?app=, POST /api/plugins/rustadobe/call, POST /api/plugins/rustadobe/open; slash /adobe; skill creative/rust-adobe; rule: drive RUST ADOBE only through the bridge/control protocol.", "why_it_exists": "The suite has four incompatible control auth shapes and app-specific method names (engine.execute vs command.run vs command.list vs control.methods), and the protocol changes between releases (FilmCraft 0.21.1 rejects auth/ping). Automating it by hand or GUI is fragile. One measured table, loopback-only client, 0600 token files and a headless CLI wrapper give Hermes and demiurge a single reliable path.", "who_uses_it": ["Hermes profiles (plugin rustadobe, slash /adobe, skill creative/rust-adobe)", "demiurge-rs craft kind (planned: shells out to craft-bridge)", "anyone automating the RUST ADOBE AppImages on Linux"], "inputs": ["installed AppImages under ~/Projects/AI/RUST ADOBE/<Name>/ (or ~/Desktop/AI/..., or CRAFT_BRIDGE_APPS_DIR)", "control method names and JSON params (craft-bridge methods <app>)", "token files written by the apps or generated by the bridge (0600)", "a display for `open` (X11/Wayland, or Xvfb :N); none for `cli`"], "outputs": ["JSON inventory, control replies, app-written files, screenshots (PNG), headless CLI output", "state files ~/.cache/craft-bridge/state/<app>.json and token files ~/.cache/craft-bridge/tokens/", "extracted AppImages in ~/.cache/craft-bridge/apps/<app>-<version>/squashfs-root"], "interfaces": {"cli": ["craft-bridge apps [--json]", "craft-bridge open <app> [--port N] [--display :D] [--read-root DIR] [--write-root DIR] [--token-file PATH] [--wait SECS]", "craft-bridge call <app> <method> [--params JSON] [--port N] [--auth auto|token|key|frame|challenge|none] [--json]", "craft-bridge methods <app>", "craft-bridge run <app> <command-id> [--args JSON]", "craft-bridge shot <app> --out FILE.png", "craft-bridge cli <app> -- <args...>"], "http": ["GET /api/plugins/rustadobe/apps", "GET /api/plugins/rustadobe/methods?app=NAME", "POST /api/plugins/rustadobe/call {app, method, params?}", "POST /api/plugins/rustadobe/open {app, port?, display?}"], "plugins": ["Hermes plugin rustadobe (~/.hermes/plugins/rustadobe/): slash /adobe, CLI hermes rustadobe, dashboard routes", "Hermes skill creative/rust-adobe (~/.agents/skills/creative/rust-adobe/SKILL.md)"]}, "health_check": "craft-bridge --version && craft-bridge apps --json", "install": "./install.sh", "depends_on": [], "used_by": ["demiurge-rs"], "license": "MIT OR Apache-2.0", "repo": "https://github.com/hunterlaidlawwork/craft-bridge-rs"}}
+{"name": "craft-bridge-rs", "status": "live", "tier": "addon", "install_order": 25, "role": "bridge and control client for the 19 RUST ADOBE apps", "why": "One Rust bridge for the 19 RUST ADOBE (ArtCraft) apps: per-app auth adapters for their loopback JSON-lines control ports, AppImage open with token setup, headless -cli wrapper, Hermes plugin and skill.", "repo": "https://github.com/hunterlaidlawwork/craft-bridge-rs", "path": "craft-bridge-rs", "docs": "README.md", "binary": "craft-bridge", "hub": null, "contract": "CLI craft-bridge apps|open|call|methods|run|shot|cli; loopback 127.0.0.1 JSON-lines control with per-app auth shapes (per-request token/key, connection auth frame, HMAC-SHA256 auth.challenge, none) and auto-fallback; tokens in 0600 files only; open extracts the AppImage, passes --control + --control-token-file/env token + --automation-read-root/--automation-write-root (texture --read-root/--write-root); cli runs headless <app>-cli; Hermes plugin rustadobe (/adobe, hermes rustadobe, GET /api/plugins/rustadobe/apps, GET /methods?app=, POST /call, POST /open; fixed argv); skill creative/rust-adobe; CRAFT_BRIDGE_BIN overrides the binary.", "submodule_sha": "fc584e547de6e833e7b09862a46e5a91d390f7cd", "self_url": "https://github.com/hunterlaidlawwork/craft-bridge-rs/blob/main/stack-part.json", "self": {"schema": 1, "name": "craft-bridge-rs", "tagline": "Bridge and control client for the 19 RUST ADOBE (ArtCraft) apps: per-app auth adapters, loopback JSON-lines control, headless -cli wrapper, Hermes plugin.", "what_it_is": "Rust CLI (`craft-bridge`) and Hermes plugin (`rustadobe`) that drive the 19 installed ArtCraft AppImages. `craft-bridge apps` inventories versions, paths, control support, auth shape, token location, ports and CLI verbs; `open <app> --port N --display :D [--read-root/--write-root]` extracts the AppImage, launches `usr/bin/<app> --control N`, sets up or discovers the token per the app's auth shape and waits for the port; `call <app> <method> [--params JSON]`, `methods <app>`, `run <app> <command> [--args JSON]` and `shot <app> --out f.png` speak the loopback JSON-lines protocol with the matching handshake (per-request token/key, connection auth frame, auth.challenge HMAC-SHA256 proof, or none) and auto-fallback; `cli <app> -- <args>` runs the headless `<app>-cli` inside the AppImage. Plugin routes: GET /api/plugins/rustadobe/apps, GET /api/plugins/rustadobe/methods?app=, POST /api/plugins/rustadobe/call, POST /api/plugins/rustadobe/open; slash /adobe; skill creative/rust-adobe; rule: drive RUST ADOBE only through the bridge/control protocol.", "why_it_exists": "The suite has four incompatible control auth shapes and app-specific method names (engine.execute vs command.run vs command.list vs control.methods), and the protocol changes between releases (FilmCraft 0.21.1 rejects auth/ping). Automating it by hand or GUI is fragile. One measured table, loopback-only client, 0600 token files and a headless CLI wrapper give Hermes and demiurge a single reliable path.", "who_uses_it": ["Hermes profiles (plugin rustadobe, slash /adobe, skill creative/rust-adobe)", "demiurge-rs craft kind (planned: shells out to craft-bridge)", "anyone automating the RUST ADOBE AppImages on Linux"], "inputs": ["installed AppImages under ~/Projects/AI/RUST ADOBE/<Name>/ (or ~/Desktop/AI/..., or CRAFT_BRIDGE_APPS_DIR)", "control method names and JSON params (craft-bridge methods <app>)", "token files written by the apps or generated by the bridge (0600)", "a display for `open` (X11/Wayland, or Xvfb :N); none for `cli`"], "outputs": ["JSON inventory, control replies, app-written files, screenshots (PNG), headless CLI output", "state files ~/.cache/craft-bridge/state/<app>.json and token files ~/.cache/craft-bridge/tokens/", "extracted AppImages in ~/.cache/craft-bridge/apps/<app>-<version>/squashfs-root"], "interfaces": {"cli": ["craft-bridge apps [--json]", "craft-bridge open <app> [--port N] [--display :D] [--read-root DIR] [--write-root DIR] [--token-file PATH] [--wait SECS]", "craft-bridge call <app> <method> [--params JSON] [--port N] [--auth auto|token|key|frame|challenge|none] [--json]", "craft-bridge methods <app>", "craft-bridge run <app> <command-id> [--args JSON]", "craft-bridge shot <app> --out FILE.png", "craft-bridge cli <app> -- <args...>"], "http": ["GET /api/plugins/rustadobe/apps", "GET /api/plugins/rustadobe/methods?app=NAME", "POST /api/plugins/rustadobe/call {app, method, params?}", "POST /api/plugins/rustadobe/open {app, port?, display?}"], "plugins": ["Hermes plugin rustadobe (~/.hermes/plugins/rustadobe/): slash /adobe, CLI hermes rustadobe, dashboard routes", "Hermes skill creative/rust-adobe (~/.agents/skills/creative/rust-adobe/SKILL.md)"]}, "health_check": "craft-bridge --version && craft-bridge apps --json", "install": "./install.sh", "depends_on": [], "used_by": ["demiurge-rs"], "license": "MIT OR Apache-2.0", "repo": "https://github.com/hunterlaidlawwork/craft-bridge-rs"}}
   ]
 }

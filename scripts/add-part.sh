@@ -61,7 +61,7 @@ ESC_URL=$(esc "$URL")
 ESC_ROLE=$(esc "$ROLE")
 ESC_WHY=$(esc "$WHY")
 ESC_BIN=$(esc "$BIN")
-STUB=$(printf '    {"name":"%s","status":"live","tier":"addon","install_order":%s,"role":"%s","why":"%s","repo":"%s","path":"%s","docs":"README.md","binary":"%s","hub":null,"contract":"","submodule_sha":"%s","self_url":null,"self":null}' \
+STUB=$(printf '    {"name":"%s","status":"live","tier":"addon","install_order":%s,"role":"%s","why":"%s","repo":"%s","path":"%s","docs":"README.md","binary":"%s","hub":null,"contract":"","submodule_sha":"%s","self_url":null,"self":null,"license":"MIT OR Apache-2.0"}' \
   "$ESC_NAME" "$ORDER" "$ESC_ROLE" "$ESC_WHY" "$ESC_URL" "$ESC_NAME" "$ESC_BIN" "$SHA")
 
 tmp=$(mktemp)
@@ -90,6 +90,9 @@ Next (docs/CONSOLIDATION.md checklist):
   1. Add $NAME/stack-part.json with the 14 required fields
      (name, tagline, what_it_is, why_it_exists, who_uses_it, inputs, outputs,
       interfaces, health_check, install, depends_on, used_by, license, repo).
+     Licence defaults to dual MIT OR Apache-2.0: ship LICENSE-MIT, LICENSE-APACHE and a
+     LICENSE dual statement, set license = "MIT OR Apache-2.0" in the manifest and the
+     README badge, and check dependency licences with license-guard / cargo deny.
   2. Add a "## What this part is" block to $NAME/README.md.
   3. Fill role, why, contract, hub and self mirror in stack.json for $NAME.
   4. Update the README parts intro / install order if needed.
