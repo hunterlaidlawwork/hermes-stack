@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "target": "Rust 2021",
   "license": "MIT OR Apache-2.0",
-  "tagline": "One clone, every part — separate repos, visible folders",
+  "tagline": "One clone, every part \u2014 separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
   "updated": "2026-12-18",
@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "99c4e80e3f300718dbce86dfd4a00818882cd792",
+      "submodule_sha": "4c1e71e3c9739d9db43b3b240c414ad7e4b0f94c",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -83,7 +83,7 @@
           ],
           "http": [],
           "plugins": [
-            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, rtk-rewrite, powerkit, lobby, sidebar — the stock Sidebar plugin with a default-enabled standalone desktop half), the pinned checksum-verified RTK binary (rtk-ai/rtk, Apache-2.0) and theme files"
+            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, rtk-rewrite, powerkit, lobby, sidebar \u2014 the stock Sidebar plugin with a default-enabled standalone desktop half), the pinned checksum-verified RTK binary (rtk-ai/rtk, Apache-2.0) and theme files"
           ]
         },
         "health_check": "hermes-powerkit doctor && hermes-powerkit stack-status",
@@ -414,7 +414,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "5965fd5ee4fc09998b884e3d32ad7672b29e3be2",
+      "submodule_sha": "4c571b61a6bdd22dfbdcbe1e41bb5c555ba4504a",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -1351,7 +1351,7 @@
       "tier": "addon",
       "install_order": 20,
       "role": "investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes",
-      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like — with measured caveats and a not-financial-advice disclaimer in every output.",
+      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like \u2014 with measured caveats and a not-financial-advice disclaimer in every output.",
       "repo": "https://github.com/hunterlaidlawwork/ballast-rs",
       "path": "ballast-rs",
       "docs": "README.md",
@@ -1504,7 +1504,7 @@
         "name": "demiurge-rs",
         "tagline": "Demand in, measured products out: requests, kinds, a measured gate, deterministic pricing, a catalogue, a Rust storefront server with live state, and a $4/day cap.",
         "what_it_is": "Rust library and CLI (`demiurge`) for the Demiurge studio core. A SQLite store holds visitor requests, ideas, products with an explicit state machine (candidate -> gated -> live, plus failed and internal), gate runs, a daily spend ledger and an audit log. A Kind registry builds real files: `code` writes a static counter web utility and `texture` writes a deterministic seamless procedural pattern as PNG; studio-internal kinds (site, app, network, training) are built and measured but never sold. The gate runs measured checks per kind, adds a SHA-256 content dedupe and requires an external reviewer's score of 7.0 or more before publishing. Pricing is the deterministic code/texture ladder from the old pricing.py with a cost floor, x.99 rounding, manual override and cost/fee/margin fields. publish writes a static catalogue (index.json, index.html, product JSON and page) with --dry-run. `serve` runs a tiny_http storefront over the same store: `/`, `/shop/`, `/p/<slug>/`, `/style.css`, live `/api/storefront`, live `/api/state` (totals, paused, last cycle, budget), `/arena/state.json`, `/health`, and token-gated `POST /api/request|pause|resume` (read-only without --token). `export --site DIR` writes the same storefront as static files for Cloudflare Pages (index.html, shop/, p/<slug>/, api/*.json, arena/state.json). `floor` opens an egui/eframe 0.38 floor window over the same store: five lanes (Requested, Building, Review, Live, Closed) as chips, a request ticker and a budget/totals header, read-only. budget::spend enforces a $4.00/day default cap and is the only write path to the ledger. No outbound network, model, payment or deploy code; Stripe buy links come from kv['buy_url:<slug>'] (placeholder 'Not on sale yet' otherwise).",
-        "why_it_exists": "The old studio's rules worth keeping — measured checks, never publishing internal work, a daily cap, a price that covers its cost — are small enough to rebuild as one tested Rust core instead of a large Python floor.",
+        "why_it_exists": "The old studio's rules worth keeping \u2014 measured checks, never publishing internal work, a daily cap, a price that covers its cost \u2014 are small enough to rebuild as one tested Rust core instead of a large Python floor.",
         "who_uses_it": [
           "Hermes profiles running the Demiurge studio loop",
           "operators who want a local, measured request -> product -> catalogue pipeline",
@@ -1523,7 +1523,7 @@
           "static storefront site (export --site DIR): index.html, shop/index.html, p/<slug>/index.html, style.css, robots.txt, api/storefront.json, api/state.json, arena/state.json",
           "HTTP: storefront pages + live JSON API on 127.0.0.1:8781 (demiurge serve)",
           "JSON on stdout for every CLI command; refusals exit non-zero with JSON on stderr",
-          "egui floor window (demiurge floor): five lanes of chips, ticker, budget header — read-only"
+          "egui floor window (demiurge floor): five lanes of chips, ticker, budget header \u2014 read-only"
         ],
         "interfaces": {
           "cli": [
@@ -1690,7 +1690,7 @@
       "private": true,
       "tier": "addon",
       "install_order": 24,
-      "role": "port a machine's prior AI setup into Hermes — scan, plan, safe apply, Rust rebuild plans",
+      "role": "port a machine's prior AI setup into Hermes \u2014 scan, plan, safe apply, Rust rebuild plans",
       "why": "Adopting Hermes must not lose prior provider keys, chats, skills or projects; one tool inventories them without leaking a secret and ports them in with backups.",
       "repo": "https://github.com/hunterlaidlawwork/hermes-port-rs",
       "path": "hermes-port-rs",
@@ -1704,7 +1704,7 @@
         "schema": 1,
         "name": "hermes-port-rs",
         "tagline": "Port a machine's prior AI setup into Hermes: scan providers, keys, chats, skills, repos and MCP; plan and apply safely; propose Rust rebuilds for old projects.",
-        "what_it_is": "Rust library and CLI (`hermes-port`) that scans a home root (plus read-only extra roots) for prior AI-setup artefacts — provider credentials in config files and env vars (masked; raw values only in memory and a 0600 vault), Claude/Codex session transcripts, skills, slash commands, agents, memory files, plugins, profiles, git repos and MCP server definitions — from Claude Code, Codex, Cline/Cursor/Roo, Continue, Windsurf, Gemini, OpenCode and legacy Hermes. `plan` maps each item to a Hermes destination with conflicts and manual steps. `apply` writes only with `--yes` (without it always a dry run), backs up anything replaced, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-*, exports sessions to ~/.hermes/port/imported-sessions/<provider>/<id>.hermes.jsonl (never state.db), records repos.json and mcp.json under ~/hermes-port/, and keeps provider keys in 0600 files with the exact `hermes auth add` command (value on stdin, never argv). `rebuild-plan` lists old non-Rust projects with a proposed Rust crate, binary, GUI and notes; `rebuild --select NAMES|--all [--dry-run] [--yes] [--status]` writes SPEC.md work orders under ~/hermes-port/rebuild/<id>/, tracks a job queue in ~/hermes-port/rebuild-jobs.json, spawns the runner with --yes and reconciles jobs from RESULT.json and logs. No network, no model, no API key.",
+        "what_it_is": "Rust library and CLI (`hermes-port`) that scans a home root (plus read-only extra roots) for prior AI-setup artefacts \u2014 provider credentials in config files and env vars (masked; raw values only in memory and a 0600 vault), Claude/Codex session transcripts, skills, slash commands, agents, memory files, plugins, profiles, git repos and MCP server definitions \u2014 from Claude Code, Codex, Cline/Cursor/Roo, Continue, Windsurf, Gemini, OpenCode and legacy Hermes. `plan` maps each item to a Hermes destination with conflicts and manual steps. `apply` writes only with `--yes` (without it always a dry run), backs up anything replaced, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-*, exports sessions to ~/.hermes/port/imported-sessions/<provider>/<id>.hermes.jsonl (never state.db), records repos.json and mcp.json under ~/hermes-port/, and keeps provider keys in 0600 files with the exact `hermes auth add` command (value on stdin, never argv). `rebuild-plan` lists old non-Rust projects with a proposed Rust crate, binary, GUI and notes; `rebuild --select NAMES|--all [--dry-run] [--yes] [--status]` writes SPEC.md work orders under ~/hermes-port/rebuild/<id>/, tracks a job queue in ~/hermes-port/rebuild-jobs.json, spawns the runner with --yes and reconciles jobs from RESULT.json and logs. No network, no model, no API key.",
         "why_it_exists": "Adopting Hermes meant re-finding every provider key, chat, skill and project by hand. This is the one tool that inventories them all without printing a credential and ports them in with backups and explicit approval, so prior work is not lost.",
         "who_uses_it": [
           "Hermes profiles porting a machine's prior AI setup",
