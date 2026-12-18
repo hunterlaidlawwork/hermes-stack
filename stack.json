@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "0ba07ebe6da898d0aece506799fe61216fd8bedc",
+      "submodule_sha": "de4e9ddb78aae716b2917c4d14e454be80e8fb02",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -118,7 +118,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "61f34bd57401e36b0021e6d3bc07338c23e21f07",
+      "submodule_sha": "e461538fdeb92eb1bec7a35008063a42f58164a8",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -199,7 +199,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "50d2b7ff425a67819dd5333878392d521f1e4d0f",
+      "submodule_sha": "a1bbca6ff090a7e6a4d5230e2756b054b4feb277",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -270,7 +270,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "6591fe43487702d7250d865b041972a8e875c3dd",
+      "submodule_sha": "a66af43f9a2594bb6e04baf74068994dc577dcff",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "57d5f2b695bd6045d9fab9281004bcf81635b95f",
+      "submodule_sha": "918770e11b23dc76788507d6513d990af96b8d3e",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -411,7 +411,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "4f5d6c8f7e978cfb310a2785e6292d67d4db8d77",
+      "submodule_sha": "11ccafa0ef95fb4b08d42156d0df3d1de775e9c0",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -463,7 +463,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "38f0271f4e1633f5f7faa5c047983cb4054baf5a",
+      "submodule_sha": "8018ae1a5699866803d3579f64d61fa6dbe9da3e",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -523,7 +523,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "53fcc20557bf933b2ed54f9222e0f942193ef47d",
+      "submodule_sha": "6e7b2e930be6b89b9f947c5c953c860c4e584e3b",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -589,7 +589,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "503387d6cfce56df915ccc3451f1388d2c185e44",
+      "submodule_sha": "dcaef19c7ed5f3976e7d6cc907abad3e68810383",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -660,7 +660,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "2c28f40f159242873f8ec9a22cb67821e03987f2",
+      "submodule_sha": "ad48d019bc74c0bcc7194e89dfc763c55c782b27",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -704,6 +704,69 @@
         ],
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/bot-avatars-rs"
+      }
+    },
+    {
+      "name": "platform-dev-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 11,
+      "role": "multi-platform dev and emulation CLI + skills",
+      "why": "One Rust CLI and four skills cover Android, Apple (iOS/macOS), Windows and Linux dev + emulation: real tool inventory, AVD/simulator control, adb, NDK cross-compile, Gradle, scrcpy, GNU/Windows cross-builds, Wine and QEMU/KVM VMs, with honest host checks.",
+      "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs",
+      "path": "platform-dev-rs",
+      "docs": "README.md",
+      "binary": "platform-dev",
+      "hub": null,
+      "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + windows setup-gnu|cross|run-wine + linux vm list|create|run|check + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
+      "submodule_sha": "b8657aaf6ee577030d0dcfae3c845272487d2e82",
+      "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "platform-dev-rs",
+        "tagline": "One Rust CLI and four skills to develop, build and emulate on Android, Apple, Windows and Linux.",
+        "what_it_is": "Rust CLI (`platform-dev`) and Hermes skill pack for every platform: SDK/tool doctor and targets, Android AVD list/boot, adb devices/install/logcat/PNG screenshot/shell, NDK cross-compile env exports, Gradle and scrcpy; Apple Xcode/simctl checks with honest macOS-only errors and SwiftUI/Swift/C scaffolding; Windows x86_64-pc-windows-gnu setup/cross-build and Wine runs; Linux QEMU/KVM VM helper; four bundled SKILL.md files printed by `skill print`.",
+        "why_it_exists": "Developing and emulating on four platforms otherwise means remembering four toolchains, their paths, their pitfalls and which ones cannot run on the current host; this puts the real tools and the exact commands behind one CLI and one skill per platform.",
+        "who_uses_it": [
+          "Hermes profiles and the Rust Hermes app",
+          "developers building and testing apps on Android, Apple, Windows and Linux",
+          "CI and stack maintainers checking host readiness"
+        ],
+        "inputs": [
+          "installed platform tools: Android SDK (adb, emulator, cmdline-tools, NDK), Xcode/xcrun on macOS, rustup, mingw, Wine, QEMU/KVM",
+          "project directories, APK/ISO/.app/.exe paths, AVD names",
+          "--sdk DIR or PLATFORM_DEV_ANDROID_SDK / ANDROID_HOME / PLATFORM_DEV_VM_DIR"
+        ],
+        "outputs": [
+          "doctor and targets reports (text and JSON)",
+          "booted emulators/simulators, installed APKs, screenshots, logcat output",
+          "NDK cross-compile export lines",
+          "QEMU VM disks and launch commands",
+          "bundled SKILL.md text from `skill print <platform>`"
+        ],
+        "interfaces": {
+          "cli": [
+            "platform-dev doctor [--json]",
+            "platform-dev targets [--json]",
+            "platform-dev android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy",
+            "platform-dev apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold",
+            "platform-dev windows setup-gnu|cross|run-wine",
+            "platform-dev linux vm list|create|run|check",
+            "platform-dev skill list|print <platform>"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skills platform-dev-android, platform-dev-apple, platform-dev-windows, platform-dev-linux installed under ~/.agents/skills/engineering/platform-dev/"
+          ]
+        },
+        "health_check": "platform-dev --version && platform-dev doctor && platform-dev skill list",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-mobile (Platform Dev screen)"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs"
       }
     }
   ]

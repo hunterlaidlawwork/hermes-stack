@@ -51,7 +51,9 @@ Hermes Agent gateway + profiles
         ├── researcher-loop-rs: `research-worker` run/plan/teach/cron
         │     └─ digests + extractive JSONL -> littlebit distill/teach
         ├── audit-agent-rs: scan / repo / stack / taste
-        └── bot-avatars-rs: procedural PNG avatars + AI prompts + profile install (pending repo)
+        ├── bot-avatars-rs: procedural PNG avatars + AI prompts + profile install
+        └── platform-dev-rs: `platform-dev` CLI — doctor/targets, Android AVD+adb+NDK,
+              Apple simctl/scaffold, Windows GNU/Wine, Linux QEMU/KVM VMs, 4 skills
 ```
 
 Key links, with their evidence:
@@ -388,6 +390,33 @@ the pushed `lobby group ask`:
   `stack-sync apply --quiet && stack-sync check --quiet` every 5 minutes
   (`deploy/systemd/user/`); CI job `stack-sync check` runs on push/PR.
 
+### 2.12 Platform dev + emulation (`platform-dev-rs`)
+
+- `platform-dev doctor [--json]` and `platform-dev targets [--json]` report what is installed on
+  this host: Android SDK (adb, emulator, avdmanager, sdkmanager, NDK, build-tools, system images,
+  AVDs), Apple Xcode tools (macOS only; `available: false` + reason elsewhere), rustup
+  `x86_64-pc-windows-gnu` + mingw gcc/ld + Wine + QEMU, QEMU/KVM + flatpak + appimagetool +
+  systemctl (`platform-dev-rs/src/android.rs`, `apple.rs`, `windows.rs`, `linux.rs`, `doctor.rs`).
+- Android: `android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy`
+  shell out to `emulator`/`adb`/`./gradlew`/`scrcpy` with fixed argv; `boot` waits for
+  `adb -s emulator-<port> shell getprop sys.boot_completed` = 1; `shot` uses
+  `adb exec-out screencap -p` and checks the PNG signature; `ndk-env` exports NDK clang wrappers
+  for `aarch64-linux-android` (and armv7/x86_64/i686).
+- Apple: `apple sim list|boot|screenshot|install|launch|shutdown` run `xcrun simctl` only on
+  macOS; on Linux they print the reason and exit 3. `apple scaffold ios-swiftui|macos-swiftui|
+  swift-cli|c` writes sources on any host.
+- Windows: `windows setup-gnu [--install]` checks/adds the rustup target and reports the mingw
+  linker gap; `windows cross` runs `cargo build --target x86_64-pc-windows-gnu [--release]`;
+  `windows run-wine` runs `wine`.
+- Linux: `linux vm list|create|run|check` manages qcow2 disks in `~/.local/share/platform-dev/vms`
+  and launches `qemu-system-x86_64` with `-enable-kvm -cpu host` when `/dev/kvm` is writable.
+- Skills: `skills/<platform>/SKILL.md` are embedded (`include_str!`); `platform-dev skill print
+  android|apple|windows|linux` prints them; `install.sh` installs the binary to
+  `~/.local/bin/platform-dev` and copies the four skills to
+  `~/.agents/skills/engineering/platform-dev/<platform>/SKILL.md`.
+- Exit codes: 0 ok, 1 runtime failure, 2 usage, 3 not supported on this host. `cargo test --locked`
+  (30 unit + 19 integration) and CI gates in `platform-dev-rs/.github/workflows/ci.yml`.
+
 ---
 
 ## 3. Ports, files, configs and owners
@@ -448,6 +477,7 @@ the pushed `lobby group ask`:
 | `hermes-tui` | hermes-tui-rs | `-p PROFILE`, `--resume latest`, `--hermes PATH`, `--no-stack`, `--theme` | spawns `hermes ... --format stream-json`; stack panel |
 | `research-worker` | researcher-loop-rs | `run`, `plan`, `teach`, `cron install` | JSONL datasets with `provenance: extractive`; `source_url` |
 | `audit-agent` | audit-agent-rs | `scan PATH... [--report FILE]`, `repo PATH`, `stack [--json]`, `taste [--llm]` | non-zero when any category fails; `stack --json` |
+| `platform-dev` | platform-dev-rs | `doctor [--json]`, `targets [--json]`, `android ...`, `apple ...`, `windows ...`, `linux vm ...`, `skill list|print <platform>` | JSON for doctor/targets/list-avds/devices/ndk-env/sim list/setup-gnu/vm list/check/skill list; exit 0 ok, 1 fail, 2 usage, 3 unsupported on host; no HTTP listener |
 | `powerkit-hub` | powerkit-android | `--bind`, `--port`, `--list-actions` | `/api/actions` tab-separated; `/health` = `ok` |
 | `stack-sync` | hermes-stack | `check`, `apply`, `watch [--interval N]`, `--root DIR`, `--quiet`, `--no-remote` | `check` exits non-zero on drift; `watch` loops |
 
@@ -508,6 +538,7 @@ the pushed `lobby group ask`:
 | Gateway/webapp unreachable | gateway service down | `hermes gateway status`; `systemctl --user status hermes-gateway`; check listener on `:9120` | Hermes |
 | Commands run without asking unexpectedly | `approvals.mode: "off"` (YOLO) | `hermes approvals test -- <command>`; check `approvals.mode` in `~/.hermes/config.yaml` (deny rules and hardline still apply) | Hermes config |
 | `audit-agent stack` fails | missing binary, dead hub, inactive unit | `audit-agent stack --json`; fix the reported endpoint/unit | audit-agent-rs |
+| `platform-dev` reports missing tools / Apple unavailable | tool absent, not on PATH, or host lacks macOS/Xcode | `platform-dev doctor --json`; `platform-dev targets`; install hint is printed per line | platform-dev-rs |
 | `stack-sync check` fails | part `stack-part.json` differs from manifest, pointer != pushed HEAD, missing doc, missing AUTO block | `stack-sync check` prints each issue; `stack-sync apply`; bump the pointer/`submodule_sha`; push part commit | hermes-stack |
 
 ---
@@ -542,3 +573,4 @@ the pushed `lobby group ask`:
 | 24 | `bot-avatars-rs` exists locally with binary `bot-avatars` and repo URL, but is not published | local `Cargo.toml`; `gh repo view` failed; `stack.json` status pending | verified (pending); CLI/profile flow **to verify** |
 | 25 | `stack-sync check`/`apply`/`watch` behavior, generated markers, systemd timer, CI job | `src/main.rs`; unit tests; `cargo test`; `stack-sync check` run after setup | verified by this repo's tests/run; see CHANGELOG/commit |
 | 26 | Rule source of truth: `hermes-powerkit/assets/SOUL.md`, deployed to `~/.hermes/SOUL.md` + all profiles with 600 modes | deployed by this task's verification (19/19 files, rules 1–70); backup in `attic/` | verified |
+| 27 | `platform-dev` CLI + 4 skills: doctor/targets, Android AVD/adb/NDK/Gradle/scrcpy, Apple simctl (macOS only, exit 3 elsewhere) + scaffolds, Windows GNU/Wine, Linux QEMU/KVM VM, embedded skills | `cargo test --locked` (30 unit + 19 integration), `platform-dev doctor`, `platform-dev skill print ...`; `platform-dev-rs/src/`, `skills/` | verified |

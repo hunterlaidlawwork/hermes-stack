@@ -37,3 +37,7 @@
 [submodule "bot-avatars-rs"]
 	path = bot-avatars-rs
 	url = https://github.com/hunterlaidlawwork/bot-avatars-rs
+[submodule "platform-dev-rs"]
+	path = platform-dev-rs
+	url = git@github.com:hunterlaidlawwork/platform-dev-rs.git
+	branch = main
