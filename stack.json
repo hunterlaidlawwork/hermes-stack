@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "a9ae47e0eba05bf6e6834b0655d79a22a576e65a",
+      "submodule_sha": "f68737ae8e77ad5c0f2b2803e24296b663c7d902",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
