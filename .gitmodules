@@ -53,3 +53,7 @@
 	path = host-exec-rs
 	url = https://github.com/hunterlaidlawwork/host-exec-rs.git
 	branch = main
+[submodule "claude-code-rs"]
+	path = claude-code-rs
+	url = git@github.com:hunterlaidlawwork/claude-code-rs.git
+	branch = main

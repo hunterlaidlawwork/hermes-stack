@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "b0665eb30718e34577df2393df22c5fee87428b4",
+      "submodule_sha": "36e349db97104bbd8722b9f7ed47a652f8fd58de",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -118,7 +118,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "14b556af6266a799833b3ba52ab9cbcb66bc8a98",
+      "submodule_sha": "2ad359b896b06c21e27b813fa6d4aacc33def9f1",
       "self_url": "https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -199,7 +199,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "08a3455d724e93e2e6c98e76c759e7272a8b11b5",
+      "submodule_sha": "f8ca2cd93df0b20a548b5545fb47b5bcd88b690f",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -270,7 +270,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "4bc7ecfbfc83090be29c5e2678a42a05a391c5f2",
+      "submodule_sha": "f8539684c7e0adec033fc6ccd1f6fb3f21697b11",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "372664e880fa79536c12a3181276a8676f22b1a8",
+      "submodule_sha": "c7de9219e0d4c837e2a4e17d456464a95885adee",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -411,7 +411,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "035f399743a525673647f082b19b86f42ad0e06f",
+      "submodule_sha": "c8d496e9676c24451665901ed60b5e5862f883da",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -463,7 +463,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "a6d5648771dd14ceec7313ae5725ac95dd9ebc80",
+      "submodule_sha": "1101c1707d3cbf413d002dd7e64894bf7d7a0516",
       "self_url": "https://github.com/hunterlaidlawwork/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -523,7 +523,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "2efde5a98acd2e98aff9f3b2955afdf6e84c571f",
+      "submodule_sha": "68626bdfd1b37e630ae1017fe4a72eb52ff71729",
       "self_url": "https://github.com/hunterlaidlawwork/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -589,7 +589,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "a7971cd0612d598426d394ce2c8816cb7046999e",
+      "submodule_sha": "e463a9dbadc5af695c4603c21acc998f5144f558",
       "self_url": "https://github.com/hunterlaidlawwork/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -660,7 +660,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install.",
-      "submodule_sha": "6ac651dddbe025d3c2237c8ce703ee25fea66af2",
+      "submodule_sha": "ee64d238a303d7189ef58844d6b4bed29a325771",
       "self_url": "https://github.com/hunterlaidlawwork/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -719,7 +719,7 @@
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + windows setup-gnu|cross|run-wine + linux vm list|create|run|check + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "bd7ec2504732f08b9eb8fcbdfe9c1f443b2b3c65",
+      "submodule_sha": "5d7932a4d4753955be7e16c63e52c471d6b62e5f",
       "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -782,7 +782,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "8cd91fa4d9f493c68a21791afe05cb8a847f9eb4",
+      "submodule_sha": "0ec88e10f5d5842792744a0f3d64bac96f8f432a",
       "self_url": "https://github.com/hunterlaidlawwork/claude-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -848,7 +848,7 @@
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "fe1b755a7961608f1fa1c2fe4fb47f544e71dc8b",
+      "submodule_sha": "4ba852a48fbcfacdac400597eeb690706cb3b977",
       "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
@@ -914,7 +914,7 @@
         "note": "loopback only; token required on every route except /health"
       },
       "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
-      "submodule_sha": "9ba84fa1afb4785c451193b96b9d7298117001ec",
+      "submodule_sha": "7148129e623565aa626b433f152758e92a26c566",
       "self_url": "https://github.com/hunterlaidlawwork/host-exec-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -969,6 +969,72 @@
         ],
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/host-exec-rs"
+      }
+    },
+    {
+      "name": "claude-code-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 15,
+      "role": "clean-room Claude Code-style agentic coding CLI",
+      "why": "Clean-room MIT Rust agentic CLI: REPL and headless -p, Anthropic Messages API with prompt caching, the core tools, permission modes and hooks, CLAUDE.md/commands/agents/skills and JSONL sessions kept under our own directory.",
+      "repo": "https://github.com/hunterlaidlawwork/claude-code-rs",
+      "path": "claude-code-rs",
+      "docs": "README.md",
+      "binary": "claude-code-rs",
+      "hub": null,
+      "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
+      "submodule_sha": "88303bdbfb4826255bf04bdcf3d4f0eacdd640e8",
+      "self_url": "https://github.com/hunterlaidlawwork/claude-code-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "claude-code-rs",
+        "tagline": "Clean-room Claude Code-style agentic coding CLI in Rust: REPL and headless, Messages API with prompt caching, tools, permissions, hooks, sessions.",
+        "what_it_is": "Rust CLI (`claude-code-rs`) and Hermes skill: interactive REPL and `-p/--print` one-shot agentic coding assistant. Anthropic Messages API over HTTPS (non-streaming, prompt-cache breakpoints, API key / bearer / ~/.claude/.credentials.json OAuth login, model aliases sonnet/opus/haiku). Tool loop with Read, Write, Edit, MultiEdit, Bash, Glob, Grep, LS, TodoWrite/TodoRead, Task subagents, WebFetch and Skill; parallel read-only calls. Permission modes default/plan/acceptEdits/bypassPermissions with allow/deny rules from settings and PreToolUse/PostToolUse/Notification command hooks (JSON on stdin, exit 2 blocks). Reads ~/.claude/settings.json, project .claude/settings.json, the CLAUDE.md hierarchy with @imports, custom commands, agents and skills. JSONL transcripts under ~/.claude-code-rs/projects/<encoded cwd>/<session-id>.jsonl with --resume, --continue, /resume, /compact; cost estimate with a clear label.",
+        "why_it_exists": "The Claude Code workflow (terminal agent, markdown commands/agents/skills, memory files, permission modes, hooks, resumable sessions) is useful as our own Rust tool: clean-room, MIT, no Anthropic code or prompt text, and session data kept under our own directory instead of ~/.claude.",
+        "who_uses_it": [
+          "developers wanting a Claude Code-style terminal agent in clean-room Rust (MIT)",
+          "Hermes agents driving a one-shot coding loop with --print and --output-format json",
+          "anyone testing agent tool loops offline against the bundled scripted mock server"
+        ],
+        "inputs": [
+          "prompt text (positional argument, -p/--print, piped stdin, or REPL lines) and slash commands (/help /clear /compact /cost /doctor /resume /model ... plus custom commands and skills)",
+          "~/.claude/settings.json and <cwd>/.claude/settings.json (model, permissions.allow/deny/defaultMode, hooks)",
+          "CLAUDE.md hierarchy (~/.claude/CLAUDE.md, ancestors CLAUDE.md, .claude/CLAUDE.md, CLAUDE.local.md) with @imports",
+          "~/.claude/commands/**/*.md, ~/.claude/agents/**/*.md, ~/.claude/skills/*/SKILL.md and the project .claude/ equivalents",
+          "credentials: ANTHROPIC_API_KEY, ANTHROPIC_AUTH_TOKEN or ~/.claude/.credentials.json (claudeAiOauth.accessToken)",
+          "existing transcripts under ~/.claude-code-rs/projects/ (--resume, --continue)",
+          "env overrides: CLAUDE_CONFIG_DIR, CLAUDE_CODE_RS_HOME, CLAUDE_CODE_RS_BASE_URL, ANTHROPIC_BASE_URL"
+        ],
+        "outputs": [
+          "assistant text on stdout (or one JSON result object with --output-format json) and tool progress on stderr",
+          "JSONL session transcripts at ~/.claude-code-rs/projects/<encoded cwd>/<session-id>.jsonl (meta, message, compact records)",
+          "file edits and command output performed through the tools after permission checks and hooks",
+          "cost estimate (tokens in/out, cache read/write, USD estimate labelled estimate) from /cost and JSON output",
+          "/doctor environment and configuration report; exit code 0 success, 1 error or max-turns cap in print mode"
+        ],
+        "interfaces": {
+          "cli": [
+            "claude-code-rs                              (REPL)",
+            "claude-code-rs -p PROMPT [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--cwd DIR] [--max-turns N] [--output-format text|json]",
+            "claude-code-rs --resume <id|prefix|path> | --continue",
+            "claude-code-rs --help | --version",
+            "examples/mock_server (cargo run --example mock_server -- --script FILE [--port N] [--max-requests N] [--requests FILE] [--ready-file FILE])",
+            "examples/demo.sh (builds binary + mock server, runs the full tool loop offline)"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill engineering/claude-code-rs (~/.agents/skills/engineering/claude-code-rs/SKILL.md)"
+          ]
+        },
+        "health_check": "claude-code-rs --version && printf '/doctor\\n/exit\\n' | claude-code-rs",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "standalone"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/claude-code-rs"
       }
     }
   ]
