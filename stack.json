@@ -1429,7 +1429,7 @@
         "note": "WebSocket protocol 1 at /ws; ?token=... or Authorization: Bearer when a token is configured; a non-loopback bind without a token is refused; no TLS in this build"
       },
       "contract": "CLI chat|classify|speech|routes|brain show|check|hermes check|sessions|serve|probe; WS ws://127.0.0.1:7777/ws frames hello/say/utterance/spoke/stop/ping -> welcome/client/transcript/intent/reply/listening/notice/error/pong plus additive 0.3.0 hermes_sessions/open/chat/new/skills and apps_list/open -> hermes_status/sessions/messages/delta/reply/skills/error and apps/apps_opened; Hermes gateway bridge GET /api/health, GET /api/sessions, GET /api/sessions/{id}/messages, POST /api/sessions, POST /api/sessions/{id}/chat/stream (SSE), GET /api/skills with token from JARVIS_HERMES_TOKEN or ~/.hermes/webapp/deployment-token; craft-bridge apps --json and craft-bridge open <installed slug> only; optional brain bridge POST {JARVIS_BRAIN_URL}/chat/completions and GET /models (env JARVIS_BRAIN_URL/MODEL/KEY/TIMEOUT); flags --mock --web --hermes-url --hermes-token --no-hermes --no-apps --token; installable WebXR PWA (manifest.webmanifest, sw.js, icon-192/512.png); skill engineering/jarvis-vr.",
-      "submodule_sha": "b371338724744e3b3a36590d4e511fd0966ac736",
+      "submodule_sha": "3beb1ab744cbfddd82a70130a98ea29ea5d27396",
       "self_url": null,
       "self": {
         "schema": 1,
