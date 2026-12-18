@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "526c1d1bfd4932dd10eb20ffd73202a97fd16912",
+      "submodule_sha": "0df8236e641762b987855bfc1dd4bf85370cffcd",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -270,7 +270,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "f0561db4f4d1a6f9eb8d1f67a5b4f23e9751d4e1",
+      "submodule_sha": "3e99d244b9628a1624c5c191f1c7842c5329c54f",
       "self_url": "https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -347,7 +347,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "601db945bbf461530c57bd7e5d603cc90f3bd533",
+      "submodule_sha": "ccfa6b223fafb20af70d00abc71bcf4214e8810f",
       "self_url": "https://github.com/hunterlaidlawwork/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -660,7 +660,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI procedural PNG avatars + AI prompt templates + Hermes profile avatar install (pending publication).",
-      "submodule_sha": null,
+      "submodule_sha": "5bf0d4bf8ec5bcc5d3a52bb287df9b159777914d",
       "self_url": null,
       "self": null
     }
