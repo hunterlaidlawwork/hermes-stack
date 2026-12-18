@@ -414,7 +414,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "4c571b61a6bdd22dfbdcbe1e41bb5c555ba4504a",
+      "submodule_sha": "fdba6b7d7a986d365d5343a577a7fee56536e1f8",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
