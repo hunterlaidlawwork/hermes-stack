@@ -4,7 +4,7 @@
   "version": "0.1.0",
   "target": "Rust 2021",
   "license": "MIT",
-  "tagline": "One clone, every part — separate repos, visible folders",
+  "tagline": "One clone, every part \u2014 separate repos, visible folders",
   "repo": "https://github.com/hunterlaidlawwork/hermes-stack",
   "org": "hunterlaidlawwork",
   "updated": "2026-12-18",
@@ -1337,7 +1337,7 @@
       "tier": "addon",
       "install_order": 20,
       "role": "investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes",
-      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like — with measured caveats and a not-financial-advice disclaimer in every output.",
+      "why": "Most investing tools sell a forecast. Ballast reports what the strategies actually did, what a portfolio would cost, and what a bootstrap of past returns says the range of outcomes could look like \u2014 with measured caveats and a not-financial-advice disclaimer in every output.",
       "repo": "https://github.com/hunterlaidlawwork/ballast-rs",
       "path": "ballast-rs",
       "docs": "README.md",
@@ -1470,22 +1470,22 @@
       "status": "live",
       "tier": "addon",
       "install_order": 22,
-      "role": "Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue",
+      "role": "Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue, storefront serve/export, egui floor window",
       "why": "Turns visitor requests into measured, priced, publishable products under a daily cap.",
       "repo": "https://github.com/hunterlaidlawwork/demiurge-rs",
       "path": "demiurge-rs",
       "docs": "README.md",
       "binary": "demiurge",
       "hub": null,
-      "contract": "CLI init|kinds|request new|list|cycle|gate|review|price calc|set|publish|budget status|set-cap|spend|pause|resume|status|products|show|audit; every command prints JSON and refusals exit 1; no network; local SQLite store (--store / $DEMIURGE_STORE / ~/.local/share/demiurge); publish writes a static catalogue directory only; skill engineering/demiurge-rs.",
-      "submodule_sha": "a3c505571bdad16976156d08187f3895f18f8c39",
+      "contract": "CLI init|kinds|request new|list|cycle|gate|review|price calc|set|publish|export --site DIR|serve|floor|budget status|set-cap|spend|pause|resume|status|products|show|audit; every command prints JSON and refusals exit 1; serve is a token-gated tiny_http storefront on 127.0.0.1:8781 (GET /,/shop/,/p/<slug>/,/style.css,/api/storefront,/api/state,/arena/state.json,/health,/robots.txt; POST /api/request|pause|resume); export --site DIR writes the static site; floor opens the egui window (read-only); no network; local SQLite store (--store / $DEMIURGE_STORE / ~/.local/share/demiurge); publish writes a static catalogue directory only; skill engineering/demiurge-rs.",
+      "submodule_sha": "fa196fdf722ddd833993c702992e03fb426fe789",
       "self_url": "https://github.com/hunterlaidlawwork/demiurge-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "demiurge-rs",
-        "tagline": "Demand in, measured products out: requests, kinds, a measured gate, deterministic pricing, a static catalogue and a $4/day cap.",
-        "what_it_is": "Rust library and CLI (`demiurge`) for the Demiurge studio core. A SQLite store holds visitor requests, ideas, products with an explicit state machine (candidate -> gated -> live, plus failed and internal), gate runs, a daily spend ledger and an audit log. A Kind registry builds real files: `code` writes a static counter web utility and `texture` writes a deterministic seamless procedural pattern as PNG; studio-internal kinds (site, app, network, training) are built and measured but never sold. The gate runs measured checks per kind, adds a SHA-256 content dedupe and requires an external reviewer's score of 7.0 or more before publishing. Pricing is the deterministic code/texture ladder from the old pricing.py with a cost floor, x.99 rounding, manual override and cost/fee/margin fields. publish writes a static catalogue (index.json, index.html, product JSON and page) with --dry-run and no network. budget::spend enforces a $4.00/day default cap and is the only write path to the ledger. No network, model, payment or deploy code.",
-        "why_it_exists": "The old studio's rules worth keeping — measured checks, never publishing internal work, a daily cap, a price that covers its cost — are small enough to rebuild as one tested Rust core instead of a large Python floor.",
+        "tagline": "Demand in, measured products out: requests, kinds, a measured gate, deterministic pricing, a catalogue, a Rust storefront server with live state, and a $4/day cap.",
+        "what_it_is": "Rust library and CLI (`demiurge`) for the Demiurge studio core. A SQLite store holds visitor requests, ideas, products with an explicit state machine (candidate -> gated -> live, plus failed and internal), gate runs, a daily spend ledger and an audit log. A Kind registry builds real files: `code` writes a static counter web utility and `texture` writes a deterministic seamless procedural pattern as PNG; studio-internal kinds (site, app, network, training) are built and measured but never sold. The gate runs measured checks per kind, adds a SHA-256 content dedupe and requires an external reviewer's score of 7.0 or more before publishing. Pricing is the deterministic code/texture ladder from the old pricing.py with a cost floor, x.99 rounding, manual override and cost/fee/margin fields. publish writes a static catalogue (index.json, index.html, product JSON and page) with --dry-run. `serve` runs a tiny_http storefront over the same store: `/`, `/shop/`, `/p/<slug>/`, `/style.css`, live `/api/storefront`, live `/api/state` (totals, paused, last cycle, budget), `/arena/state.json`, `/health`, and token-gated `POST /api/request|pause|resume` (read-only without --token). `export --site DIR` writes the same storefront as static files for Cloudflare Pages (index.html, shop/, p/<slug>/, api/*.json, arena/state.json). `floor` opens an egui/eframe 0.38 floor window over the same store: five lanes (Requested, Building, Review, Live, Closed) as chips, a request ticker and a budget/totals header, read-only. budget::spend enforces a $4.00/day default cap and is the only write path to the ledger. No outbound network, model, payment or deploy code; Stripe buy links come from kv['buy_url:<slug>'] (placeholder 'Not on sale yet' otherwise).",
+        "why_it_exists": "The old studio's rules worth keeping \u2014 measured checks, never publishing internal work, a daily cap, a price that covers its cost \u2014 are small enough to rebuild as one tested Rust core instead of a large Python floor.",
         "who_uses_it": [
           "Hermes profiles running the Demiurge studio loop",
           "operators who want a local, measured request -> product -> catalogue pipeline",
@@ -1501,7 +1501,10 @@
           "SQLite store: requests, ideas, products, gates, kv, ledger, audit",
           "built files under <store>/builds/idea-<id>/ (code: HTML/CSS/JS/README; texture: PNG albedo, 2x2 preview, README)",
           "static catalogue: index.json, index.html, products/<slug>/product.json and index.html",
-          "JSON on stdout for every CLI command; refusals exit non-zero with JSON on stderr"
+          "static storefront site (export --site DIR): index.html, shop/index.html, p/<slug>/index.html, style.css, robots.txt, api/storefront.json, api/state.json, arena/state.json",
+          "HTTP: storefront pages + live JSON API on 127.0.0.1:8781 (demiurge serve)",
+          "JSON on stdout for every CLI command; refusals exit non-zero with JSON on stderr",
+          "egui floor window (demiurge floor): five lanes of chips, ticker, budget header \u2014 read-only"
         ],
         "interfaces": {
           "cli": [
@@ -1514,15 +1517,28 @@
             "demiurge price calc --kind K [--parts N] [--gate-score S] [--cost-usd-cents C] [--requested] [--free] [--override-cents C] [--creator-store]",
             "demiurge price set PRODUCT_ID --cents C --reason TEXT",
             "demiurge publish --out DIR [--dry-run]",
+            "demiurge export --site DIR",
+            "demiurge serve [--bind 127.0.0.1] [--port 8781] [--token T]",
+            "demiurge floor  (egui floor window; read-only; needs a display)",
             "demiurge budget status | set-cap --cents C | spend --cents C --note TEXT",
             "demiurge pause | resume | status | products | show PRODUCT_ID | audit [--limit N]"
           ],
-          "http": [],
+          "http": [
+            "GET /  (home: studio blurb + live products)",
+            "GET /shop/  (live products only; internal never listed)",
+            "GET /p/<slug>/  (product page: CA$ price, description/spec, buy link or 'Not on sale yet'; 404 unknown)",
+            "GET /style.css  (one inline stylesheet, no external fetch)",
+            "GET /api/storefront[?handle=demiurge|hunter-laidlaw|demiurge-studios]",
+            "GET /api/state  (live: totals, paused+since, pause_line, budget, last_cycle, live[])",
+            "GET /arena/state.json",
+            "GET /health | /robots.txt",
+            "POST /api/request | /api/pause | /api/resume  (token-gated: Authorization: Bearer T or X-Demiurge-Token; 405 read-only without --token)"
+          ],
           "plugins": [
             "agent skill engineering/demiurge-rs (skills/demiurge-rs/SKILL.md)"
           ]
         },
-        "health_check": "demiurge --version && demiurge kinds",
+        "health_check": "demiurge --version && demiurge kinds; served: GET /health",
         "install": "./install.sh",
         "depends_on": [],
         "used_by": [
