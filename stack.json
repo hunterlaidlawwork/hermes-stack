@@ -713,34 +713,37 @@
       "tier": "addon",
       "install_order": 11,
       "role": "multi-platform dev and emulation CLI + skills",
-      "why": "One Rust CLI and four skills cover Android, Apple (iOS/macOS), Windows and Linux dev + emulation: real tool inventory, AVD/simulator control, adb, NDK cross-compile, Gradle, scrcpy, GNU/Windows cross-builds, Wine and QEMU/KVM VMs, with honest host checks.",
+      "why": "One Rust CLI and four skills cover Android, Apple (iOS/macOS), Windows and Linux dev + emulation: real tool inventory (adb/emulator, qemu, KVM, docker, wine/mingw, Xcode), AVD/simulator control, adb, NDK cross-compile, Gradle, scrcpy, GNU/Windows cross-builds, Wine, a full QEMU/KVM Windows VM lifecycle (overlay disks, QMP screenshot/stop, share, guest-agent exec), an honest QEMU/KVM macOS orchestrator (OVMF + OpenCore, own Apple image) + osxcross builds, Linux QEMU VMs and Docker distro containers, with honest host checks.",
       "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs",
       "path": "platform-dev-rs",
       "docs": "README.md",
       "binary": "platform-dev",
       "hub": null,
-      "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + windows setup-gnu|cross|run-wine + linux vm list|create|run|check + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
-      "submodule_sha": "4f8e85bcd2c01e04028ec76ec571ccb5782b08b0",
+      "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + apple vm create|run|list|stop|screenshot + apple cross + windows setup-gnu|cross|run-wine + windows vm create|run|list|stop|screenshot|share|exec|smoke-test + linux vm list|create|run|check + linux container run|list|stop + skill list|print <platform>; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host; no HTTP listener.",
+      "submodule_sha": "7ad1662c8972204bdc61c2082a01ae3ad3661b5c",
       "self_url": "https://github.com/hunterlaidlawwork/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "platform-dev-rs",
         "tagline": "One Rust CLI and four skills to develop, build and emulate on Android, Apple, Windows and Linux.",
-        "what_it_is": "Rust CLI (`platform-dev`) and Hermes skill pack for every platform: SDK/tool doctor and targets, Android AVD list/boot, adb devices/install/logcat/PNG screenshot/shell, NDK cross-compile env exports, Gradle and scrcpy; Apple Xcode/simctl checks with honest macOS-only errors and SwiftUI/Swift/C scaffolding; Windows x86_64-pc-windows-gnu setup/cross-build and Wine runs; Linux QEMU/KVM VM helper; four bundled SKILL.md files printed by `skill print`.",
-        "why_it_exists": "Developing and emulating on four platforms otherwise means remembering four toolchains, their paths, their pitfalls and which ones cannot run on the current host; this puts the real tools and the exact commands behind one CLI and one skill per platform.",
+        "what_it_is": "Rust CLI (`platform-dev`) and Hermes skill pack for every platform: doctor/targets reporting adb/emulator/qemu/KVM/docker/wine/Xcode honestly; Android AVD list/boot, adb devices/install/logcat/PNG screenshot/shell, NDK cross-compile env exports, Gradle and scrcpy; Apple Xcode/simctl checks with honest macOS-only errors, SwiftUI/Swift/C scaffolding, an honest QEMU/KVM macOS VM orchestrator (OVMF + OpenCore, user-supplied Apple image, no downloads) and osxcross cross builds; Windows x86_64-pc-windows-gnu setup/cross-build, Wine runs and a full QEMU/KVM Windows VM lifecycle (create with qcow2 overlay, detached run with pidfile/log, QMP screenshot, share, guest-agent exec, graceful stop); Linux QEMU VM helper and Docker distro containers; four bundled SKILL.md files printed by `skill print`.",
+        "why_it_exists": "Developing and emulating on four platforms otherwise means remembering four toolchains, their paths, their pitfalls and which ones cannot run on the current host; this puts the real tools, VM/emulator lifecycles and the exact commands behind one CLI and one skill per platform.",
         "who_uses_it": [
           "Hermes profiles and the Rust Hermes app",
           "developers building and testing apps on Android, Apple, Windows and Linux",
           "CI and stack maintainers checking host readiness"
         ],
         "inputs": [
-          "installed platform tools: Android SDK (adb, emulator, cmdline-tools, NDK), Xcode/xcrun on macOS, rustup, mingw, Wine, QEMU/KVM",
-          "project directories, APK/ISO/.app/.exe paths, AVD names",
-          "--sdk DIR or PLATFORM_DEV_ANDROID_SDK / ANDROID_HOME / PLATFORM_DEV_VM_DIR"
+          "installed platform tools: Android SDK (adb, emulator, cmdline-tools, NDK), Xcode/xcrun on macOS, rustup, mingw, Wine, QEMU/KVM, Docker, OVMF, osxcross",
+          "project directories, APK/ISO/qcow2/.app/.exe/Apple image/OpenCore paths, AVD and VM names",
+          "--sdk DIR or PLATFORM_DEV_ANDROID_SDK / ANDROID_HOME / PLATFORM_DEV_VM_DIR / PLATFORM_DEV_WINDOWS_VM_DIR / PLATFORM_DEV_MACOS_VM_DIR / PLATFORM_DEV_OSK"
         ],
         "outputs": [
           "doctor and targets reports (text and JSON)",
           "booted emulators/simulators, installed APKs, screenshots, logcat output",
+          "VM directories with qcow2 disk, metadata JSON, pidfile, log and QMP socket; PNG QMP screenshots",
+          "Docker container runs, listings and stops",
+          "osxcross cargo build commands",
           "NDK cross-compile export lines",
           "QEMU VM disks and launch commands",
           "bundled SKILL.md text from `skill print <platform>`"
@@ -751,8 +754,12 @@
             "platform-dev targets [--json]",
             "platform-dev android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy",
             "platform-dev apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold",
+            "platform-dev apple vm create|run|list|stop|screenshot",
+            "platform-dev apple cross",
             "platform-dev windows setup-gnu|cross|run-wine",
+            "platform-dev windows vm create|run|list|stop|screenshot|share|exec|smoke-test",
             "platform-dev linux vm list|create|run|check",
+            "platform-dev linux container run|list|stop",
             "platform-dev skill list|print <platform>"
           ],
           "http": [],
