@@ -17,4 +17,4 @@ All notable changes to `hermes-stack` are recorded here.
   `docs/CONSOLIDATION.md` new-part checklist.
 - `hermes-stack-sync.timer` systemd user timer (5 minutes), CI job `stack-sync check`,
   and `ci.yml` gates (fmt, clippy, test, release build, rustdoc, CLI version, shell syntax).
-- Parts added since the first draft: claude-ref-rs, license-guard-rs (13 live parts).
+- Parts added since the first draft: config-ref-rs, license-guard-rs (13 live parts).

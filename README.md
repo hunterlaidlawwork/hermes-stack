@@ -181,7 +181,7 @@ stack-wide view.
 - [NousResearch/hermes-agent](https://github.com/NousResearch/hermes-agent) — the Hermes Agent gateway, CLI, protocol and docs every part plugs into; thank you to Nous Research and every Hermes contributor.
 - [noname-tools/noname](https://github.com/noname-tools/noname) — the stack's README presentation is inspired by it; not affiliated, and no code was copied.
 - [LudaLunizz/the-researcher](https://github.com/LudaLunizz/the-researcher) — tick-what-loads research loading used by `hermes-powerkit`; thank you.
-- [Anthropic Claude Code](https://docs.anthropic.com/en/docs/claude-code) — the public docs and the leaked 2026-03-31 archive were read-only references for the clean-room `claude-code-rs` and `claude-ref-rs`; the Anthropic Messages API is what `claude-code-rs` speaks. Thank you to Anthropic and the Claude Code team.
+- [Anthropic Claude Code](https://docs.anthropic.com/en/docs/claude-code) — the public docs and the leaked 2026-03-31 archive were read-only references for the clean-room `agent-cli-rs` and `config-ref-rs`; the Anthropic Messages API is what `agent-cli-rs` speaks. Thank you to Anthropic and the Claude Code team.
 
 **Stack parts** (each is its own repo, authored and maintained by Hunter)
 
@@ -198,10 +198,10 @@ stack-wide view.
 | [powerkit-android](https://github.com/hunterlaidlawwork/powerkit-android) | one-click hub and Android app |
 | [bot-avatars-rs](https://github.com/hunterlaidlawwork/bot-avatars-rs) | procedural avatar generator |
 | [platform-dev-rs](https://github.com/hunterlaidlawwork/platform-dev-rs) | multi-platform dev and emulation CLI + skills |
-| [claude-ref-rs](https://github.com/hunterlaidlawwork/claude-ref-rs) | Claude Code interop and inspector |
+| [config-ref-rs](https://github.com/hunterlaidlawwork/config-ref-rs) | agent CLI (Claude Code) config interop and inspector |
 | [license-guard-rs](https://github.com/hunterlaidlawwork/license-guard-rs) | licence policy check and licence-writing CLI + skill |
 | [host-exec-rs](https://github.com/hunterlaidlawwork/host-exec-rs) | token-gated loopback host-command bridge |
-| [claude-code-rs](https://github.com/hunterlaidlawwork/claude-code-rs) | clean-room Claude Code-style agentic coding CLI |
+| [agent-cli-rs](https://github.com/hunterlaidlawwork/agent-cli-rs) | clean-room agentic coding CLI |
 | [imgrid-rs](https://github.com/hunterlaidlawwork/imgrid-rs) | image-grid cut/pack and text-to-PNG token-savings CLI + skill |
 
 **Shared Rust crates** — used across the parts, each with its own link and thanks in the part's README:

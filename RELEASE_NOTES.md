@@ -9,7 +9,7 @@ First tagged release of the Hermes stack umbrella.
 - 13 live parts pinned as git submodules in visible folders: hermes-powerkit,
   littlebit-hermes-rs, lobby-multiplayer-rs, free-council-rs, lobby-hub-rs,
   hermes-tui-rs, researcher-loop-rs, audit-agent-rs, powerkit-android,
-  bot-avatars-rs, platform-dev-rs, claude-ref-rs, license-guard-rs.
+  bot-avatars-rs, platform-dev-rs, config-ref-rs, license-guard-rs.
 - `stack-sync` (Rust): `check`, `apply`, `watch`; generated parts table and
   per-part stack blocks; `stack-sync check` CI job.
 - `GIT-STANDARD.md`: branches, Conventional Commits, CI gates, semver tags,
