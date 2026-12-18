@@ -45,3 +45,7 @@
 	path = claude-ref-rs
 	url = https://github.com/hunterlaidlawwork/claude-ref-rs.git
 	branch = main
+[submodule "license-guard-rs"]
+	path = license-guard-rs
+	url = git@github.com:hunterlaidlawwork/license-guard-rs.git
+	branch = main

@@ -834,6 +834,66 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/claude-ref-rs"
       }
+    },
+    {
+      "name": "license-guard-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 13,
+      "role": "licence policy check and licence-writing CLI + skill",
+      "why": "Makes the house licence rules automatic: permissive-only for anything sold or published, copyleft only when the whole project adopts it, proprietary or leaked code is reference-only, and unknown licences fail closed.",
+      "repo": "https://github.com/hunterlaidlawwork/license-guard-rs",
+      "path": "license-guard-rs",
+      "docs": "README.md",
+      "binary": "license-guard",
+      "hub": null,
+      "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
+      "submodule_sha": "aa681198d4c3dc416c9106d815483bfb31c02fed",
+      "self_url": "https://github.com/hunterlaidlawwork/license-guard-rs/blob/main/stack-part.json",
+      "self": {
+        "name": "license-guard-rs",
+        "tagline": "State the licence as you build. license-guard enforces it on every dependency.",
+        "what_it_is": "Rust licence-policy CLI and Hermes skill: collects every dependency licence (Rust cargo metadata, Node lockfile, Python metadata), classifies it with a built-in SPDX table, prints a PASS/NOTICE/FAIL verdict per row, and writes LICENSE plus the manifest license field.",
+        "why_it_exists": "Makes the house licence rules automatic: permissive only for anything sold or published, copyleft only when the whole project adopts it, proprietary or leaked code is reference-only, and unknown or missing licences fail closed.",
+        "who_uses_it": [
+          "repo owners and CI before a release or sale",
+          "Hermes agents answering the licence question before writing code",
+          "stack maintainers checking published parts"
+        ],
+        "inputs": [
+          "project directories with Cargo.toml/Cargo.lock, package-lock.json/package.json, pyproject.toml/requirements.txt or LICENSE",
+          "licence intent (MIT default, Apache-2.0, custom, for-sale permissive-only, copyleft)",
+          "policy name: commercial, permissive, internal or copyleft-ok"
+        ],
+        "outputs": [
+          "per-dependency PASS/NOTICE/FAIL verdicts with class and one-line reason",
+          "JSON report; non-zero exit when a policy is violated",
+          "LICENSE file and manifest license field from init",
+          "licence question from ask; decision table from rules and skill print"
+        ],
+        "interfaces": {
+          "cli": [
+            "license-guard check PATH [--policy commercial|permissive|internal|copyleft-ok] [--json]",
+            "license-guard ask [--project DIR]",
+            "license-guard init --licence MIT|Apache-2.0|BSD-3-Clause|BSD-2-Clause|ISC DIR",
+            "license-guard skill print",
+            "license-guard rules"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill license-guard"
+          ]
+        },
+        "health_check": "license-guard --version && license-guard check . --policy commercial",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-powerkit",
+          "CI"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/license-guard-rs"
+      }
     }
   ]
 }
