@@ -782,7 +782,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "8f99a2f94f6ad806082f99e32645d6ca492c82dd",
+      "submodule_sha": "a9a9f291f312b6d1948bef7531d050f0b0cdf770",
       "self_url": "https://github.com/hunterlaidlawwork/claude-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
