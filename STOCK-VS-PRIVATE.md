@@ -1,7 +1,7 @@
-# Stock vs private — what ships with Hermes and what stays Hunter's
+# Stock vs private — what ships with Hermes and what stays private
 
-Decision (2026-12-18, revised). Rule: everything generic ships stock; anything that is a persona,
-Hunter's business, or a machine-local seat stays private/local.
+Rule: everything generic ships stock; anything that is a persona, a private business, or a
+machine-local seat stays private/local.
 
 ## Stock — public (ship with Hermes and Hermes-Agent-Rs)
 
@@ -14,35 +14,32 @@ Hunter's business, or a machine-local seat stays private/local.
 
 Source of truth: `hermes-powerkit/assets/team.json` (public repo).
 
-## Private — Hunter only (never in a public repo, release, skill, screenshot or doc)
+## Private — not listed here
 
-| Profile | Why |
-|---|---|
-| eni | companion persona |
-| sable-true-jailbreak | adversarial mentor persona |
-| arena-storefront | Hunter's storefront business (Arena / Demiurge) |
+Persona, personal and business profiles are private (not listed here). They never enter a public
+repo, release, skill, screenshot or doc.
 
 ## Local only — not shipped, not listed as stock
 
-| Profiles | Why |
-|---|---|
-| free-google-ai-studio, free-openrouter, free-ovhcloud-ai-endpoints | machine-local free provider seats |
+Machine-local free-provider seats (`free-*`) are created per machine; they are not shipped and
+not listed as stock.
 
 ## Skills
 
 - **Stock:** generic skills (engineering, research, creative, productivity, data, devops, security,
   automation, docs) that carry no personal data, no private names, no personal paths.
-- **Private:** persona skills, jailbreak material, and anything naming Hunter, LO, ENI, Sable,
-  his machines, or his business.
+- **Private:** persona skills, private-account material, and anything naming a specific person,
+  their machines or their business.
 
 ## Plugins
 
 - **Stock:** every plugin built for the stack (powerkit, lobby, free-council, one-stack, privacy-shield,
   claude-ref, license-guard, …) ships built in — rule "All plugins stock in Rust Hermes".
 - **Stock from the market:** generic market plugins (the installed set).
-- **Private:** anything persona-based or tied to Hunter's private accounts.
+- **Private:** anything persona-based or tied to a private account.
 
 ## Repos
 
-- **Public:** stack parts, hermes-stack, shared tooling, skills packs.
-- **Private:** Hermes-Agent-Rs until persona fixtures are scrubbed; persona/business repos.
+- **Public:** stack parts, hermes-stack, Hermes-Agent-Rs, shared tooling, skills packs.
+- **Private:** persona/business repos and parts marked `"private": true` in `stack.json` (listed in
+  the parts table without links).

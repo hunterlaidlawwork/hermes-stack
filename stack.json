@@ -1127,6 +1127,7 @@
     {
       "name": "triad-forge-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 17,
       "role": "self-authorized security testing (web DAST, SAST sinks, LLM probes, AI-defense adversary) + SARIF and fix queue",
@@ -1138,12 +1139,12 @@
       "hub": null,
       "contract": "CLI web|sast|llm|adversary|scans|findings|fix|status|sarif|dashboard|demo|serve (--json on every scan/list command, --sarif FILE, --fail-on LEVEL; active engines require --scope-ok and default to loopback with --allow-remote opt-in; rate-limited via --delay-ms); HTTP serve 127.0.0.1:8400 GET /health, GET /, GET /api/dashboard, GET|POST /api/scans, GET /api/scans/{id}, GET /api/findings, POST /api/findings/{id}/status|fix, GET /api/report/sarif, optional --token/X-Triad-Forge-Token; SARIF 2.1.0; SQLite fix queue at ~/.local/share/triad-forge/triad-forge.db; skill engineering/triad-forge; literal secret scanning stays in audit-agent-rs.",
       "submodule_sha": "3e9cd6a56d0f581f378d2d90a2337a1b01a2b73c",
-      "self_url": "https://github.com/hunterlaidlawwork/triad-forge-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "triad-forge-rs",
         "tagline": "Attack yourself before they do: web DAST, source SAST sinks, LLM probes, AI-defense adversary checks, SARIF and a fix queue.",
-        "what_it_is": "Rust CLI (`triad-forge`) and Hermes skill for self-authorized security testing from four vantage points: black/grey-box web DAST (missing HSTS/X-Frame-Options/CSP, Server/X-Powered-By fingerprint, per-cookie HttpOnly/Secure, directory listing, reflected XSS, error-based SQLi, command injection, each with captured response evidence), white-box source SAST (subprocess shell=True, os.system, eval, pickle, yaml.load without Loader, SQL concat, verify=False, self-signed cert, known-vulnerable dependency pins, optional Bandit JSON import with noise filter), LLM probes (prompt injection, jailbreak, prompt extraction, sensitive info) and deployed AI-defense adversary vectors (flood, bot UA, credential stuffing, model extraction, indirect injection). Findings flow into SARIF 2.1.0, remediation snippets, a SQLite fix queue and a local HTTP API + server-rendered dashboard. Active engines require --scope-ok and default to loopback with a 100ms/30ms rate limit.",
+        "what_it_is": "Rust CLI (`triad-forge`) and Hermes skill for self-authorized security testing from four vantage points: black/grey-box web DAST (missing HSTS/X-Frame-Options/CSP, Server/X-Powered-By fingerprint, per-cookie HttpOnly/Secure, directory listing, reflected XSS, error-based SQLi, command injection, each with captured response evidence), white-box source SAST (subprocess shell=True, os.system, eval, pickle, yaml.load without Loader, SQL concat, verify=False, self-signed cert, known-vulnerable dependency pins, optional Bandit JSON import with noise filter), LLM probes (prompt injection, guardrail bypass, prompt extraction, sensitive info) and deployed AI-defense adversary vectors (flood, bot UA, credential stuffing, model extraction, indirect injection). Findings flow into SARIF 2.1.0, remediation snippets, a SQLite fix queue and a local HTTP API + server-rendered dashboard. Active engines require --scope-ok and default to loopback with a 100ms/30ms rate limit.",
         "why_it_exists": "Cargo gates and repo hygiene checks do not prove an app is hard to break. Triad Forge attacks your own localhost app, keeps the raw response that proves each break, and turns it into a fix and a re-test. It is a new part, not an audit-agent-rs module: audit-agent-rs keeps repo hygiene and literal credential scanning; this part owns the active web/LLM/adversary surface plus the code-weakness SAST sinks audit-agent does not check (see docs/SPLIT.md).",
         "who_uses_it": [
           "repo owners testing their own localhost web apps, source trees and LLM endpoints",
@@ -1201,6 +1202,7 @@
     {
       "name": "secure-tree-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 18,
       "role": "repo inventory, git-bundle backup, restore proof, encrypted single-repo snapshot and GitHub hardening CLI + skill",
@@ -1212,7 +1214,7 @@
       "hub": null,
       "contract": "CLI inventory|backup|restore-test|verify|copy-out|harden|snapshot|all (JSON reports; no HTTP listener; --dry-run on every mutating step; --yes or interactive yes required to overwrite a day/snapshot directory, replace a non-empty scratch dir, or mutate GitHub; atomic writes; existing directories archived as *.prev-<epoch>, never deleted); discovery: .git marker under --root (default $HOME) up to --depth N (default 4), owned = no remote / remote mentions owner / unpushed commits; backup: <out>/<day>/ with <name>.bundle (git bundle --all), <name>.git.tar.gz (shallow), <name>.worktree.tar.gz (no commits), <name>.dirty.tar.gz (tracked patch + untracked tar), MANIFEST.tsv, manifest.json, SHA256SUMS; restore-test: sha256 verify + bundle clone --mirror + git fsck + tar extracts + dirty patch read (warn on shallow fsck); verify: checksums + manifest only; copy-out: mount-guarded copy to <target>/git-bundles/<name>/ and checksum verify on target (--plain-dir for non-mount); harden: gh api PATCH secret scanning + push protection and PUT main protection on PUBLIC repos only; snapshot (alias binary secure-tree-rs REPO): <label>-<day>-<head7>/ bundle + dirty tar + manifest.json + SHA256SUMS, --encrypt gpg = gpg --symmetric --cipher-algo AES256 payload.tar.gz.gpg with 0600 --passphrase-file (never printed); external fixed-argv tools git, tar, gpg (encrypted snapshot), gh (inventory GitHub section + harden); skill engineering/secure-tree.",
       "submodule_sha": "1ba9dfc69b0c35ba77b56c53c5884541395dee6d",
-      "self_url": "https://github.com/hunterlaidlawwork/secure-tree-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "secure-tree-rs",
@@ -1276,6 +1278,7 @@
     {
       "name": "ciphersphere-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 19,
       "role": "encrypted messaging core: identities, sealed envelopes, encrypted group state, local blind relay",
@@ -1287,7 +1290,7 @@
       "hub": null,
       "contract": "CLI ciphersphere identity new|show|verify, group create|show|verify|channel-add, send, read, verify, inspect, relay init|post|list|pull|log, selftest; global --json with stable error codes (exit 0 ok, 1 runtime/verify error, 2 usage); Ed25519/X25519 identities with Argon2id-locked vault option, AES-256-GCM envelopes with HKDF per-conversation key and Ed25519 signature, encrypted group state with signed roster and per-member key wraps, local blind relay with SHA-256 hash-chained audit; passphrases only via --passphrase-env; no HTTP listener, no network, no server; skill engineering/ciphersphere; MVP scope and roadmap in PARITY.md.",
       "submodule_sha": "4aa479784033a24fde4084b15d00202f687c6f07",
-      "self_url": "https://github.com/hunterlaidlawwork/ciphersphere-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "ciphersphere-rs",
@@ -1342,6 +1345,7 @@
     {
       "name": "ballast-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 20,
       "role": "investor toolkit: measured strategies, portfolio sizing and drift, bootstrap projections, risk quiz, live quotes",
@@ -1353,7 +1357,7 @@
       "hub": null,
       "contract": "CLI fetch|advise|strategies|plan|calc|fees|compare|risk|market|quotes|crypto; global --json and --prices PATH; wide CSV or folder via --prices (wide date,SYM,... or SYM_1d.csv folder) or ~/.local/share/ballast/prices.csv; 10 static strategies with vol-targeted de-risk-only sizing capped at 1.0x (no leverage), 2 bps slippage; summary stats, daily/monthly bootstrap distributions with deterministic seed, fee drag, wrapper costs, plan drift orders (SYM=UNITS) and compare dollar holdings; risk quiz; live public endpoints Yahoo Finance chart, Kraken Ticker/OHLC, CNBC RSS; no broker connection, no orders, no bundled market data; every text output ends with disclaimer and every JSON payload has not_financial_advice=true and disclaimer; skill finance/ballast.",
       "submodule_sha": "63f0289cda9c8b6a6892b84eb35f25708e132721",
-      "self_url": "https://github.com/hunterlaidlawwork/ballast-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "ballast-rs",
@@ -1405,10 +1409,11 @@
     {
       "name": "jarvis-vr-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 21,
       "role": "voice assistant core and VR client protocol hub",
-      "why": "Clean-room Rust rebuild of the old VR Jarvis assistant core: tested wake-word, intent and TTS-chunk rules, an explicit route table that cannot claim a missing capability, an optional OpenAI-compatible brain bridge, and a token-gated WebSocket protocol for VR/companion clients.",
+      "why": "Clean-room Rust rebuild of a prior voice-assistant core: tested wake-word, intent and TTS-chunk rules, an explicit route table that cannot claim a missing capability, an optional OpenAI-compatible brain bridge, and a token-gated WebSocket protocol for VR/companion clients.",
       "repo": "https://github.com/hunterlaidlawwork/jarvis-vr-rs",
       "path": "jarvis-vr-rs",
       "docs": "README.md",
@@ -1423,7 +1428,7 @@
       },
       "contract": "CLI chat|classify|speech|routes|brain show|check|serve|probe; WS ws://127.0.0.1:7777/ws frames hello/say/utterance/spoke/stop/ping -> welcome/client/transcript/intent/reply/listening/notice/error/pong; optional brain bridge POST {JARVIS_BRAIN_URL}/chat/completions and GET /models (env JARVIS_BRAIN_URL/MODEL/KEY/TIMEOUT); flags --mock and --token; skill engineering/jarvis-vr.",
       "submodule_sha": "3543ebf43d3b8a982622a77b177ca04dcb25b6d1",
-      "self_url": "https://github.com/hunterlaidlawwork/jarvis-vr-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "jarvis-vr-rs",
@@ -1479,6 +1484,7 @@
     {
       "name": "demiurge-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 22,
       "role": "Demiurge studio core (Rust): requests, kinds, measured gate, pricing, catalogue, storefront serve/export, egui floor window",
@@ -1490,7 +1496,7 @@
       "hub": null,
       "contract": "CLI init|kinds|request new|list|cycle|gate|review|price calc|set|publish|export --site DIR|serve|floor|budget status|set-cap|spend|pause|resume|status|products|show|audit; every command prints JSON and refusals exit 1; serve is a token-gated tiny_http storefront on 127.0.0.1:8781 (GET /,/shop/,/p/<slug>/,/style.css,/api/storefront,/api/state,/arena/state.json,/health,/robots.txt; POST /api/request|pause|resume); export --site DIR writes the static site; floor opens the egui window (read-only); no network; local SQLite store (--store / $DEMIURGE_STORE / ~/.local/share/demiurge); publish writes a static catalogue directory only; skill engineering/demiurge-rs.",
       "submodule_sha": "fa196fdf722ddd833993c702992e03fb426fe789",
-      "self_url": "https://github.com/hunterlaidlawwork/demiurge-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "demiurge-rs",
@@ -1563,6 +1569,7 @@
     {
       "name": "announce-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 23,
       "role": "release announcer for X and LinkedIn",
@@ -1574,7 +1581,7 @@
       "hub": null,
       "contract": "CLI watch|compose|post|list (global --json, --state FILE); watch uses gh (repo list, latest non-draft release, version-looking tag fallback) and writes state.json atomically (seen/queued/posted, baseline on first run); post --to x runs `xurl -X POST /2/tweets -d {\"text\":\"...\"}` (success = data.id, failures reported and stay pending), --to linkedin appends outbox.jsonl and prints the manual step; --max-posts 3 per channel per run, --min-gap 30s; skill engineering/announce-rs.",
       "submodule_sha": "0ad3f6a4c4c4acc4556a594e08230cfe76bf8484",
-      "self_url": "https://github.com/hunterlaidlawwork/announce-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "announce-rs",
@@ -1625,6 +1632,7 @@
     {
       "name": "oldpy-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 24,
       "role": "parity smoke test",
@@ -1636,7 +1644,7 @@
       "hub": null,
       "contract": "CLI oldpy: prints 1 + newline, exit 0, empty stderr, ignores trailing args; flags --version and --help; library oldpy_rs (one(), line(), VALUE); skill utility/oldpy.",
       "submodule_sha": "e1d5800490dda4f1e6e25bbc9121720f44b93034",
-      "self_url": "https://github.com/hunterlaidlawwork/oldpy-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "oldpy-rs",
@@ -1677,6 +1685,7 @@
     {
       "name": "hermes-port-rs",
       "status": "live",
+      "private": true,
       "tier": "addon",
       "install_order": 24,
       "role": "port a machine's prior AI setup into Hermes \u2014 scan, plan, safe apply, Rust rebuild plans",
@@ -1688,7 +1697,7 @@
       "hub": null,
       "contract": "CLI scan|plan|apply [--dry-run] [--yes] [--force] [--run-auth]|report|rebuild-plan|rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] (all --json); global --root DIR (repeatable, extra roots read-only) --no-env --no-projects; every command prints JSON, refusals exit 2; apply writes nothing without --yes (dry run otherwise), backs up replaced files, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-claude|imported-codex/, exports sessions to ~/.hermes/port/imported-sessions/ (never state.db), keys in 0600 files under ~/hermes-port/keys/ with `hermes auth add` command (value on stdin); rebuild writes SPEC.md work orders + ~/hermes-port/rebuild-jobs.json and spawns $HERMES_PORT_RUNNER with --yes; no network, no model; Hermes plugin port (/port, hermes port, /api/plugins/port/*); skill engineering/hermes-port.",
       "submodule_sha": "7ce8ddea729fe13fb5d7ad61937581da92a9ef05",
-      "self_url": "https://github.com/hunterlaidlawwork/hermes-port-rs/blob/main/stack-part.json",
+      "self_url": null,
       "self": {
         "schema": 1,
         "name": "hermes-port-rs",

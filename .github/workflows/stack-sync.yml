@@ -5,6 +5,9 @@ on:
     branches: [main]
   pull_request:
 
+permissions:
+  contents: read
+
 jobs:
   stack-sync:
     name: stack-sync check
@@ -12,7 +15,14 @@ jobs:
     steps:
       - uses: actions/checkout@v4
         with:
-          submodules: recursive
+          submodules: false
+      - name: Init public submodules
+        # Private parts cannot be cloned by a public repo's runner; stack-sync
+        # skips them when their folder is absent (checked locally only).
+        run: |
+          jq -r '.parts[] | select(.private != true) | .path' stack.json | while read -r p; do
+            git submodule update --init -- "$p"
+          done
       - uses: dtolnay/rust-toolchain@stable
         with:
           components: rustfmt, clippy

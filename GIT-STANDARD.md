@@ -5,7 +5,7 @@
 green (fmt, clippy, test, release gates), semver tags vX.Y.Z matching Cargo.toml with
 CHANGELOG + GitHub release notes and artifacts, branch protection on main, repo
 description/topics/license set, one repo per stack part.*
-**Rule:** SOUL #79 — *Releases everywhere: every repo Hunter owns ships a release workflow
+**Rule:** SOUL #79 — *Releases everywhere: every repo the maintainer owns ships a release workflow
 (tag v\* must match Cargo.toml, build per-target artifacts + SHA256SUMS, notes from
 CHANGELOG/RELEASE_NOTES) and a tagged GitHub release with the built artifacts.*
 
@@ -129,7 +129,7 @@ Every public repo (and every private repo on a plan that allows it):
   approval when someone else shares the repo).
 - Require the `ci.yml` and `audit.yml` checks (and `stack-sync` in `hermes-stack`) to pass.
 - Block force-pushes and branch deletion.
-- `enforce_admins: false` for solo-maintained repos so Hunter can hot-fix — but the
+- `enforce_admins: false` for solo-maintained repos so the maintainer can hot-fix — but the
   no-force-push rule still applies everywhere, by discipline if not by the API.
 - Protect release tags (`v*`) from deletion/force-push when the plan allows it.
 - GitHub Free cannot protect branches on private repos. Those repos are covered by rule,

@@ -2,7 +2,7 @@
 
 ## Author
 
-- **Hunter / LO** — author and maintainer ([@hunterlaidlawwork](https://github.com/hunterlaidlawwork)). Author of every part in the stack.
+- **hunterlaidlawwork** — author and maintainer ([@hunterlaidlawwork](https://github.com/hunterlaidlawwork)). Author of every part in the stack.
 
 ## AI assistance
 

@@ -123,6 +123,10 @@ fn parts<'a>(manifest: &'a Value, status: &str) -> Vec<&'a Value> {
     out
 }
 
+fn is_private(p: &Value) -> bool {
+    p.get("private").and_then(|v| v.as_bool()).unwrap_or(false)
+}
+
 fn s<'a>(v: &'a Value, key: &str) -> &'a str {
     v.get(key).and_then(|x| x.as_str()).unwrap_or("")
 }
@@ -226,12 +230,17 @@ fn render_part_block(manifest: &Value, excerpt: &str, part: &Value, base_sha: &s
     lines.push("| Part | Role |".to_string());
     lines.push("|---|---|".to_string());
     for p in parts(manifest, LIVE) {
-        lines.push(format!(
-            "| [{}]({}) | {} |",
-            s(p, "name"),
-            repo_url(p),
-            s(p, "role")
-        ));
+        let name = s(p, "name");
+        if is_private(p) {
+            lines.push(format!("| {} | {} |", name, s(p, "role")));
+        } else {
+            lines.push(format!(
+                "| [{}]({}) | {} |",
+                name,
+                repo_url(p),
+                s(p, "role")
+            ));
+        }
     }
     let pending: Vec<String> = parts(manifest, PENDING)
         .iter()
@@ -270,25 +279,34 @@ fn render_parts_table(manifest: &Value) -> String {
     for p in parts(manifest, "all") {
         let name = s(p, "name");
         let status = p.get("status").and_then(|x| x.as_str()).unwrap_or(LIVE);
+        let private = is_private(p);
         let url = repo_url(p);
-        let link = format!("[{name}]({url})");
-        let self_link = if status == LIVE {
+        let link = if private {
+            format!("{name} (private — not linked)")
+        } else {
+            format!("[{name}]({url})")
+        };
+        let self_link = if status == LIVE && !private {
             format!("[stack-part.json](https://github.com/{ORG}/{name}/blob/main/stack-part.json)")
         } else {
             "—".to_string()
         };
-        let commit = p
-            .get("submodule_sha")
-            .and_then(|x| x.as_str())
-            .map(short)
-            .unwrap_or_else(|| "—".to_string());
+        let repo_col = if private { "—" } else { url.as_str() };
+        let commit = if private {
+            "—".to_string()
+        } else {
+            p.get("submodule_sha")
+                .and_then(|x| x.as_str())
+                .map(short)
+                .unwrap_or_else(|| "—".to_string())
+        };
         let role = if status == PENDING {
             format!("{} (pending)", s(p, "role"))
         } else {
             s(p, "role").to_string()
         };
         lines.push(format!(
-            "| **{link}** | {role} | {} | {url} | {self_link} | `{commit}` |",
+            "| **{link}** | {role} | {} | {repo_col} | {self_link} | `{commit}` |",
             s(p, "why")
         ));
     }
@@ -353,6 +371,10 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
     }
     let dir = root.join(path);
     if !dir.is_dir() {
+        if is_private(p) {
+            // Private parts are not cloneable by public CI; skip when absent.
+            return;
+        }
         errors.push(format!(
             "{prefix} folder {path} missing (submodule not initialized?)"
         ));
@@ -434,7 +456,7 @@ fn check_part(root: &Path, p: &Value, errors: &mut Vec<String>, no_remote: bool)
                     short(&g)
                 ));
             }
-            if !no_remote {
+            if !no_remote && !is_private(p) {
                 match git_out(root, &["ls-remote", &repo_url(p), "HEAD"]) {
                     Ok(out) => match out.split_whitespace().next() {
                         Some(remote) if remote == g => {}
@@ -692,5 +714,29 @@ mod tests {
     #[test]
     fn short_sha_is_seven_chars() {
         assert_eq!(short("0123456789abcdef"), "0123456");
+    }
+
+    #[test]
+    fn private_parts_are_listed_without_links() {
+        let manifest: Value = serde_json::from_str(
+            r#"{"version":"0.1.0","parts":[
+                {"name":"pub-rs","status":"live","role":"public part","why":"w","repo":"https://github.com/org/pub-rs","install_order":1,"submodule_sha":"0123456789abcdef0123456789abcdef01234567"},
+                {"name":"priv-rs","status":"live","private":true,"role":"private part","why":"w","repo":"https://github.com/org/priv-rs","install_order":2,"submodule_sha":"89abcdef0123456789abcdef0123456789abcdef"}
+            ]}"#,
+        )
+        .unwrap();
+        let table = render_parts_table(&manifest);
+        assert!(table.contains("[pub-rs](https://github.com/org/pub-rs)"));
+        assert!(table.contains("priv-rs (private — not linked)"));
+        assert!(!table.contains("github.com/org/priv-rs"));
+        let block = render_part_block(
+            &manifest,
+            "excerpt",
+            &manifest["parts"][0],
+            "0123456789abcdef0123456789abcdef01234567",
+        );
+        assert!(block.contains("| [pub-rs](https://github.com/org/pub-rs) | public part |"));
+        assert!(block.contains("| priv-rs | private part |"));
+        assert!(!block.contains("github.com/org/priv-rs"));
     }
 }
