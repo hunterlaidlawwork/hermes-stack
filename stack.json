@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "ec08740c7d021b6e79db383d07dec68b6d1ac6c1",
+      "submodule_sha": "940c0d065967316ca23ae0682cb97598ac94dede",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "name": "hermes-powerkit",
@@ -76,11 +76,12 @@
             "hermes-powerkit verify-models",
             "hermes-powerkit tokens off|on|status",
             "hermes-powerkit stack-status [--json]",
+            "hermes-powerkit sidebar [--dry-run] [--json]",
             "hermes-powerkit gui"
           ],
           "http": [],
           "plugins": [
-            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, rtk-rewrite, powerkit, lobby), the pinned checksum-verified RTK binary (rtk-ai/rtk, Apache-2.0) and theme files"
+            "installs and enables Hermes plugins (agent-checkpoint, docs-drift, rtk-rewrite, powerkit, lobby, sidebar \u2014 the stock Sidebar plugin with a default-enabled standalone desktop half), the pinned checksum-verified RTK binary (rtk-ai/rtk, Apache-2.0) and theme files"
           ]
         },
         "health_check": "hermes-powerkit doctor && hermes-powerkit stack-status",
@@ -1679,7 +1680,7 @@
       "binary": "hermes-port",
       "hub": null,
       "contract": "CLI scan|plan|apply [--dry-run] [--yes] [--force] [--run-auth]|report|rebuild-plan|rebuild [--select NAMES] [--all] [--dry-run] [--yes] [--status] (all --json); global --root DIR (repeatable, extra roots read-only) --no-env --no-projects; every command prints JSON, refusals exit 2; apply writes nothing without --yes (dry run otherwise), backs up replaced files, imports skills/commands/memory as SKILL.md under ~/.agents/skills/imported-claude|imported-codex/, exports sessions to ~/.hermes/port/imported-sessions/ (never state.db), keys in 0600 files under ~/hermes-port/keys/ with `hermes auth add` command (value on stdin); rebuild writes SPEC.md work orders + ~/hermes-port/rebuild-jobs.json and spawns $HERMES_PORT_RUNNER with --yes; no network, no model; Hermes plugin port (/port, hermes port, /api/plugins/port/*); skill engineering/hermes-port.",
-      "submodule_sha": "02ddb9941b0a651b03e659e0155ebda00fb77fac",
+      "submodule_sha": "7ce8ddea729fe13fb5d7ad61937581da92a9ef05",
       "self_url": "https://github.com/hunterlaidlawwork/hermes-port-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
