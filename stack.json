@@ -768,6 +768,72 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/platform-dev-rs"
       }
+    },
+    {
+      "name": "claude-ref-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 12,
+      "role": "Claude Code interop and inspector",
+      "why": "Turns Claude Code commands, agents, skills, memory, hook matchers and permission modes into inspectable, portable Hermes skills with original clean-room Rust tooling.",
+      "repo": "https://github.com/hunterlaidlawwork/claude-ref-rs",
+      "path": "claude-ref-rs",
+      "docs": "README.md",
+      "binary": "claude-ref",
+      "hub": null,
+      "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
+      "submodule_sha": "327aa2e7b0b5e51f960fe047dd3cc09a2f35b204",
+      "self_url": "https://github.com/hunterlaidlawwork/claude-ref-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "claude-ref-rs",
+        "tagline": "Clean-room Rust CLI to inspect Claude Code config and import/export commands, agents, skills and memory between Claude Code and Hermes.",
+        "what_it_is": "Rust CLI (`claude-ref`) and Hermes plugin/skill for local interop: read-only inventory of ~/.claude (settings.json, CLAUDE.md, commands, agents, skills, hooks, output styles) plus Hermes skills; import Claude commands/agents/skills/CLAUDE.md into ~/.agents/skills/imported-claude/<name>/SKILL.md with frontmatter; export Hermes skills to ~/.claude/commands/<name>.md; doctor; clean-room notice. Idempotent, never overwrites different files without --force. Hermes plugin adds /claude-ref, hermes claude-ref, GET /api/plugins/claude-ref/inventory and POST import/export with validated fixed argv.",
+        "why_it_exists": "Claude Code's markdown commands, agents, skills, memory, hook matchers and permission modes are useful patterns; this makes them inspectable and portable to Hermes as our own clean-room Rust tooling without copying any leaked Anthropic code.",
+        "who_uses_it": [
+          "Hermes profiles and the Rust Hermes app (Claude Ref screen)",
+          "developers moving commands, agents, skills and memory between Claude Code and Hermes",
+          "anyone auditing what a local Claude Code install has configured"
+        ],
+        "inputs": [
+          "~/.claude/settings.json, ~/.claude/CLAUDE.md (and CLAUDE.local.md), ~/.claude/commands/**/*.md, ~/.claude/agents/**/*.md, ~/.claude/skills/**/SKILL.md, ~/.claude/hooks/, ~/.claude/output-styles/*.md",
+          "~/.agents/skills/**/SKILL.md, ~/.hermes/plugins/claude-ref/",
+          "env overrides: CLAUDE_CONFIG_DIR, HERMES_HOME, HERMES_SKILLS_DIR, CLAUDE_REF_BIN"
+        ],
+        "outputs": [
+          "inventory JSON / text summary of both sides",
+          "imported Hermes skills under ~/.agents/skills/imported-claude/<stem>/SKILL.md",
+          "exported Claude Code command files at ~/.claude/commands/<name>.md",
+          "doctor checks JSON/text and clean-room notice"
+        ],
+        "interfaces": {
+          "cli": [
+            "claude-ref inventory [--json]",
+            "claude-ref import [--force] [--dry-run]",
+            "claude-ref export [--force] [--dry-run] [--include-imported]",
+            "claude-ref doctor [--json]",
+            "claude-ref clean-room [--json]",
+            "hermes claude-ref ... (plugin CLI command)"
+          ],
+          "http": [
+            "GET /api/plugins/claude-ref/inventory",
+            "POST /api/plugins/claude-ref/import {force?,dry_run?}",
+            "POST /api/plugins/claude-ref/export {force?,dry_run?,include_imported?}"
+          ],
+          "plugins": [
+            "Hermes plugin claude-ref (~/.hermes/plugins/claude-ref/): /claude-ref slash command, CLI command, dashboard routes",
+            "Hermes skill engineering/claude-ref (~/.agents/skills/engineering/claude-ref/SKILL.md)"
+          ]
+        },
+        "health_check": "claude-ref --version && claude-ref doctor",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-mobile (Claude Ref screen)"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/claude-ref-rs"
+      }
     }
   ]
 }

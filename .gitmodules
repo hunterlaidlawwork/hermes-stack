@@ -41,3 +41,7 @@
 	path = platform-dev-rs
 	url = git@github.com:hunterlaidlawwork/platform-dev-rs.git
 	branch = main
+[submodule "claude-ref-rs"]
+	path = claude-ref-rs
+	url = https://github.com/hunterlaidlawwork/claude-ref-rs.git
+	branch = main
