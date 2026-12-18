@@ -69,3 +69,7 @@
 	path = secure-tree-rs
 	url = git@github.com:hunterlaidlawwork/secure-tree-rs.git
 	branch = main
+[submodule "ciphersphere-rs"]
+	path = ciphersphere-rs
+	url = git@github.com:hunterlaidlawwork/ciphersphere-rs.git
+	branch = main

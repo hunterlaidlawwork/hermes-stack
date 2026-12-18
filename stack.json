@@ -1264,6 +1264,72 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/secure-tree-rs"
       }
+    },
+    {
+      "name": "ciphersphere-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 19,
+      "role": "encrypted messaging core: identities, sealed envelopes, encrypted group state, local blind relay",
+      "why": "The old CipherSphere suite was a complete 4.9k-LOC TypeScript app with a sound crypto core (AES-256-GCM, HKDF per-conversation keys, Argon2id) and the stack had no encrypted-messaging part. This MIT Rust MVP ports that core (identities, groups, envelopes, relay, audit chain) with tests and states its scope honestly in PARITY.md.",
+      "repo": "https://github.com/hunterlaidlawwork/ciphersphere-rs",
+      "path": "ciphersphere-rs",
+      "docs": "README.md",
+      "binary": "ciphersphere",
+      "hub": null,
+      "contract": "CLI ciphersphere identity new|show|verify, group create|show|verify|channel-add, send, read, verify, inspect, relay init|post|list|pull|log, selftest; global --json with stable error codes (exit 0 ok, 1 runtime/verify error, 2 usage); Ed25519/X25519 identities with Argon2id-locked vault option, AES-256-GCM envelopes with HKDF per-conversation key and Ed25519 signature, encrypted group state with signed roster and per-member key wraps, local blind relay with SHA-256 hash-chained audit; passphrases only via --passphrase-env; no HTTP listener, no network, no server; skill engineering/ciphersphere; MVP scope and roadmap in PARITY.md.",
+      "submodule_sha": "ed410dea693ac63f477a319169c6abc181d704df",
+      "self_url": "https://github.com/hunterlaidlawwork/ciphersphere-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "ciphersphere-rs",
+        "tagline": "Encrypted messaging core: Ed25519/X25519 identities, AES-256-GCM envelopes, encrypted group state and a local blind relay with an audit chain.",
+        "what_it_is": "Clean-room MIT Rust rebuild of the CipherSphere suite's encrypted messaging/collaboration core: a library crate (`ciphersphere`) and CLI (`ciphersphere`). `identity new|show|verify` makes an Ed25519 signing key + X25519 key-exchange key, a 16-byte fingerprint, a self-signed public card and a 0600 identity file that can be locked with Argon2id (64 MiB, t=3, p=4) + AES-256-GCM. `group create|show|verify|channel-add` makes a signed roster, wraps a random 32-byte group key to each member with ephemeral X25519 + HKDF-SHA256 + AES-256-GCM and keeps channels in an encrypted state room. `send|read|verify|inspect` seal and open text envelopes: HKDF-SHA256 per-conversation key (salt `ciphersphere/salt/<group_id>`, info `ciphersphere/conv/<group_id>/<epoch>`), AES-256-GCM with the canonical header as AAD, Ed25519 sender signature over header + nonce + ciphertext. `relay init|post|list|pull|log` is a local directory transport that stores ciphertext only, routes by group id, fails closed on tampered envelopes and keeps a SHA-256 hash-chained audit log. `selftest` runs the round-trip and tamper checks in memory. Every subcommand takes `--json` with stable error codes; passphrases come only from an environment variable. Not the full suite: no HTTP server, accounts, roles, meetings, remote assist, files, AI or GUI (PARITY.md).",
+        "why_it_exists": "The old CipherSphere was a complete 4.9k-LOC TypeScript suite with a sound crypto core (AES-256-GCM, HKDF per-conversation keys, Argon2id) and no Rust equivalent in the stack. This MVP ports the encrypted messaging/collaboration core cleanly so the stack has an offline, auditable, tested encrypted-messaging building block to grow a server and clients on, and states plainly which parts of the suite are covered and which remain. It overlaps conceptually with `lobby-hub-rs` (group-question HTTP hub) and `audit-agent-rs` (repo audit) but shares no identity, storage, transport or code with them.",
+        "who_uses_it": [
+          "Hermes profiles and operators who need an offline encrypted-messaging core or a file-based blind relay",
+          "future CipherSphere server (axum + SQLite) and egui desktop client in this repo's roadmap"
+        ],
+        "inputs": [
+          "identity files (`<name>.identity.json`, mode 0600) and public cards (`<name>.card.json`)",
+          "group files (`*.group.json`) with signed roster, key wraps and encrypted state",
+          "sealed envelope files (`*.env.json`)",
+          "a relay directory (`relay init`), optional `--out` directory, optional `--passphrase-env VAR` environment variable",
+          "installed skill at ~/.agents/skills/engineering/ciphersphere/SKILL.md (by install.sh)"
+        ],
+        "outputs": [
+          "identity + card files, group JSON (updated in place by channel-add), envelope JSON (file or stdout)",
+          "relay queue/, inbox/<fingerprint>/, audit.jsonl, optional decrypted `<id>.message.json` (0600)",
+          "JSON/text reports on stdout; stable JSON error objects and exit codes 0/1/2"
+        ],
+        "interfaces": {
+          "cli": [
+            "ciphersphere [--json] identity new --name NAME [--out DIR] [--passphrase-env VAR]",
+            "ciphersphere [--json] identity show FILE",
+            "ciphersphere [--json] identity verify CARD",
+            "ciphersphere [--json] group create --name NAME --identity FILE --member CARD... --out GROUP.json [--topic TEXT] [--passphrase-env VAR]",
+            "ciphersphere [--json] group show --group GROUP.json --identity FILE [--passphrase-env VAR]",
+            "ciphersphere [--json] group verify --group GROUP.json",
+            "ciphersphere [--json] group channel-add --group GROUP.json --identity FILE --name NAME [--topic TEXT] [--passphrase-env VAR]",
+            "ciphersphere [--json] send --group GROUP.json --identity FILE --text TEXT [--out ENV.json] [--passphrase-env VAR]",
+            "ciphersphere [--json] read --envelope ENV.json --group GROUP.json --identity FILE [--passphrase-env VAR]",
+            "ciphersphere [--json] verify --envelope ENV.json --group GROUP.json",
+            "ciphersphere [--json] inspect ENV.json",
+            "ciphersphere [--json] relay init|list|log DIR",
+            "ciphersphere [--json] relay post DIR --envelope ENV.json",
+            "ciphersphere [--json] relay pull DIR --group GROUP.json --identity FILE [--out DIR] [--passphrase-env VAR]",
+            "ciphersphere [--json] selftest"
+          ],
+          "http": [],
+          "plugins": []
+        },
+        "health_check": "ciphersphere --version && ciphersphere selftest",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/ciphersphere-rs"
+      }
     }
   ]
 }
