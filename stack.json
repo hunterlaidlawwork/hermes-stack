@@ -1532,6 +1532,68 @@
         "license": "MIT",
         "repo": "https://github.com/hunterlaidlawwork/demiurge-rs"
       }
+    },
+    {
+      "name": "announce-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 23,
+      "role": "release announcer for X and LinkedIn",
+      "why": "Announces new GitHub releases to X (xurl) and LinkedIn (outbox + manual step) with honest composition, dedupe state and rate limits, so new builds are visible without a browser poster.",
+      "repo": "https://github.com/hunterlaidlawwork/announce-rs",
+      "path": "announce-rs",
+      "docs": "README.md",
+      "binary": "announce",
+      "hub": null,
+      "contract": "CLI watch|compose|post|list (global --json, --state FILE); watch uses gh (repo list, latest non-draft release, version-looking tag fallback) and writes state.json atomically (seen/queued/posted, baseline on first run); post --to x runs `xurl -X POST /2/tweets -d {\"text\":\"...\"}` (success = data.id, failures reported and stay pending), --to linkedin appends outbox.jsonl and prints the manual step; --max-posts 3 per channel per run, --min-gap 30s; skill engineering/announce-rs.",
+      "submodule_sha": "b1b9d90b172da3f2b4734da37d31bf3585d628f6",
+      "self_url": "https://github.com/hunterlaidlawwork/announce-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "announce-rs",
+        "tagline": "Announce new GitHub releases to X and LinkedIn: watch repos, compose honest short posts, dedupe in state, rate-limit, dry-run; X via xurl, LinkedIn via outbox.",
+        "what_it_is": "Rust library and CLI (`announce`) that watches an account's GitHub repos for new releases/tags through the `gh` CLI, composes a short honest post per release (repo name + version + one-line what-it-does + link; X <= 280 characters, LinkedIn longer), and delivers it to X through the `xurl` CLI and to LinkedIn through a local outbox file with the exact manual step. A JSON state file at ~/.local/share/announce/state.json (atomic writes) tracks seen releases, queued/baseline status, per-channel deliveries and last attempts; each release is posted at most once per channel and posting is rate-limited (max posts per run, minimum gap). First run records a baseline, `--dry-run` writes nothing, and real failures (HTTP 402 credits depleted, missing xurl auth) are reported with the real response while the release stays pending. No browser automation, no stored credentials, no fabricated posts.",
+        "why_it_exists": "New builds were only discoverable on GitHub, and the old browser poster needed a signed-in browser session (X credits depleted, LinkedIn signed out). announce-rs uses the API CLI where credentials exist and an explicit outbox where they do not, so every post is traceable and nothing is reported as posted unless it was.",
+        "who_uses_it": [
+          "Hermes profiles and operators announcing stack releases",
+          "cron/timer jobs that run `announce watch && announce post --to all`",
+          "anyone composing an honest short release post from a GitHub release body"
+        ],
+        "inputs": [
+          "GitHub owner/repos via `gh repo list` or a --repos-file list (name or owner/name per line, # comments, or JSON array)",
+          "latest non-draft GitHub release per repo (tag, name, body, html_url, published_at, prerelease), version-looking tag fallback",
+          "repo descriptions for changelog-style bodies and tag-only repos",
+          "xurl credentials in ~/.xurl (user-owned, never read by this crate) for X delivery",
+          "state file JSON (default ~/.local/share/announce/state.json)"
+        ],
+        "outputs": [
+          "state.json (atomic) with seen/queued/posted/baseline entries and per-channel last_post_at/last_attempt",
+          "composed X text (<= 280 chars) and LinkedIn text (<= 3000 chars) as text or JSON",
+          "X post id via `xurl -X POST /2/tweets -d {\"text\":\"...\"}` result (`xurl:<id>`)",
+          "outbox.jsonl lines with full LinkedIn text and the manual step, printed to stdout",
+          "list of pending, posted and baseline releases"
+        ],
+        "interfaces": {
+          "cli": [
+            "announce watch [--repos-file FILE] [--owner OWNER] [--repo REPO]... [--public-only] [--dry-run] [--baseline] [--announce-existing] [--json] [--state FILE]",
+            "announce compose --repo R [--json]",
+            "announce post --to x|linkedin|all [--dry-run] [--max-posts N] [--min-gap SECS] [--json] [--state FILE]",
+            "announce list [--json] [--state FILE]"
+          ],
+          "http": [],
+          "plugins": [
+            "agent skill engineering/announce-rs (skills/announce-rs/SKILL.md)"
+          ]
+        },
+        "health_check": "announce --version && announce list",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes profiles"
+        ],
+        "license": "MIT",
+        "repo": "https://github.com/hunterlaidlawwork/announce-rs"
+      }
     }
   ]
 }

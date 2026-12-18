@@ -64,6 +64,7 @@ Hermes Agent gateway + profiles
         ├── researcher-loop-rs: `research-worker` run/plan/teach/cron
         │     └─ digests + extractive JSONL -> littlebit distill/teach
         ├── audit-agent-rs: scan / repo / stack / taste
+        ├── announce-rs: `announce` — new GitHub releases -> X (xurl) + LinkedIn outbox
         ├── bot-avatars-rs: procedural PNG avatars + AI prompts + profile install
         └── platform-dev-rs: `platform-dev` CLI — doctor/targets, Android AVD+adb+NDK,
               Apple simctl/scaffold, Windows GNU/Wine, Linux QEMU/KVM VMs, 4 skills
@@ -449,6 +450,30 @@ the pushed `lobby group ask`:
 - Tests: `cargo test --locked` = 56 unit + 15 CLI + 7 loopback WebSocket + 11 scripted-brain
   HTTP + 1 doctest; `sh examples/demo.sh` runs the offline demo end to end.
 
+### 2.14 Announce new builds (`announce-rs`)
+
+- `announce watch --dry-run` lists the owner's repos with `gh repo list`, takes each repo's
+  latest non-draft release (`gh api repos/<owner>/<repo>/releases`, version-looking tag
+  fallback when there are none) and prints the composed `repo + version + one-liner + link`
+  post for every release not in `~/.local/share/announce/state.json`; it writes nothing.
+- `announce watch` queues only releases that are new since the last run. With no state file it
+  records a **baseline** of all current releases (`queued: false`) and queues nothing;
+  `--announce-existing` queues current releases (pair with `--repo NAME`); `--public-only`
+  drops private repos.
+- `announce compose --repo NAME [--json]` prints the X text (`<= 280` chars, link kept) and the
+  LinkedIn text (`<= 3000` chars, first body paragraphs); changelog-style bodies fall back to
+  the repo description.
+- `announce post --to all` delivers pending releases: X runs
+  `xurl -X POST /2/tweets -d '{"text":"..."}'` and records `xurl:<id>` only when the response
+  has `data.id`; LinkedIn appends a JSON line to `~/.local/share/announce/outbox.jsonl` and
+  prints the manual step (`https://www.linkedin.com/feed/`) — nothing is sent to LinkedIn.
+  HTTP 402 credits depleted or missing xurl auth is printed as `not posted: ...` and the
+  release stays pending. Limits: `--max-posts` 3 per channel per run, `--min-gap` 30 s.
+- `announce list [--json]` shows pending, posted and baseline entries. State writes are atomic;
+  a corrupt state file is an error and is never overwritten.
+- Tests: `cargo test --locked` = 26 unit + 17 CLI integration tests with fake `gh` and `xurl`
+  shims (`tests/cli.rs`).
+
 ---
 
 ## 3. Ports, files, configs and owners
@@ -517,6 +542,7 @@ the pushed `lobby group ask`:
 | `platform-dev` | platform-dev-rs | `doctor [--json]`, `targets [--json]`, `android ...`, `apple ...`, `windows ...`, `linux vm ...`, `skill list|print <platform>` | JSON for doctor/targets/list-avds/devices/ndk-env/sim list/setup-gnu/vm list/check/skill list; exit 0 ok, 1 fail, 2 usage, 3 unsupported on host; no HTTP listener |
 | `powerkit-hub` | powerkit-android | `--bind`, `--port`, `--list-actions` | `/api/actions` tab-separated; `/health` = `ok` |
 | `stack-sync` | hermes-stack | `check`, `apply`, `watch [--interval N]`, `--root DIR`, `--quiet`, `--no-remote` | `check` exits non-zero on drift; `watch` loops |
+| `announce` | announce-rs | `watch [--repos-file] [--owner] [--repo]... [--public-only] [--dry-run] [--baseline] [--announce-existing]`, `compose --repo R [--json]`, `post --to x\|linkedin\|all [--dry-run] [--max-posts] [--min-gap]`, `list`; global `--json`, `--state FILE` | state `~/.local/share/announce/state.json` (atomic), outbox `outbox.jsonl` next to it; X success = `data.id` via xurl, failures printed and stay pending; exit 0 ok, 1 failed delivery/error, 2 usage |
 
 ### HTTP routes
 
@@ -615,3 +641,4 @@ the pushed `lobby group ask`:
 | 26 | Rule source of truth: `hermes-powerkit/assets/SOUL.md`, deployed to `~/.hermes/SOUL.md` + all profiles with 600 modes | deployed by this task's verification (19/19 files, rules 1–70); backup in `attic/` | verified |
 | 27 | `platform-dev` CLI + 4 skills: doctor/targets, Android AVD/adb/NDK/Gradle/scrcpy, Apple simctl (macOS only, exit 3 elsewhere) + scaffolds, Windows GNU/Wine, Linux QEMU/KVM VM, embedded skills | `cargo test --locked` (30 unit + 19 integration), `platform-dev doctor`, `platform-dev skill print ...`; `platform-dev-rs/src/`, `skills/` | verified |
 | 29 | `jarvis-vr-rs`: assistant core (wake gate, regex intent, 6-route table, optional OpenAI-compatible bridge, speakable TTS chunks) + WebSocket protocol 1 hub at `/ws` with token gate; `game.build` and `device.headset` answer honestly (no builder or ADB bridge in this MVP) | `cargo test --locked` (56 unit + 15 CLI + 7 loopback WebSocket + 11 scripted-brain HTTP + 1 doctest); `sh examples/demo.sh`; `jarvis probe`; `stack-part.json`; release `v0.1.0` assets + `SHA256SUMS.txt`; `PARITY.md` | verified (tests + release workflow + one live turn against a local Hermes gateway reported `source=provider`); no VR client app, STT/TTS or persistence yet |
+| 30 | `announce-rs`: watch GitHub releases via `gh` (28 releases on 2026-12-18), compose X (<=280) / LinkedIn (<=3000) posts, dedupe + baseline + rate limits in atomic state, X via `xurl -X POST /2/tweets` (success = `data.id`), LinkedIn via outbox + manual step | `cargo test --locked` (26 unit + 17 CLI), real `announce watch --dry-run` (28 releases), `announce compose --repo ballast-rs`, `announce list`; `skills/announce-rs/SKILL.md`; `stack-part.json` | verified (tests + real dry-run); live X post not verified on this machine: xurl has no app/token registered and the known Demiurge X key is credits-depleted (HTTP 402); LinkedIn outbox only |

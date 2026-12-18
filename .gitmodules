@@ -84,3 +84,7 @@
 	path = demiurge-rs
 	url = git@github.com:hunterlaidlawwork/demiurge-rs.git
 	branch = main
+[submodule "announce-rs"]
+	path = announce-rs
+	url = git@github.com:hunterlaidlawwork/announce-rs.git
+	branch = main
