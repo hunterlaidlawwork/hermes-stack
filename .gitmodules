@@ -41,9 +41,9 @@
 	path = platform-dev-rs
 	url = git@github.com:hunterlaidlawwork/platform-dev-rs.git
 	branch = main
-[submodule "claude-ref-rs"]
-	path = claude-ref-rs
-	url = https://github.com/hunterlaidlawwork/claude-ref-rs.git
+[submodule "config-ref-rs"]
+	path = config-ref-rs
+	url = git@github.com:hunterlaidlawwork/config-ref-rs.git
 	branch = main
 [submodule "license-guard-rs"]
 	path = license-guard-rs
@@ -53,9 +53,9 @@
 	path = host-exec-rs
 	url = https://github.com/hunterlaidlawwork/host-exec-rs.git
 	branch = main
-[submodule "claude-code-rs"]
-	path = claude-code-rs
-	url = git@github.com:hunterlaidlawwork/claude-code-rs.git
+[submodule "agent-cli-rs"]
+	path = agent-cli-rs
+	url = git@github.com:hunterlaidlawwork/agent-cli-rs.git
 	branch = main
 [submodule "imgrid-rs"]
 	path = imgrid-rs
@@ -96,7 +96,7 @@
 	path = hermes-port-rs
 	url = git@github.com:hunterlaidlawwork/hermes-port-rs.git
 	branch = main
-[submodule "craft-bridge-rs"]
-	path = craft-bridge-rs
-	url = git@github.com:hunterlaidlawwork/craft-bridge-rs.git
+[submodule "artbridge-rs"]
+	path = artbridge-rs
+	url = git@github.com:hunterlaidlawwork/artbridge-rs.git
 	branch = main
