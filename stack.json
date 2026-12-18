@@ -1819,6 +1819,90 @@
         "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/hunterlaidlawwork/artbridge-rs"
       }
+    },
+    {
+      "name": "token-spend-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 26,
+      "role": "token cost and spend analysis",
+      "why": "Hermes records tokens per session, powerkit/mcomp/RTK each count their own savings, Claude Code sits in a subscription: nobody adds them up. One store, one report, one price table answer what usage costs, what was saved and what this month will cost.",
+      "repo": "https://github.com/hunterlaidlawwork/token-spend-rs",
+      "path": "token-spend-rs",
+      "docs": "README.md",
+      "binary": "spend",
+      "hub": null,
+      "contract": "CLI spend scan [--json] [--offline] | report [--since 1d|7d|30d|12h|YYYY-MM-DD] [--by model|provider|profile|session|day|source] [--json] | savings [--since] [--json] | chart [--since] [--json] | prices [--json] [--prices FILE] | live | gui; exit 0 ok, 1 error, 2 bad args, 3 budget breached; store ~/.local/share/spend-rs/usage.db (SQLite, idempotent by (source,id)); budget ~/.config/spend-rs/config.json (daily_usd, monthly_usd, warn_pct); embedded price table data/prices.json (recorded Hermes costs win, estimates labelled); Hermes plugin spend (/spend, /spend savings, hermes spend, GET /api/plugins/spend/report|summary|savings|chart, POST /api/plugins/spend/scan, auto triggers [token cost, spending, usage, how much did i spend, cost analysis, budget]); skill engineering/spend; Rust Hermes screen Spend.",
+      "submodule_sha": "16172fd969d7296ad6710cf1f6ee5079667971ac",
+      "self_url": "https://github.com/hunterlaidlawwork/token-spend-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "token-spend-rs",
+        "tagline": "Token cost and spending analysis for Hermes: multi-source scan, in-depth report, savings, burn projection, budget alerts, egui dashboard.",
+        "what_it_is": "Rust crate and CLI `spend` that scans every local usage source (Hermes state.db across all profiles, powerkit usage report, mcomp, RTK, one-stack, gateway logs, researcher, Claude credentials presence, OpenRouter credits when a key exists) into an idempotent SQLite store keyed by (source, id), then reports totals, spend per day, model/provider/profile/session breakdowns, top-10 sessions, cache hit rate, cost per request, savings, subscription-vs-metered split, burn rate/projection and configurable budget alerts. Token savings are first-class (`spend savings`: RTK, mcomp hook + run, powerkit knowledge, one-stack, local models, today/7d/30d/all-time, prompt avoided %, est $). Ships an animated egui dashboard (`spend gui`: eased daily bars, progressive cumulative spend vs tokens-saved line, animated savings bars, count-up KPIs), `spend chart` series JSON, an OG Hermes plugin (`spend`: slash, CLI, dashboard routes, auto triggers), a skill and a Rust Hermes Spend screen.",
+        "why_it_exists": "Hermes shows per-session token counts and an estimated cost, powerkit summarizes 14 days, mcomp and RTK each count their own savings, and Claude Code usage sits in a subscription with no dollar figure. Nobody adds those up. One store, one report and one price table give a single honest answer to 'what does this cost and where did it go', with recorded costs kept separate from list-price estimates and subscriptions priced at $0 marginal.",
+        "who_uses_it": [
+          "Hermes profiles asking what usage costs (slash /spend, plugin routes, `hermes spend`)",
+          "the Hermes dashboard (Spend tab: report, scan, summary)",
+          "the Rust Hermes app (Spend screen)",
+          "anyone watching LLM spend against a daily or monthly cap"
+        ],
+        "inputs": [
+          "~/.hermes/state.db and ~/.hermes/profiles/*/state.db (sessions table)",
+          "~/.local/share/powerkit/usage-report.json",
+          "~/.mcomp/stats.json and `mcomp stats --json`",
+          "~/.local/share/rtk/history.db (commands table)",
+          "~/.hermes/plugin-data/one-stack/runtime.json",
+          "~/.hermes/logs/gateway.log[.1] usage lines (if any)",
+          "~/.local/share/researcher/usage.jsonl",
+          "~/.config/spend-rs/config.json (budget caps)",
+          "optional OPENROUTER_API_KEY for GET /api/v1/key and /credits",
+          "~/.mcomp/runs/*/receipt.json (mcomp run receipts)"
+        ],
+        "outputs": [
+          "~/.local/share/spend-rs/usage.db (SQLite: records, savings, refs, meta)",
+          "text report (`spend report --since 7d --by model`) and full JSON (`--json`)",
+          "exit code 3 when a budget cap is breached",
+          "egui dashboard window (`spend gui`)",
+          "plugin routes GET /api/plugins/spend/report?since=7d, POST /api/plugins/spend/scan, GET /api/plugins/spend/summary",
+          "spend savings JSON (per-source today/7d/30d/all-time) and spend chart JSON (daily/cumulative spend, cumulative tokens saved, savings bars)"
+        ],
+        "interfaces": {
+          "cli": [
+            "spend scan [--json] [--offline]",
+            "spend report [--since 1d|7d|30d|12h|YYYY-MM-DD] [--by model|provider|profile|session|day|source] [--json]",
+            "spend live [--interval N]",
+            "spend gui [--since 7d]",
+            "spend prices [--json]",
+            "global: --store PATH, --config PATH, --prices FILE; env SPEND_RS_HOME, SPEND_RS_HERMES, SPEND_RS_STORE, SPEND_RS_CONFIG",
+            "spend savings [--since 7d] [--json]",
+            "spend chart [--since 30d] [--json]"
+          ],
+          "http": [
+            "GET /api/plugins/spend/report?since=7d&by=model",
+            "POST /api/plugins/spend/scan {offline?}",
+            "GET /api/plugins/spend/summary?since=7d",
+            "GET /api/plugins/spend/savings?since=7d",
+            "GET /api/plugins/spend/chart?since=30d"
+          ],
+          "plugins": [
+            "Hermes plugin spend (~/.hermes/plugins/spend/): /spend slash (/spend savings), hermes spend CLI, dashboard routes /report /scan /summary /savings /chart, auto triggers [token cost, spending, usage, how much did i spend, cost analysis, budget]",
+            "Hermes skill engineering/spend (~/.agents/skills/engineering/spend/SKILL.md)",
+            "Rust Hermes screen Spend (hermes-mobile src/spend.rs)"
+          ]
+        },
+        "health_check": "spend scan --json && spend report --since 7d --json && spend savings --since 7d --json && spend chart --since 30d --json",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "hermes-mobile (Spend screen)",
+          "Hermes plugin spend",
+          "Hermes dashboard"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/hunterlaidlawwork/token-spend-rs"
+      },
+      "license": "MIT OR Apache-2.0"
     }
   ]
 }

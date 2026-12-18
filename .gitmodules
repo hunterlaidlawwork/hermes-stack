@@ -100,3 +100,7 @@
 	path = artbridge-rs
 	url = https://github.com/hunterlaidlawwork/artbridge-rs.git
 	branch = main
+[submodule "token-spend-rs"]
+	path = token-spend-rs
+	url = git@github.com:hunterlaidlawwork/token-spend-rs.git
+	branch = main
