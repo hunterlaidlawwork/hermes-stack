@@ -12,6 +12,14 @@ below are relative to their part repo unless prefixed with `~`.
 > Public-safety note: host-specific names, addresses, tokens and profile names
 > are omitted on purpose; `~` and `<profile>` stand in for local values.
 
+**Git, CI and releases are standardised in [`GIT-STANDARD.md`](GIT-STANDARD.md).**
+Every part repo follows it: `main` only, Conventional Commits, CI gates (fmt, clippy
+`-D warnings`, `cargo test --locked`, release build), semver tag `vX.Y.Z` equal to
+`Cargo.toml` on a green `main`, a `release.yml` that builds per-target artifacts plus
+`SHA256SUMS`, GitHub release notes from `CHANGELOG.md`/`RELEASE_NOTES.md`, branch
+protection on `main`, and the stack pins each part at a pushed `main` commit. Rule text
+is SOUL #79 (releases) and #80 (git standard) in `hermes-powerkit/assets/SOUL.md`.
+
 ---
 
 ## 1. Component map and every link

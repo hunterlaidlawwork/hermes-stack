@@ -12,6 +12,7 @@
 [![stack](https://img.shields.io/badge/stack-hermes--stack-8a5cf6?style=flat-square)](https://github.com/hunterlaidlawwork/hermes-stack)
 [![stack-sync](https://img.shields.io/github/actions/workflow/status/hunterlaidlawwork/hermes-stack/stack-sync.yml?branch=main&style=flat-square&label=stack-sync)](https://github.com/hunterlaidlawwork/hermes-stack/actions/workflows/stack-sync.yml)
 [![git submodules](https://img.shields.io/badge/parts-git%20submodules-9aa7b4?style=flat-square&logo=git&logoColor=white)](#parts)
+[![git standard](https://img.shields.io/badge/git%20standard-enforced-2f855a?style=flat-square&logo=git&logoColor=white)](GIT-STANDARD.md)
 
 </div>
 
@@ -46,7 +47,7 @@ It never guesses the order: the manifest is the source of truth.
 <!-- STACK:AUTO:START parts -->
 | Part | Role | Why it matters | Repo | Self-description | Commit |
 |---|---|---|---|---|---|
-| **[hermes-powerkit](https://github.com/hunterlaidlawwork/hermes-powerkit)** | setup and control plane | One command installs, repairs and inspects a Hermes machine without hand-editing config, SOULs or skill folders, and keeps every profile aligned with the same rules and tools. | https://github.com/hunterlaidlawwork/hermes-powerkit | [stack-part.json](https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json) | `de4e9dd` |
+| **[hermes-powerkit](https://github.com/hunterlaidlawwork/hermes-powerkit)** | setup and control plane | One command installs, repairs and inspects a Hermes machine without hand-editing config, SOULs or skill folders, and keeps every profile aligned with the same rules and tools. | https://github.com/hunterlaidlawwork/hermes-powerkit | [stack-part.json](https://github.com/hunterlaidlawwork/hermes-powerkit/blob/main/stack-part.json) | `48dfd9e` |
 | **[littlebit-hermes-rs](https://github.com/hunterlaidlawwork/littlebit-hermes-rs)** | local skill runtime and tiny models | Keeps repeat and cheap work local on verified models and abstains with a reason when a skill is untrained instead of inventing an answer. | https://github.com/hunterlaidlawwork/littlebit-hermes-rs | [stack-part.json](https://github.com/hunterlaidlawwork/littlebit-hermes-rs/blob/main/stack-part.json) | `e461538` |
 | **[lobby-multiplayer-rs](https://github.com/hunterlaidlawwork/lobby-multiplayer-rs)** | multi-agent build board and group council | Lets several bots, possibly on different machines, build one repo without colliding files, re-running checks or hand-merging branches. | https://github.com/hunterlaidlawwork/lobby-multiplayer-rs | [stack-part.json](https://github.com/hunterlaidlawwork/lobby-multiplayer-rs/blob/main/stack-part.json) | `a1bbca6` |
 | **[free-council-rs](https://github.com/hunterlaidlawwork/free-council-rs)** | free LLM tracker, key page and councils | Free tiers change every week; this keeps current free models, keys and parallel second opinions up to date without paid APIs or fake consensus. | https://github.com/hunterlaidlawwork/free-council-rs | [stack-part.json](https://github.com/hunterlaidlawwork/free-council-rs/blob/main/stack-part.json) | `a66af43` |
@@ -138,6 +139,7 @@ hermes-stack/
 ├── docs/CONSOLIDATION.md   new-part checklist + pointer bumps + live-update loop
 ├── deploy/systemd/user/    hermes-stack-sync.{service,timer}
 ├── .github/workflows/      stack-sync check CI job
+├── GIT-STANDARD.md     the git, CI, release and repo-setup standard every part follows
 ├── ARCHITECTURE.md  CONTRIBUTING.md  SECURITY.md  CHANGELOG.md  LICENSE
 └── hermes-powerkit/ littlebit-hermes-rs/ lobby-multiplayer-rs/ lobby-hub-rs/
     free-council-rs/ hermes-tui-rs/ researcher-loop-rs/ audit-agent-rs/
@@ -146,6 +148,7 @@ hermes-stack/
 
 ## Docs
 
+- [GIT-STANDARD.md](GIT-STANDARD.md) — branches, commits, CI gates, semver tags, releases, branch protection
 - [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — full system map and fact-check ledger
 - [POSITIONING.md](POSITIONING.md) — why this stack is better
 - [ARCHITECTURE.md](ARCHITECTURE.md) — short structure

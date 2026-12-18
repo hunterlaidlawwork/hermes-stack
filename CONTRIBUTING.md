@@ -17,5 +17,7 @@ One stack, parts separate in the `hermes-stack` umbrella repo.
 5. **Snippets in docs must run.** Keep claims measured and cite the command or
    file that proves them. Mark anything unverified as `to verify`.
 6. **Rust first.** Logic lives in Rust; shell is thin glue around Rust binaries.
-7. Commit messages: short imperative subject. Run `sh -n` on shell scripts and
-   `cargo test --locked` in `hermes-stack`.
+7. Commit messages: Conventional Commits (`<type>(<scope>): <imperative summary>`). Run
+   `sh -n` on shell scripts and `cargo test --locked` in `hermes-stack`.
+8. Branches, CI gates, tags, releases and repo settings are fixed by
+   [`GIT-STANDARD.md`](GIT-STANDARD.md). Read it before changing a workflow or cutting a release.
