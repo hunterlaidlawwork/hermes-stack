@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "2f8830ccea906a5ed4cd77eeabde0182d9df6a83",
+      "submodule_sha": "3dfec5fedbcfa48f08d9d7c1da63d88d998540ff",
       "self_url": "https://github.com/Hermes-cli-rs/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1930,7 +1930,7 @@
       "binary": "errfix",
       "hub": null,
       "contract": "CLI errfix scan [--json] [--offline] [--source NAME] | report <id> [--json] | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> [--note TEXT]; exit 0 ok, 1 runtime error, 2 unknown id/usage, 4 confirmation required; store ~/.local/share/errfix/reports.json + jobs.json (atomic 0600); backups ~/.local/share/errfix/backups/; sources gateway.log, journalctl hermes-gateway, hermes-rs-desktop.log, plugins list failures, /api/config/issues (loopback), powerkit doctor, stack-sync check, optional adb logcat; fast paths dashboard-bind-refusal, unknown-config-key, plugin-import-error, plugin-manifest-field (auto config/plugin.yaml edit with backup+verify), gateway-port-in-use, missing-token, state-db-replaced, live-voice-auth, profile-workers-retained (manual remedy); agent work order SPEC.md + RESULT.json via hermes -z; plugin errfix (/errors, hermes errfix, GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/<id>, dashboard page /errors, desktop page + Report errors sidebar row, auto triggers [error, errors, bug, crash, broken, fix, report errors]); skill engineering/errfix; Rust Hermes Screen::ErrFix; hermes-tui-rs /errors.",
-      "submodule_sha": "8a8907f5674cf85518770d50acee8f759bb28d4d",
+      "submodule_sha": "92cb5cf2fe1e89541039bd295d3fdc84aa183f8c",
       "self_url": "https://github.com/Hermes-cli-rs/errfix-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -2011,7 +2011,7 @@
       "binary": "community-build",
       "hub": null,
       "contract": "CLI scan [--repo OWNER/NAME]... [--local-only] [--json] | plan --repo R --from-issues N,N [--local] [--note TEXT] [--json] | build --plan ID [--workdir DIR] [--apply] [--dry-run] [--no-pr] [--json] | release --repo R [--bump patch|minor|major] [--apply] [--json] | status [--json]; dry-run default, build --apply needs a clean workdir on main, runs cargo fmt/clippy -D warnings/test/doc, commits with a DCO sign-off, pushes a branch and opens a PR, failing gates exit 2 before commit; release --apply bumps Cargo.toml + CHANGELOG, pushes main and the annotated tag vX.Y.Z; no HTTP listener; master brain http://127.0.0.1:8642/v1 model hermes-agent. Hermes plugin community-build: slash /community, hermes community; skill engineering/community-build.",
-      "submodule_sha": "649923b1d19de2945d694724587d01f740907bc8",
+      "submodule_sha": "8fc75d04e101d860de76104d127f8968e8fb686f",
       "self_url": "https://github.com/Hermes-cli-rs/community-build-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
