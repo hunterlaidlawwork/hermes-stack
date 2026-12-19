@@ -128,3 +128,19 @@
 	path = hermes-parity-rs
 	url = https://github.com/Hermes-cli-rs/hermes-parity-rs.git
 	branch = main
+[submodule "hermes-backup-rs"]
+	path = hermes-backup-rs
+	url = https://github.com/Hermes-cli-rs/hermes-backup-rs
+	branch = main
+[submodule "skill-review-rs"]
+	path = skill-review-rs
+	url = https://github.com/Hermes-cli-rs/skill-review-rs
+	branch = main
+[submodule "gateway-trust-rs"]
+	path = gateway-trust-rs
+	url = https://github.com/Hermes-cli-rs/gateway-trust-rs
+	branch = main
+[submodule "context-meter-rs"]
+	path = context-meter-rs
+	url = https://github.com/Hermes-cli-rs/context-meter-rs
+	branch = main

@@ -2379,6 +2379,291 @@
         "~/.agents/skills (SKILL.md count)",
         "assets/parity.json (capability catalog), assets/team.json (agent group)"
       ]
+    },
+    {
+      "name": "hermes-backup-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 33,
+      "role": "profile backup, verify and restore",
+      "why": "Profiles are a live SQLite database plus scattered config and skills; hand copies tear WAL, leak .env/auth.json keys, and go unverified. One allowlisted backup with a secret fence, hash verification and an integrity-checked restore closes that.",
+      "repo": "https://github.com/Hermes-cli-rs/hermes-backup-rs",
+      "path": "hermes-backup-rs",
+      "docs": "README.md",
+      "binary": "hermes-backup",
+      "hub": null,
+      "contract": "CLI hermes-backup profiles [--json] | backup [--profile P] [--out FILE] [--label L] [--force] [--json] | backups [--json] | list ARCHIVE [--json] | verify ARCHIVE [--json] | restore ARCHIVE --dest DIR [--force] [--json] (--home DIR, --store none; archive *.hermes-backup.tar.gz = manifest.json + files/*, 0600, atomic; allowlist config.yaml/SOUL.md/AGENTS.md/USER.md/profile.yaml/ui-preferences.json/cron/jobs.json/plugins/installed.json/memories|skills|hooks/** + SQLite online snapshots state.db/projects.db/kanban.db; secret fence .env*/auth.json/gateway.token/*.token/*.pem/*.key/providers/credentials/.ssh/.netrc; verify checks size+SHA-256 and missing/extra payload; restore refuses non-empty unless --force and runs PRAGMA integrity_check); plugin hermes-backup (slash /backup, hermes backup, GET /api/plugins/hermes-backup/profiles|backups|archive, POST /api/plugins/hermes-backup/create|verify|restore, dashboard page /backups, desktop Backups sidebar row, auto triggers); skill engineering/hermes-backup.",
+      "submodule_sha": "ff7f8a515807d15633dec6a186861feb00d58d3d",
+      "self_url": "https://github.com/Hermes-cli-rs/hermes-backup-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "hermes-backup-rs",
+        "tagline": "Back up, verify and restore Hermes profiles: allowlisted profile files plus SQLite online snapshots, secrets never copied, hash-verified archives and a clean restore.",
+        "what_it_is": "Rust crate and CLI `hermes-backup` that writes a gzip tar archive for one Hermes profile: allowlisted config/persona/memory files, skills, hooks, cron jobs and plugin manifest plus SQLite online snapshots of state.db, projects.db and kanban.db, each file hashed in manifest.json. `verify` checks every size and SHA-256 and flags missing or extra payload; `restore` requires an empty destination (or --force), rejects unsafe paths, writes atomically and runs PRAGMA integrity_check on restored databases. Credential files (.env*, auth.json, gateway.token, providers/, keys) are excluded by an allowlist plus a deny fence. Ships an OG Hermes plugin (slash /backup, hermes backup, dashboard routes GET /api/plugins/hermes-backup/profiles|backups|archive, POST /api/plugins/hermes-backup/create|verify|restore, dashboard page /backups, native desktop page + Backups sidebar row, auto triggers), a skill and install.sh.",
+        "why_it_exists": "A Hermes profile is a live SQLite database plus scattered Markdown and JSON. Hand copies can tear the database (WAL), leak .env/auth.json/provider keys into a backup, or produce an archive nobody verified. One safe backup primitive with an explicit secret fence, hash verification and an integrity-checked restore closes that gap.",
+        "who_uses_it": [
+          "Hermes operators backing up or moving a profile (slash /backup, dashboard /backups, desktop sidebar Backups)",
+          "the hermes-backup plugin and skill",
+          "the Rust Hermes app and TUI as a fixed-argv CLI"
+        ],
+        "inputs": [
+          "Hermes home ($HERMES_HOME or ~/.hermes) and named profiles under profiles/",
+          "allowlisted profile files: config.yaml, SOUL.md, AGENTS.md, USER.md, profile.yaml, ui-preferences.json, cron/jobs.json, plugins/installed.json",
+          "memories/**, skills/**, hooks/**",
+          "SQLite databases state.db, projects.db, kanban.db (online backup API)",
+          "backup archive *.hermes-backup.tar.gz for list/verify/restore"
+        ],
+        "outputs": [
+          "~/.local/share/hermes-backup/backups/<profile>-<stamp>.hermes-backup.tar.gz (atomic, 0600) with manifest.json + files/*",
+          "JSON or text reports from profiles/backup/backups/list/verify/restore",
+          "restored profile tree at the destination directory with SQLite integrity_check results",
+          "plugin routes under /api/plugins/hermes-backup/* and dashboard/desktop pages"
+        ],
+        "interfaces": {
+          "cli": [
+            "hermes-backup profiles [--json]",
+            "hermes-backup backup [--profile NAME] [--out FILE] [--label TEXT] [--force] [--json]",
+            "hermes-backup backups [--json]",
+            "hermes-backup list ARCHIVE [--json]",
+            "hermes-backup verify ARCHIVE [--json]",
+            "hermes-backup restore ARCHIVE --dest DIR [--force] [--json]"
+          ],
+          "http": [],
+          "plugins": [
+            "Hermes plugin hermes-backup: slash /backup, CLI hermes backup, dashboard page /backups, native desktop page + Backups sidebar row",
+            "GET /api/plugins/hermes-backup/profiles",
+            "GET /api/plugins/hermes-backup/backups",
+            "GET /api/plugins/hermes-backup/archive?path=...",
+            "POST /api/plugins/hermes-backup/create",
+            "POST /api/plugins/hermes-backup/verify",
+            "POST /api/plugins/hermes-backup/restore"
+          ]
+        },
+        "health_check": "cargo test --locked && hermes-backup profiles --json",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "Hermes plugin hermes-backup",
+          "Hermes dashboard /backups page",
+          "Hermes desktop Backups sidebar row",
+          "skill engineering/hermes-backup"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/hermes-backup-rs"
+      },
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "skill-review-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 34,
+      "role": "skill revision review, approve, rollback, protect",
+      "why": "Skills shape every later agent turn; silent changes alter behaviour without a visible diff. Exact-revision approval, deterministic diffs, a rollback that preserves replaced files and protection for pinned skills make skill changes reviewable and reversible.",
+      "repo": "https://github.com/Hermes-cli-rs/skill-review-rs",
+      "path": "skill-review-rs",
+      "docs": "README.md",
+      "binary": "skill-review",
+      "hub": null,
+      "contract": "CLI skill-review status [--skill NAME] | snapshot SKILL | diff SKILL [--against DIGEST|current] | approve SKILL --digest D [--force-protected] | reject SKILL --digest D | rollback SKILL [--digest D] [--yes] | protect SKILL [--off] | revisions [SKILL] | audit (--json everywhere, --root DIR repeatable, --store DIR; digest = SHA-256 over sorted paths+sizes+contents; approve requires a snapshot and refuses stale_revision; rollback plans by default, --yes snapshots current, moves removed files to attic/<skill>/<timestamp>/, writes atomically and re-hashes verified; store 0600; status approved|drift|pending|rejected|protected-changed); plugin skill-review (slash /skill-review, hermes skill-review, GET /api/plugins/skill-review/status|revisions|audit, POST /api/plugins/skill-review/snapshot|diff|approve|reject|rollback|protect, dashboard page /skill-reviews, desktop Skill reviews sidebar row, auto triggers); skill engineering/skill-review.",
+      "submodule_sha": "0197adaf5d26c11a9b0dc3e43df332ffb24353a6",
+      "self_url": "https://github.com/Hermes-cli-rs/skill-review-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "skill-review-rs",
+        "tagline": "Review skill changes, approve one exact revision, roll back to an approved revision and protect skills: hash every skill directory, refuse stale approvals, and keep replaced files in an attic instead of deleting them.",
+        "what_it_is": "Rust crate and CLI `skill-review` that discovers Hermes skills (directories with SKILL.md) under ~/.agents/skills, ~/.hermes/skills and each profile's skills/, hashes each skill directory to one SHA-256 digest, stores snapshots under ~/.local/share/skill-review/revisions, and offers status/snapshot/diff/approve/reject/rollback/protect/revisions/audit. approve names one exact digest and refuses stale_revision when files changed since the snapshot; rollback plans by default and with --yes saves the current content first, restores the target atomically, moves removed files to attic/ instead of deleting and re-hashes to verify; protect pins a digest and blocks a different approval unless --force-protected. Ships an OG Hermes plugin (slash /skill-review, hermes skill-review, dashboard routes GET /api/plugins/skill-review/status|revisions|audit and POST /api/plugins/skill-review/snapshot|diff|approve|reject|rollback|protect, dashboard page /skill-reviews, native desktop page + Skill reviews sidebar row, auto triggers), a skill and install.sh.",
+        "why_it_exists": "Skills are code-like instructions that shape every later agent turn; a skill that changes silently between reviews changes behaviour without a visible diff. Exact-revision approval, deterministic diffs, a rollback that never deletes and protection for pinned skills make skill changes reviewable and reversible.",
+        "who_uses_it": [
+          "Hermes operators reviewing skill changes (slash /skill-review, dashboard /skill-reviews, desktop sidebar Skill reviews)",
+          "the skill-review plugin and skill",
+          "profile builders and the Hermes powerkit consolidate workflow"
+        ],
+        "inputs": [
+          "skill directories containing SKILL.md under ~/.agents/skills, ~/.hermes/skills and ~/.hermes/profiles/*/skills (or --root DIR)",
+          "stored revision snapshots and state under $SKILL_REVIEW_HOME or ~/.local/share/skill-review",
+          "an exact 64-hex digest for approve/reject/rollback"
+        ],
+        "outputs": [
+          "status table with current digest, approved digest, protection and review status per skill",
+          "snapshot revision files revisions/<skill>/<digest>.json (0600) and state.json",
+          "unified diff text and added/removed/modified lists",
+          "rollback plan or applied rollback with attic preserving removed files and verified=true",
+          "audit.jsonl entries and JSON output for every command"
+        ],
+        "interfaces": {
+          "cli": [
+            "skill-review status [--skill NAME] [--path DIR] [--json]",
+            "skill-review snapshot SKILL [--path DIR] [--source TEXT] [--json]",
+            "skill-review diff SKILL [--path DIR] [--against DIGEST|current] [--json]",
+            "skill-review approve SKILL --digest D [--note TEXT] [--force-protected] [--json]",
+            "skill-review reject SKILL --digest D [--note TEXT] [--json]",
+            "skill-review rollback SKILL [--digest D] [--yes] [--json]",
+            "skill-review protect SKILL [--off] [--json]",
+            "skill-review revisions [SKILL] [--json]",
+            "skill-review audit [--limit N] [--json]"
+          ],
+          "http": [],
+          "plugins": [
+            "Hermes plugin skill-review: slash /skill-review, CLI hermes skill-review, dashboard page /skill-reviews, native desktop page + Skill reviews sidebar row",
+            "GET /api/plugins/skill-review/status",
+            "GET /api/plugins/skill-review/revisions",
+            "GET /api/plugins/skill-review/audit",
+            "POST /api/plugins/skill-review/snapshot",
+            "POST /api/plugins/skill-review/diff",
+            "POST /api/plugins/skill-review/approve",
+            "POST /api/plugins/skill-review/reject",
+            "POST /api/plugins/skill-review/rollback",
+            "POST /api/plugins/skill-review/protect"
+          ]
+        },
+        "health_check": "cargo test --locked && skill-review status --json",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "Hermes plugin skill-review",
+          "Hermes dashboard /skill-reviews page",
+          "Hermes desktop Skill reviews sidebar row",
+          "skill engineering/skill-review"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/skill-review-rs"
+      },
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "gateway-trust-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 35,
+      "role": "gateway TLS pinning and credential hygiene audit",
+      "why": "Remote gateways are reached over TLS with a deployment token; trusting any certificate hides substitution and a world-readable gateway.token or provider store hands the gateway to every local account.",
+      "repo": "https://github.com/Hermes-cli-rs/gateway-trust-rs",
+      "path": "gateway-trust-rs",
+      "docs": "README.md",
+      "binary": "gateway-trust",
+      "hub": null,
+      "contract": "CLI gateway-trust probe TARGET [--json] | trust TARGET [--fingerprint HEX] [--label TEXT] [--json] | verify TARGET [--json] | pins [--json] | forget TARGET [--json] | audit [--home DIR] [--fix] [--json] (--store DIR, default ~/.config/hermes-trust; probe = TLS handshake only, no data sent; leaf cert SHA-256 fingerprint + subject/issuer/validity; trust refuses expired and mismatched expected fingerprint; pins.json 0600 per host:port; verify exits 1 with untrusted_gateway|pin_mismatch|certificate_expired; audit flags group/world-readable .env/auth.json/auth.lock/gateway.token/gateway-connections.json/token-switch.json/portal-oauth.json/accounts-oauth.json/credentials.json/credentials|providers files, validates gateway.token 32-512 printable ASCII without printing it, --fix chmods 0600 only, exit 1 while findings remain); plugin gateway-trust (slash /trust, hermes gateway-trust, GET /api/plugins/gateway-trust/pins|audit, POST /api/plugins/gateway-trust/probe|trust|verify|forget, dashboard page /gateway-trust, desktop Gateway trust sidebar row, auto triggers); skill engineering/gateway-trust.",
+      "submodule_sha": "aed12e85c3a3e518ed47adbedbdc99259ce8013c",
+      "self_url": "https://github.com/Hermes-cli-rs/gateway-trust-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "gateway-trust-rs",
+        "tagline": "Trust-on-first-use TLS pinning for Hermes gateways and a credential hygiene audit for the Hermes home.",
+        "what_it_is": "Rust crate and CLI `gateway-trust` that opens a TLS handshake (no application data sent) to a Hermes gateway, reads the leaf certificate and reports its SHA-256 fingerprint, subject, issuer and validity; `trust` pins the fingerprint for host:port in ~/.config/hermes-trust/pins.json (0600) optionally requiring an expected --fingerprint; `verify` fails with untrusted_gateway, pin_mismatch or certificate_expired; `pins`/`forget` manage the store; `audit` flags group/world-readable Hermes credential files (.env, auth.json, gateway.token, gateway-connections.json, token-switch.json, portal-oauth.json, accounts-oauth.json, credentials/**, providers/**), validates the gateway.token format (32-512 printable ASCII, no spaces) without printing it, and --fix chmods flagged files to 0600. Ships an OG Hermes plugin (slash /trust, hermes gateway-trust, dashboard routes GET /api/plugins/gateway-trust/pins|audit and POST /api/plugins/gateway-trust/probe|trust|verify|forget, dashboard page /gateway-trust, native desktop page + Gateway trust sidebar row, auto triggers), a skill and install.sh.",
+        "why_it_exists": "Remote gateways are reached over TLS with a deployment token; trusting any certificate silently hides substitution, and a world-readable gateway.token or provider store hands the gateway to every local account. Explicit TOFU pinning plus a permission/token audit closes both gaps.",
+        "who_uses_it": [
+          "Hermes operators connecting to remote gateways (slash /trust, dashboard /gateway-trust, desktop sidebar Gateway trust)",
+          "the gateway-trust plugin and skill",
+          "gateway clients and the Rust Hermes app as a fixed-argv CLI"
+        ],
+        "inputs": [
+          "gateway target host, host:port or https://host:port",
+          "gateway TLS leaf certificate from a live handshake",
+          "pin store $GATEWAY_TRUST_HOME or ~/.config/hermes-trust/pins.json",
+          "Hermes home ($HERMES_HOME or ~/.hermes) for the credential audit"
+        ],
+        "outputs": [
+          "certificate fingerprint, subject, issuer, validity and days left (probe)",
+          "saved pin entries in pins.json (0600)",
+          "verify report with untrusted_gateway|pin_mismatch|certificate_expired or ok",
+          "audit report findings (world_or_group_readable, weak_gateway_token) and fixed paths; exit 1 while findings remain",
+          "plugin routes under /api/plugins/gateway-trust/* and dashboard/desktop pages"
+        ],
+        "interfaces": {
+          "cli": [
+            "gateway-trust probe TARGET [--json]",
+            "gateway-trust trust TARGET [--fingerprint HEX] [--label TEXT] [--json]",
+            "gateway-trust verify TARGET [--json]",
+            "gateway-trust pins [--json]",
+            "gateway-trust forget TARGET [--json]",
+            "gateway-trust audit [--home DIR] [--fix] [--json]"
+          ],
+          "http": [],
+          "plugins": [
+            "Hermes plugin gateway-trust: slash /trust, CLI hermes gateway-trust, dashboard page /gateway-trust, native desktop page + Gateway trust sidebar row",
+            "GET /api/plugins/gateway-trust/pins",
+            "GET /api/plugins/gateway-trust/audit",
+            "POST /api/plugins/gateway-trust/probe",
+            "POST /api/plugins/gateway-trust/trust",
+            "POST /api/plugins/gateway-trust/verify",
+            "POST /api/plugins/gateway-trust/forget"
+          ]
+        },
+        "health_check": "cargo test --locked && gateway-trust --version",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "Hermes plugin gateway-trust",
+          "Hermes dashboard /gateway-trust page",
+          "Hermes desktop Gateway trust sidebar row",
+          "skill engineering/gateway-trust"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/gateway-trust-rs"
+      },
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "context-meter-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 36,
+      "role": "chat context usage estimate and compaction planner",
+      "why": "Chats fill the context window through a few giant tool results; a breakdown by kind plus ranked tool results says what to archive or truncate before the model starts failing.",
+      "repo": "https://github.com/Hermes-cli-rs/context-meter-rs",
+      "path": "context-meter-rs",
+      "docs": "README.md",
+      "binary": "hermes-context",
+      "hub": null,
+      "contract": "CLI hermes-context analyze FILE|- [--window N] [--system FILE] [--fail-over] [--json] (estimate ceil(chars/4) by kind system|user|assistant|tool_call|tool_result; default window 128000; status ok <75%, warn >=75%, critical >=90%, over >=100%; largest tool results ranked with previews; target_tokens = 75% window; --fail-over exits 3 at or over window); plugin context-meter (slash /context FILE [--window N], hermes context-meter, POST /api/plugins/context-meter/analyze, dashboard page /context, desktop Context sidebar row, auto triggers); skill engineering/context-meter.",
+      "submodule_sha": "276c6b7e17f329ffc37863fa17c055b2a05cdf2f",
+      "self_url": "https://github.com/Hermes-cli-rs/context-meter-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "context-meter-rs",
+        "tagline": "Estimate Hermes chat context usage by kind against the model window, warn before it fills, and rank the largest tool results to compact or archive first.",
+        "what_it_is": "Rust crate and CLI `hermes-context` that reads a transcript JSON (bare messages array or object with `messages`/`history`), attributes `ceil(chars / 4)` token estimates to system, user, assistant, tool_call and tool_result, compares the total with a model context window (default 128000), reports status ok (<75%), warn (>=75%), critical (>=90%) or over (>=100%), ranks the largest tool results with previews, and suggests the 75% target for compaction. Ships an OG Hermes plugin (slash /context FILE [--window N], hermes context-meter, POST /api/plugins/context-meter/analyze, dashboard page /context, native desktop page + Context sidebar row, auto triggers), a skill and install.sh.",
+        "why_it_exists": "Long chats fill the model window through a few giant tool results, not the conversation. Without an explicit breakdown a user only notices when the model starts failing or the gateway compacts silently; ranking tool results shows exactly what to archive first.",
+        "who_uses_it": [
+          "Hermes operators checking whether a chat is near the context window",
+          "the context-meter plugin and skill",
+          "the Rust Hermes app and TUI as a fixed-argv CLI"
+        ],
+        "inputs": [
+          "transcript JSON file, stdin or pasted text: message array or object with messages/history",
+          "optional --window tokens (default 128000) and --system prompt file"
+        ],
+        "outputs": [
+          "token estimate by kind with chars and share",
+          "status ok|warn|critical|over, percent, target_tokens and free_to_target",
+          "ranked largest tool results (index, name, tokens, preview)",
+          "suggestion text; --fail-over exits 3 at or over the window",
+          "plugin route /api/plugins/context-meter/analyze and dashboard/desktop pages"
+        ],
+        "interfaces": {
+          "cli": [
+            "hermes-context analyze FILE|- [--window N] [--system FILE] [--fail-over] [--json]"
+          ],
+          "http": [],
+          "plugins": [
+            "Hermes plugin context-meter: slash /context FILE [--window N], CLI hermes context-meter, dashboard page /context, native desktop page + Context sidebar row",
+            "POST /api/plugins/context-meter/analyze"
+          ]
+        },
+        "health_check": "cargo test --locked && hermes-context --version",
+        "install": "./install.sh",
+        "depends_on": [],
+        "used_by": [
+          "Hermes plugin context-meter",
+          "Hermes dashboard /context page",
+          "Hermes desktop Context sidebar row",
+          "skill engineering/context-meter"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/context-meter-rs"
+      },
+      "license": "MIT OR Apache-2.0"
     }
   ]
 }
