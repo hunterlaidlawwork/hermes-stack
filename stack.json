@@ -2100,6 +2100,200 @@
         "master brain: http://127.0.0.1:8642/v1 (API_SERVER_KEY from ~/.hermes/.env, model hermes-agent)",
         "local checkout of the target repo (clean, on main) for build/release --apply"
       ]
+    },
+    {
+      "name": "lane-router-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 29,
+      "role": "lane router: work category -> model chain, reasoning effort, fallback and picker",
+      "why": "A unit of work should get the model and effort its kind of thinking needs; a rejected model falls to the next rung in that lane instead of stalling or silently downgrading, and one chain table keeps delegate_task, subagents and the picker in agreement.",
+      "repo": "https://github.com/Hermes-cli-rs/lane-router-rs",
+      "path": "lane-router-rs",
+      "docs": "README.md",
+      "binary": "lane-router",
+      "hub": null,
+      "contract": "CLI: lane-router categories | resolve [--category C|--role R|--scale S] [--task T] [--model M] [--effort E] [--provider P] [--json] | next --rejected MODEL ... | pick [--category C --set MODEL[@EFFORT][#PROVIDER]] | emit [--format yaml|json] | config [--init|--path]; config ~/.config/hermes/lanes.json (LANE_ROUTER_CONFIG); effort precedence requested > chain > none; chain dedupes by model and never repeats a model. Hermes plugin lane-router: tool lane_resolve (toolset lane_router), slash /lane, hermes lane; skill engineering/lane-routing.",
+      "submodule_sha": "4655f5fabc98e861eb6d64384c13fcefd5ffdd6c",
+      "self_url": "https://github.com/Hermes-cli-rs/lane-router-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "lane-router-rs",
+        "tagline": "Lane categories for Hermes: work category -> model chain, reasoning effort and fallback, with a model picker and delegation route emitter.",
+        "what_it_is": "Rust crate and CLI `lane-router`: a work category (ultrabrain, deep, quick, review-wide, ...), role or scale resolves to an ordered model chain with reasoning effort, and the head runs now while later rungs are next-candidate advice. `next` returns the next rung after one or more rejected models; `pick` lists chains and sets a category head (old head stays as fallback); `emit` writes the lane heads as advanced-delegation `delegation.backends.model_map.options` routes named lane-<category>; `categories` lists what the router accepts. Config is ~/.config/hermes/lanes.json (partial files inherit defaults; a bad file is an error). Ships a Hermes plugin (tool lane_resolve, slash /lane, CLI hermes lane) and the lane-routing skill.",
+        "why_it_exists": "Picker per lane: each unit of work should get the model and reasoning effort its kind of thinking needs, and a provider rejection should move to the next model in that lane instead of silently downgrading or stopping. One place names the chains so delegate_task, subagents and the model picker agree.",
+        "who_uses_it": [
+          "Hermes Agent operators delegating lanes of work",
+          "subagents and the delegate_task caller",
+          "the Hermes stack (stack.json part, binary + skill + plugin)"
+        ],
+        "inputs": [
+          "a category, role, scale, task text with a /ulw-<category> marker, optional requested model/effort/provider",
+          "~/.config/hermes/lanes.json (optional chain overrides)"
+        ],
+        "outputs": [
+          "resolution JSON or text: category, provenance, chain, selected head, effort",
+          "~/.config/hermes/lanes.json written by pick --set",
+          "advanced-delegation model_map YAML/JSON by emit"
+        ],
+        "interfaces": {
+          "cli": [
+            "lane-router categories",
+            "lane-router resolve [--category C|--role R|--scale S] [--task T] [--model M] [--effort E] [--provider P] [--json]",
+            "lane-router next --rejected MODEL ... [--category C|--role R|--scale S] [--json]",
+            "lane-router pick [--category C --set MODEL[@EFFORT][#PROVIDER]] [--json]",
+            "lane-router emit [--format yaml|json]",
+            "lane-router config [--init|--path]"
+          ],
+          "http": "none",
+          "plugins": [
+            "lane-router: tool lane_resolve, slash /lane, CLI hermes lane"
+          ]
+        },
+        "health_check": "lane-router resolve --role brain --json",
+        "install": "./install.sh",
+        "depends_on": [
+          "rust (build only)",
+          "optional: lane-router sibling binary used by dag-run for node lanes"
+        ],
+        "used_by": [
+          "dag-run (resolves a node lane when the binary is present)",
+          "hermes-stack (stack.json part)"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/lane-router-rs"
+      },
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "dag-run-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 30,
+      "role": "DAG node runs: goal -> graph of nodes, parallel ready nodes, write-scope isolation, repair and verify",
+      "why": "A big multi-part job should run end to end without the person driving it: the graph is validated (edges, cycle, one terminal verify node, disjoint write scopes per layer), ready nodes run in parallel, failures are repaired before reporting and the goal is checked by a separate node.",
+      "repo": "https://github.com/Hermes-cli-rs/dag-run-rs",
+      "path": "dag-run-rs",
+      "docs": "README.md",
+      "binary": "dag-run",
+      "hub": null,
+      "contract": "CLI: dag-run validate --spec FILE | define --spec FILE [--run ID] | status [--run ID] | ready [--run ID] [--json] | report --run R --node N | settle --run R --node N --outcome accepted|failed|blocked [--criteria c1=met,c2=unmet] | repair --run R --node N [--strategy T] | verdict [--run R] | runs | run [--spec FILE|--run ID] [--max-parallel N] [--exec TEMPLATE] [--auto-accept]; state ~/.hermes/state/dag/<run>/run.json + handoff/<node>.md (DAG_RUN_STATE_DIR); validates edges, cycle, one terminal verify node, read-only has no scope, same-layer nodes have disjoint write scopes; verdict verified only when all nodes satisfied and verify met every criterion; repair capped (default 2, max 10). Hermes plugin dag-run: tool dag_run, slash /dag-run, hermes dag-run; skill engineering/dag-run.",
+      "submodule_sha": "df674fe115c01ba99060b2123fc38b683e5fa9a2",
+      "self_url": "https://github.com/Hermes-cli-rs/dag-run-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "dag-run-rs",
+        "tagline": "DAG runs for Hermes: plan a goal as small nodes, parallel ready nodes, write-scope isolation, repair nodes and a separate verify node.",
+        "what_it_is": "Rust crate and CLI `dag-run`: validates a JSON node spec (unique ids, known edges, no self edges, no cycles, exactly one terminal verify node, read-only nodes declare no scope, and same-layer nodes have disjoint write scopes), stores one run record per goal under ~/.hermes/state/dag/<run>/, derives the ready set from satisfied dependencies, settles nodes as accepted/failed/blocked, adds capped repair nodes for failed ones and computes a verdict (verified only when every node is satisfied and the verify node met every criterion). `run` executes ready nodes in parallel batches with a fixed-argv executor (default `hermes -z` on the lane model), files stdout/stderr into per-node handoffs and parses CRITERION lines from a verify node's handoff. Ships a Hermes plugin (tool dag_run, slash /dag-run, CLI hermes dag-run) and the dag-run skill.",
+        "why_it_exists": "A big multi-part job should run end to end without the person driving it: the parent plans a graph the tool can validate, runs the ready nodes in parallel, checks a separate verify node against the goal, repairs failures before reporting, and reports done only on verified.",
+        "who_uses_it": [
+          "Hermes Agent parents running multi-part goals",
+          "subagents as node executors",
+          "the Hermes stack (stack.json part, binary + skill + plugin)"
+        ],
+        "inputs": [
+          "a JSON spec: goal, criteria, max_repair_cycles, nodes (id, prompt, category, role, depends_on, write_scope, read_only, kind)",
+          "settle/report/repair calls from the parent",
+          "optional executor template and lane-router for node models"
+        ],
+        "outputs": [
+          "~/.hermes/state/dag/<run>/run.json (nodes, attempts, repair groups, criteria, verdict inputs)",
+          "~/.hermes/state/dag/<run>/handoff/<node>.md (child reports)",
+          "verdict JSON: state, open, unmet_criteria, repair_cycles"
+        ],
+        "interfaces": {
+          "cli": [
+            "dag-run validate --spec FILE [--json]",
+            "dag-run define --spec FILE [--run ID] [--json]",
+            "dag-run status [--run ID]",
+            "dag-run ready [--run ID] [--json]",
+            "dag-run report --run R --node N [--note T]",
+            "dag-run settle --run R --node N --outcome accepted|failed|blocked [--note T] [--criteria c1=met,c2=unmet]",
+            "dag-run repair --run R --node N [--strategy T] [--prompt T]",
+            "dag-run verdict [--run ID] [--json]",
+            "dag-run runs",
+            "dag-run run [--spec FILE|--run ID] [--max-parallel N] [--exec TEMPLATE] [--auto-accept] [--json]"
+          ],
+          "http": "none",
+          "plugins": [
+            "dag-run: tool dag_run, slash /dag-run, CLI hermes dag-run"
+          ]
+        },
+        "health_check": "dag-run runs --json",
+        "install": "./install.sh",
+        "depends_on": [
+          "rust (build only)",
+          "optional: lane-router binary (node lanes; nodes still run on the default model without it)",
+          "optional: hermes CLI (default executor for dag-run run)"
+        ],
+        "used_by": [
+          "hermes-stack (stack.json part)"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/dag-run-rs"
+      },
+      "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "skill-router-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 31,
+      "role": "skill router: index the shared skill library and route a task to the expert skills that fit",
+      "why": "The shared library is too large to remember by name; the right expert skill should be found from the task text and loaded with skill_view, not guessed or skipped, and a pre_llm_call hint keeps it in front of the model.",
+      "repo": "https://github.com/Hermes-cli-rs/skill-router-rs",
+      "path": "skill-router-rs",
+      "docs": "README.md",
+      "binary": "skill-router",
+      "hub": null,
+      "contract": "CLI: skill-router index [--dir D]... | route --task TEXT [--limit N] [--min-score F] [--refresh] [--json] | stats | show NAME; index ~/.hermes/state/skill-router/index.json (SKILL_ROUTER_INDEX), dirs ~/.agents/skills + ~/.hermes/skills + ~/.hermes/plugins (SKILL_ROUTER_DIRS); BM25-style idf, support rule two matched terms or one name match, index rebuilt when missing, >24h old or --refresh. Hermes plugin skill-router: tool skill_route, slash /skill-route, hermes skill-route, pre_llm_call hook (SKILL_ROUTER_HOOK=0 disables) returning a bounded context block; skill engineering/skill-routing.",
+      "submodule_sha": "f8b7023436ffc3107abcf3b7e1c4fbdc0533b59b",
+      "self_url": "https://github.com/Hermes-cli-rs/skill-router-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "skill-router-rs",
+        "tagline": "Auto-route expert skills for Hermes: index the shared skill library and put the few skills that fit the task in front of the model.",
+        "what_it_is": "Rust crate and CLI `skill-router`: indexes every SKILL.md under ~/.agents/skills, ~/.hermes/skills and ~/.hermes/plugins into one JSON index (weighted terms from name, tags/triggers, description and the first 40 body lines) and scores a task text against it with BM25-style idf and a support rule (two matched query terms or one name match). `index`, `route --task`, `stats` and `show` drive it. Ships a Hermes plugin (tool skill_route, slash /skill-route, CLI hermes skill-route, and a pre_llm_call hook that adds a bounded hint block naming the top three skills), plus the skill-routing skill.",
+        "why_it_exists": "The shared library is too large to remember by name; the right expert skill should be found from the task text and loaded with skill_view, not guessed or skipped.",
+        "who_uses_it": [
+          "Hermes Agent turns that need a domain skill",
+          "the shared skill library (~/.agents/skills)",
+          "the Hermes stack (stack.json part, binary + skill + plugin)"
+        ],
+        "inputs": [
+          "SKILL.md files in the skill directories (defaults: ~/.agents/skills, ~/.hermes/skills, ~/.hermes/plugins; override SKILL_ROUTER_DIRS)",
+          "a task text (tool, slash, CLI or the pre_llm_call user message)"
+        ],
+        "outputs": [
+          "~/.hermes/state/skill-router/index.json (override SKILL_ROUTER_INDEX)",
+          "route hits: name, score, description, path, matched terms",
+          "pre_llm_call context block naming up to 3 skills"
+        ],
+        "interfaces": {
+          "cli": [
+            "skill-router index [--dir D]... [--json]",
+            "skill-router route --task TEXT [--limit N] [--min-score F] [--refresh] [--json]",
+            "skill-router stats [--json]",
+            "skill-router show NAME [--json]"
+          ],
+          "http": "none",
+          "plugins": [
+            "skill-router: tool skill_route, slash /skill-route, CLI hermes skill-route, pre_llm_call hook (SKILL_ROUTER_HOOK=0 disables)"
+          ]
+        },
+        "health_check": "skill-router stats --json",
+        "install": "./install.sh",
+        "depends_on": [
+          "rust (build only)",
+          "the shared skill library (~/.agents/skills)"
+        ],
+        "used_by": [
+          "hermes-stack (stack.json part)"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/skill-router-rs"
+      },
+      "license": "MIT OR Apache-2.0"
     }
   ]
 }

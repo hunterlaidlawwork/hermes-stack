@@ -112,3 +112,15 @@
 	path = community-build-rs
 	url = https://github.com/Hermes-cli-rs/community-build-rs.git
 	branch = main
+[submodule "lane-router-rs"]
+	path = lane-router-rs
+	url = https://github.com/Hermes-cli-rs/lane-router-rs.git
+	branch = main
+[submodule "dag-run-rs"]
+	path = dag-run-rs
+	url = https://github.com/Hermes-cli-rs/dag-run-rs.git
+	branch = main
+[submodule "skill-router-rs"]
+	path = skill-router-rs
+	url = https://github.com/Hermes-cli-rs/skill-router-rs.git
+	branch = main
