@@ -214,7 +214,7 @@ stack-wide view.
 | [researcher-loop-rs](https://github.com/Hermes-cli-rs/researcher-loop-rs) | free research worker feeding LittleBit |
 | [audit-agent-rs](https://github.com/Hermes-cli-rs/audit-agent-rs) | repo and stack audit CLI |
 | [powerkit-android](https://github.com/Hermes-cli-rs/powerkit-android) | one-click hub and Android app |
-| [bot-avatars-rs](https://github.com/Hermes-cli-rs/bot-avatars-rs) | procedural avatar generator |
+| [bot-avatars-rs](https://github.com/Hermes-cli-rs/bot-avatars-rs) | procedural + realistic-anime avatar generator |
 | [platform-dev-rs](https://github.com/Hermes-cli-rs/platform-dev-rs) | multi-platform dev and emulation CLI + skills |
 | [config-ref-rs](https://github.com/Hermes-cli-rs/config-ref-rs) | agent CLI (Claude Code) config interop and inspector |
 | [license-guard-rs](https://github.com/Hermes-cli-rs/license-guard-rs) | licence policy check and licence-writing CLI + skill |

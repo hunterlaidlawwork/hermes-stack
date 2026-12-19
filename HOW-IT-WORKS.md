@@ -86,7 +86,7 @@ Hermes Agent gateway + profiles
         │     └─ digests + extractive JSONL -> littlebit distill/teach
         ├── audit-agent-rs: scan / repo / stack / taste
         ├── announce-rs: `announce` — new GitHub releases -> X (xurl) + LinkedIn outbox
-        ├── bot-avatars-rs: procedural PNG avatars + AI prompts + profile install
+        ├── bot-avatars-rs: realistic-anime PNG avatars (AI + procedural) + prompts + profile install
         └── platform-dev-rs: `platform-dev` CLI — doctor/targets, Android AVD+adb+NDK,
               Apple simctl/scaffold, Windows GNU/Wine, Linux QEMU/KVM VMs, 4 skills
 ```
