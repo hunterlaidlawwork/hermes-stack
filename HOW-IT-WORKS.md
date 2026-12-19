@@ -496,6 +496,70 @@ the pushed `lobby group ask`:
 - Tests: `cargo test --locked` = 27 unit + 17 CLI integration tests with fake `gh` and `xurl`
   shims (`tests/cli.rs`).
 
+### 2.15 Community loop: issue or build request → master brain → PR → release (`community-build-rs`)
+
+**Built by community, for community.** Every public part takes the same input path, and the loop
+is one Rust CLI (`community-build`) around the default Hermes profile ("master brain").
+
+```mermaid
+flowchart LR
+    A[issue: bug / feature /<br/>build request] --> C[community-build scan]
+    B[errfix reports] --> C
+    C --> D[community-build plan]
+    D --> E[master brain<br/>:8642/v1 · hermes-agent]
+    E --> F[validated plan JSON]
+    F --> G[community-build build --apply]
+    G --> H[branch feat/… → write →<br/>fmt · clippy · test · doc]
+    H --> I[commit -s → push → PR]
+    I --> J[ci.yml + audit.yml +<br/>community.yml]
+    J --> K[maintainer squash-merge]
+    K --> L[community-build release --apply]
+    L --> M[chore(release): vX.Y.Z<br/>tag vX.Y.Z]
+    M --> N[release.yml artifacts +<br/>GitHub release]
+```
+
+- **Signal:** `community-build scan --repo Hermes-cli-rs/<repo> --json` reads open issues with
+  `gh issue list -R <repo> --state open --json number,title,body,labels,author,url,createdAt`
+  and open local reports from `~/.local/share/errfix/reports.json`; the merged, sorted list is
+  written atomically to `~/.local/share/community-build/signals.json`.
+- **Plan:** `community-build plan --repo R --from-issues 12,34 [--local] [--note TEXT]` posts the
+  selected signals plus a JSON-only system contract to the master brain
+  (`COMMUNITY_BUILD_BRAIN_URL`, default `http://127.0.0.1:8642/v1`; key `COMMUNITY_BUILD_BRAIN_KEY`
+  or `API_SERVER_KEY` in `~/.hermes/.env`; model `COMMUNITY_BUILD_MODEL`, default `hermes-agent`,
+  the id `/v1/models` lists — `default` is rejected with `unknown_execution`). The reply is
+  stripped of fences, parsed, validated (`plan::validate`: branch prefix from GIT-STANDARD,
+  repo-relative paths only, no `..`/`.git`, content < 400 kB, bump in `none|patch|minor|major`)
+  and saved as `~/.local/share/community-build/plans/<id>.json`.
+- **Build:** `community-build build --plan <id> --workdir <checkout> --apply` refuses a dirty
+  worktree or a branch other than `main`, creates the plan branch, writes only `create|update`
+  changes with non-empty content, runs `cargo fmt --all`, `cargo fmt --all -- --check`,
+  `cargo clippy --locked --all-targets -- -D warnings`, `cargo test --locked` and
+  `cargo doc --locked --no-deps` (`RUSTDOCFLAGS=-D warnings`), commits
+  `<type>(community): <title>` with `Refs: #N` and `Plan: <id>`, pushes and runs `gh pr create`.
+  A red gate leaves the branch local, exits 2 and pushes nothing. Without `--apply` it prints
+  `would_run` and changes nothing.
+- **Release:** `community-build release --repo R --bump patch --apply` needs a clean tree on
+  `main`, rewrites the first `version =` line in `Cargo.toml`, prepends a `CHANGELOG.md` section,
+  commits `chore(release): vX.Y.Z`, pushes `main`, tags `vX.Y.Z` annotated and pushes the tag;
+  the repo's `release.yml` checks the tag against `Cargo.toml`, builds the artifact + `SHA256SUMS`
+  and publishes the GitHub release. Dry-run lists the steps.
+- **State:** `~/.local/share/community-build/{state.json,signals.json,plans/}` (`state.json` keeps
+  the last 500 `scan|plan|build|release` records); `community-build status --json` reads it.
+- **Community contribution path (all public repos):** `CONTRIBUTING.md` (fork → branch → PR,
+  Conventional Commits, DCO `git commit -s`, fmt/clippy/test/doc gates, MIT OR Apache-2.0),
+  `CODE_OF_CONDUCT.md` (Contributor Covenant 2.1), `SECURITY.md`, issue forms
+  (`bug_report.yml`, `feature_request.yml`, `build_request.yml`, `config.yml`),
+  `PULL_REQUEST_TEMPLATE.md`, `docs/LABELS.md`, and `.github/workflows/community.yml`
+  (first-time-contributor welcome comment + Conventional Commit PR title check). Repo settings:
+  issues on, wiki off, discussions on, `allow_auto_merge`, delete branch on merge, labels
+  `build-request` + `community`.
+- **Proof (dry run):** `community-build scan --repo Hermes-cli-rs/Hermes-Agent-Rs --json` then
+  `community-build plan --repo Hermes-cli-rs/Hermes-Agent-Rs --from-issues <n>` writes a plan and
+  changes no repo; `community-build build --plan <id> --dry-run --json` lists the writes.
+- **Tests:** `cargo test --locked` = 15 unit + 5 integration (mock master-brain HTTP server,
+  `tests/mock_brain.rs`); CI runs fmt, clippy, test, doc, release build, CLI smoke on a scratch
+  HOME, `sh -n install.sh`, plugin compile and a DCO sign-off job on PRs.
+
 ---
 
 ## 3. Ports, files, configs and owners
@@ -537,6 +601,7 @@ the pushed `lobby group ask`:
 | `~/.agents/skills/<category>/<name>/SKILL.md` | `hermes-powerkit consolidate` / `new-profile` | shared skill library (`skills.external_dirs`) |
 | `~/.local/share/littlebit/packs/` | `littlebit packs from-profile`, `hermes-powerkit littlebit-packs` | per-profile verified packs (`<slug>.json` + `<slug>/skills/`) |
 | `~/.local/share/littlebit/seats.json` | `littlebit multi start/stop` | multi-seat runtime state (`--state-dir` overrides) |
+| `~/.local/share/community-build/{state.json,signals.json,plans/}` | `community-build` | community signals, validated plans and the last 500 scan/plan/build/release records |
 | `~/.local/share/lobby/group-receipts/` | `lobby group ask` | one JSON receipt per group run |
 | `~/.local/share/researcher-loop/{library,datasets}/` | `research-worker` | dated digests, per-item notes, extractive JSONL datasets |
 | `~/.local/bin/<binary>` | part `install.sh` | `hermes-powerkit`, `littlebit`, `lobby`, `lobby-hub`, `free-council`, `hermes-tui`, `research-worker`, `audit-agent`, `powerkit-hub`, `host-exec`, `stack-sync` |
@@ -567,6 +632,7 @@ the pushed `lobby group ask`:
 | `powerkit-hub` | powerkit-android | `--bind`, `--port`, `--list-actions` | `/api/actions` tab-separated; `/health` = `ok` |
 | `stack-sync` | hermes-stack | `check`, `apply`, `watch [--interval N]`, `--root DIR`, `--quiet`, `--no-remote` | `check` exits non-zero on drift; `watch` loops |
 | `announce` | announce-rs | `watch [--repos-file] [--owner] [--repo]... [--public-only] [--dry-run] [--baseline] [--announce-existing]`, `compose --repo R [--json]`, `post --to x\|linkedin\|all [--dry-run] [--max-posts] [--min-gap]`, `list`; global `--json`, `--state FILE` | state `~/.local/share/announce/state.json` (atomic), outbox `outbox.jsonl` next to it; X success = `data.id` via xurl, failures printed and stay pending; exit 0 ok, 1 failed delivery/error, 2 usage |
+| `community-build` | community-build-rs | `scan [--repo OWNER/NAME]... [--local-only] [--json]`, `plan --repo R --from-issues N,N [--local] [--note TEXT] [--json]`, `build --plan ID [--workdir DIR] [--apply] [--dry-run] [--no-pr] [--json]`, `release --repo R [--bump patch\|minor\|major] [--apply] [--json]`, `status [--json]` | dry-run default; `build --apply` needs clean workdir on `main`, gates green or exit 2 before commit, opens a PR; `release --apply` bumps Cargo.toml + CHANGELOG, pushes main and tag `vX.Y.Z`; state `~/.local/share/community-build/`; master brain `http://127.0.0.1:8642/v1` model `hermes-agent`; no HTTP listener |
 
 ### HTTP routes
 

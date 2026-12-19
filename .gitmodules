@@ -108,3 +108,7 @@
 	path = errfix-rs
 	url = https://github.com/Hermes-cli-rs/errfix-rs.git
 	branch = main
+[submodule "community-build-rs"]
+	path = community-build-rs
+	url = https://github.com/Hermes-cli-rs/community-build-rs.git
+	branch = main
