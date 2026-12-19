@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "6b03cffb2a5e",
+      "submodule_sha": "2f8830ccea906a5ed4cd77eeabde0182d9df6a83",
       "self_url": "https://github.com/Hermes-cli-rs/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1930,7 +1930,7 @@
       "binary": "errfix",
       "hub": null,
       "contract": "CLI errfix scan [--json] [--offline] [--source NAME] | report <id> [--json] | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> [--note TEXT]; exit 0 ok, 1 runtime error, 2 unknown id/usage, 4 confirmation required; store ~/.local/share/errfix/reports.json + jobs.json (atomic 0600); backups ~/.local/share/errfix/backups/; sources gateway.log, journalctl hermes-gateway, hermes-rs-desktop.log, plugins list failures, /api/config/issues (loopback), powerkit doctor, stack-sync check, optional adb logcat; fast paths dashboard-bind-refusal, unknown-config-key, plugin-import-error, plugin-manifest-field (auto config/plugin.yaml edit with backup+verify), gateway-port-in-use, missing-token, state-db-replaced, live-voice-auth, profile-workers-retained (manual remedy); agent work order SPEC.md + RESULT.json via hermes -z; plugin errfix (/errors, hermes errfix, GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/<id>, dashboard page /errors, desktop page + Report errors sidebar row, auto triggers [error, errors, bug, crash, broken, fix, report errors]); skill engineering/errfix; Rust Hermes Screen::ErrFix; hermes-tui-rs /errors.",
-      "submodule_sha": "b69f80f",
+      "submodule_sha": "8a8907f5674cf85518770d50acee8f759bb28d4d",
       "self_url": "https://github.com/Hermes-cli-rs/errfix-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -2011,7 +2011,7 @@
       "binary": "community-build",
       "hub": null,
       "contract": "CLI scan [--repo OWNER/NAME]... [--local-only] [--json] | plan --repo R --from-issues N,N [--local] [--note TEXT] [--json] | build --plan ID [--workdir DIR] [--apply] [--dry-run] [--no-pr] [--json] | release --repo R [--bump patch|minor|major] [--apply] [--json] | status [--json]; dry-run default, build --apply needs a clean workdir on main, runs cargo fmt/clippy -D warnings/test/doc, commits with a DCO sign-off, pushes a branch and opens a PR, failing gates exit 2 before commit; release --apply bumps Cargo.toml + CHANGELOG, pushes main and the annotated tag vX.Y.Z; no HTTP listener; master brain http://127.0.0.1:8642/v1 model hermes-agent. Hermes plugin community-build: slash /community, hermes community; skill engineering/community-build.",
-      "submodule_sha": "764b5615d123650db64aa82c462c7e3c670ecf4d",
+      "submodule_sha": "649923b1d19de2945d694724587d01f740907bc8",
       "self_url": "https://github.com/Hermes-cli-rs/community-build-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -2064,7 +2064,37 @@
         "license": "MIT OR Apache-2.0",
         "repo": "https://github.com/Hermes-cli-rs/community-build-rs"
       },
-      "license": "MIT OR Apache-2.0"
+      "license": "MIT OR Apache-2.0",
+      "what_it_is": "Rust crate and CLI `community-build` that runs the community loop: `scan` collects open GitHub issues plus open local errfix reports; `plan` builds a context pack (tracked file list, recent git log, real file contents at HEAD of referenced files), sends it with the selected signals to the master brain (default Hermes profile API on 127.0.0.1:8642/v1, model hermes-agent) and validates the returned structured JSON plan (full new file contents or unified diffs, commit message, cargo test commands; branch prefix, repo-relative paths, diff paths, version bump, size limit); diffs are checked with `git apply --check` and applied deterministically; `build --apply` creates a feat/fix/docs branch, writes the planned files, runs cargo fmt, clippy -D warnings, test and doc, commits with a Conventional Commit, pushes and opens a PR with gh; `release --apply` bumps Cargo.toml and CHANGELOG, commits chore(release): vX.Y.Z, pushes main and the annotated tag so release.yml publishes the artifacts. Everything defaults to dry-run; failing gates stop before commit and exit 2.",
+      "outputs": [
+        "~/.local/share/community-build/signals.json (last scan)",
+        "~/.local/share/community-build/plans/<id>.json (validated plan)",
+        "~/.local/share/community-build/state.json (action records)",
+        "~/.local/share/community-build/agent-state.json (agent loop processed issues)",
+        "deploy/community-build-agent.{service,timer} installed to ~/.config/systemd/user via install-systemd; kill switch COMMUNITY_BUILD_KILL=1 or state/KILL",
+        "branch + commits + PR in the target repo; tag vX.Y.Z for a release"
+      ],
+      "interfaces": {
+        "cli": [
+          "community-build scan [--repo OWNER/NAME]... [--local-only] [--json]",
+          "community-build plan --repo OWNER/NAME --from-issues 12,34 [--local] [--note TEXT] [--json]",
+          "community-build build --plan ID [--workdir DIR] [--apply] [--dry-run] [--no-pr] [--json]",
+          "community-build release --repo OWNER/NAME [--bump patch|minor|major] [--apply] [--workdir DIR] [--json]",
+          "community-build status [--json]",
+          "community-build agent [--repo OWNER/NAME]... [--apply] [--once|--watch] [--interval SECS] [--ci-timeout SECS] [--delegate auto|claude|codex|local] [--json]",
+          "community-build install-systemd [--enable] [--dir DIR]"
+        ],
+        "http": "none (loopback client only)",
+        "plugins": [
+          "OG Hermes plugin community-build: slash /community, CLI hermes community"
+        ]
+      },
+      "inputs": [
+        "GitHub open issues via `gh issue list -R OWNER/NAME --json` (bug, enhancement, build-request)",
+        "local errfix reports at ~/.local/share/errfix/reports.json",
+        "master brain: http://127.0.0.1:8642/v1 (API_SERVER_KEY from ~/.hermes/.env, model hermes-agent)",
+        "local checkout of the target repo (clean, on main) for build/release --apply"
+      ]
     }
   ]
 }
