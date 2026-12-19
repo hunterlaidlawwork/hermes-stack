@@ -144,3 +144,7 @@
 	path = context-meter-rs
 	url = https://github.com/Hermes-cli-rs/context-meter-rs
 	branch = main
+[submodule "nedo-strix-rs"]
+	path = nedo-strix-rs
+	url = git@github.com:Hermes-cli-rs/nedo-strix-rs.git
+	branch = main
