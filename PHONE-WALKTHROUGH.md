@@ -173,7 +173,62 @@ Uninstalling is a deliberate, destructive action: confirm with the user first. I
 official app's local data only; gateway sessions, profiles and settings are untouched (they
 live on the gateway).
 
-## 6. Screenshots and logs
+## 6. Mirror the phone on the desktop (scrcpy + platform-dev)
+
+With USB debugging authorised (or wireless paired), the phone is a window on the desktop and the
+CLI drives it.
+
+**scrcpy 5.x** — the apt build is 1.25 and fails on Android 17 with
+`NoSuchMethodException ... SurfaceControl.createDisplay`. Unpack the scrcpy 5.1 Linux release into
+`~/.local/opt/scrcpy` once:
+
+```sh
+mkdir -p ~/.local/opt/scrcpy
+# unpack scrcpy, scrcpy-server, adb and its libs from the scrcpy 5.1 Linux x86_64 tarball there
+~/.local/opt/scrcpy/scrcpy --version        # scrcpy 5.1 <https://github.com/Genymobile/scrcpy>
+```
+
+`platform-dev` resolves scrcpy from `~/.local/opt/scrcpy/scrcpy` before PATH and warns when the
+resolved build is older than 2.x. `adb` resolves from the Android SDK platform-tools,
+`~/.local/opt/scrcpy/adb`, then PATH.
+
+**Rust CLI** (`platform-dev-rs`; `sh install.sh` installs the binary, the skills and the `phone`
+Hermes plugin):
+
+```sh
+platform-dev phone devices                 # marks the default phone (*); USB over wireless, phone over Quest
+platform-dev phone launch                  # start ai.hermes.mobile, adb reverse :9120, mirror with scrcpy
+platform-dev phone launch --app com.example.app --no-reverse
+platform-dev phone mirror --serial R5CY…   # mirror only (never hardcode a personal serial in scripts)
+platform-dev phone reverse --port 9120     # USB fallback: phone 127.0.0.1:9120 -> host 127.0.0.1:9120
+platform-dev phone reverse --list
+platform-dev phone screenshot --out ~/phone.png
+platform-dev phone logcat --lines 300 --tag Hermes
+platform-dev phone wireless-pair <ip>:<pair-port> <6-digit-code> --connect <ip>:<connect-port>
+platform-dev phone install-apk Hermes-Agent-Rs-v<X>-android-arm64-v8a.apk
+platform-dev phone launch --dry-run        # print the exact adb/scrcpy commands
+```
+
+**Launcher** — `~/.local/bin/hermes-android-launch` is a thin wrapper around
+`platform-dev phone launch`; the desktop entry
+`~/.local/share/applications/com.hunter.hermes-agent-android.desktop` ("Hermes Agent (Android)",
+with the green APK badge icon) runs `platform-dev phone launch` directly.
+
+**In Hermes** — the `phone` plugin adds `hermes phone …` and `/phone …`, a **Phone** page in the
+sidebar (`/phone`) with Launch / Mirror / Reverse / Screenshot / Logcat actions, routes under
+`/api/plugins/phone/*`, and a native desktop page. The Rust Hermes app's Phone screen runs the same
+CLI.
+
+**Gateway over USB** — `adb reverse tcp:9120 tcp:9120` (done automatically by `phone launch`) makes
+the gateway on the host reachable from the phone at `http://127.0.0.1:9120`. In the app use
+`http://127.0.0.1:9120` with the same deployment token when Wi-Fi/Tailscale is unavailable.
+
+**Troubleshooting** — `NoSuchMethodException ... SurfaceControl.createDisplay` means the old apt
+scrcpy 1.25 is being used: check `~/.local/opt/scrcpy/scrcpy --version`. `no usable phone attached`
+means USB debugging is not authorised (`unauthorized` in `platform-dev phone devices`) or only a
+headset is attached; pass `--serial`.
+
+## 7. Screenshots and logs
 
 ```sh
 adb exec-out screencap -p > screen.png                 # PNG of the current screen
@@ -189,7 +244,7 @@ Look for: `ai.hermes.mobile/android.app.NativeActivity` as the activity, process
 `Could not automatically determine the process-level CryptoProvider` means the APK is older than
 the rustls fix — install the current release rather than retyping the token.
 
-## 7. Optional — Quest / Jarvis
+## 8. Optional — Quest / Jarvis
 
 Only if asked; the phone setup does not need it.
 
@@ -204,7 +259,7 @@ Only if asked; the phone setup does not need it.
 - **PCVR streaming** (WiVRn): see the `wivrn-pcvr` skill; it is a separate setup from Hermes.
 - **Phone in the headset**: not required; the Android app is the phone path.
 
-## 8. Troubleshooting
+## 9. Troubleshooting
 
 | Symptom | Cause | Fix |
 |---|---|---|
@@ -221,7 +276,7 @@ Only if asked; the phone setup does not need it.
 | Two Hermes icons, wrong one opens | official app still installed | uninstall `ai.nousresearch.hermes.mobile` |
 | Sessions missing after connecting | app is on another profile / gateway multiplexing off | `gateway.multiplex_profiles: true`, restart the gateway, reconnect |
 
-## 9. Uninstall
+## 10. Uninstall
 
 ```sh
 adb uninstall ai.hermes.mobile
