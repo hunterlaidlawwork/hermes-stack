@@ -148,3 +148,7 @@
 	path = nedo-strix-rs
 	url = git@github.com:Hermes-cli-rs/nedo-strix-rs.git
 	branch = main
+[submodule "verified-core-rs"]
+	path = verified-core-rs
+	url = git@github.com:Hermes-cli-rs/verified-core-rs.git
+	branch = main

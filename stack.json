@@ -2723,6 +2723,57 @@
         "repo": "https://github.com/Hermes-cli-rs/nedo-strix-rs"
       },
       "license": "Apache-2.0"
+    },
+    {
+      "name": "verified-core-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 38,
+      "role": "argv decision core of the host-exec bridge, built in Rust and in Rattle",
+      "why": "A command gate decides what runs; two builds of one small core, a fail-loud wire format and shared conformance vectors make any disagreement visible (the Rattle build is unproved, no theorem claimed).",
+      "repo": "https://github.com/Hermes-cli-rs/verified-core-rs",
+      "path": "verified-core-rs",
+      "docs": "README.md",
+      "binary": "verified-core",
+      "hub": null,
+      "contract": "stdin v1 request (WIRE.md: VC1 ARGV, CONFIRM, ALLOW hex names, ARGC, hex args) -> one line ALLOW | CONFIRM reason | REFUSE code | ERR code; malformed input never yields ALLOW; input over 1 MiB is ERR too_large; Rattle core built by rattle/build.sh (RATTLE_HOME) and checked by rattle/check.sh against 104 vectors + 5000-request differential.",
+      "submodule_sha": "97c29da4317a6fd01d65fc4a3c7937cb71560160",
+      "self_url": "https://github.com/Hermes-cli-rs/verified-core-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "verified-core-rs",
+        "tagline": "The argv decision core of the host-exec bridge, built twice (pure Rust and Rattle) and held to the same wire format and conformance vectors.",
+        "what_it_is": "A line-oriented, hex-framed v1 wire protocol (WIRE.md) and an argv validator: shape limits, executable allowlist, forbidden patterns, secret paths and confirm-gated verbs. The pure-Rust twin (`verified-core` binary, src/) ships on every target; the Rattle core (rattle/core/src/main.rt) is a static x86-64 Linux build made with the Rattle compiler. Both answer every line of vectors/argv-v1.jsonl (104 vectors, generated from the host-exec policy engine with a 20000-case differential) identically, and a 5000-request differential compares the Rattle binary with the twin.",
+        "why_it_exists": "A command gate is the place where a wrong decision runs a destructive command. Two independent builds of one small core, a fail-loud wire format (a malformed request never yields ALLOW) and shared vectors make a disagreement visible. The Rattle build is unproved today: no proof was checked and no theorem is claimed.",
+        "who_uses_it": [
+          "the host-exec bridge (argv decision step)",
+          "guild-hardener review of the command gate"
+        ],
+        "inputs": [
+          "one v1 request on stdin: VC1 ARGV, CONFIRM 0|1, ALLOW <hex names>, ARGC n, n hex arguments (WIRE.md)"
+        ],
+        "outputs": [
+          "one response line: ALLOW | CONFIRM <reason> | REFUSE <code> | ERR <code>"
+        ],
+        "interfaces": {
+          "cli": [
+            "verified-core  (stdin request, stdout response)",
+            "rattle/build.sh  (needs RATTLE_HOME, a bootstrapped Rattle rattle/ folder)",
+            "rattle/check.sh  (build the Rattle core, run the conformance suite against it)"
+          ],
+          "http": [],
+          "plugins": []
+        },
+        "health_check": "cargo test --locked && RATTLE_HOME=$RATTLE_HOME rattle/check.sh",
+        "install": "cargo build --release --locked",
+        "depends_on": [],
+        "used_by": [
+          "host-exec bridge"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/verified-core-rs"
+      },
+      "license": "MIT OR Apache-2.0"
     }
   ]
 }
