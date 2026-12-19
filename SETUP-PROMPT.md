@@ -142,9 +142,10 @@ Only the human can do these. Everything else is in the prompt above.
    backs up first.
 6. **On the gateway host** (the machine that runs the profile you want as a provider): add
    `API_SERVER_KEY=<key>` to `~/.hermes/profiles/<PROFILE>/.env` (generate with
-   `openssl rand -hex 24`), make sure `gateway.multiplex_profiles: true`, then
-   `hermes gateway restart`. The same key goes into the new machine's `~/.hermes/.env` as
-   `<PROFILE>_API_SERVER_KEY`. Never paste the key into chat.
+   `openssl rand -hex 24`, file mode 0600), make sure `gateway.multiplex_profiles: true`. A
+   running multiplex gateway reads it on the next request — no restart needed; restart
+   (`hermes gateway restart`) only if the route still answers 401. The same key goes into the
+   new machine's `~/.hermes/.env` as `<PROFILE>_API_SERVER_KEY`. Never paste the key into chat.
 7. **Phone — taps** (full detail in [PHONE-WALKTHROUGH.md](PHONE-WALKTHROUGH.md)):
    - Settings → About phone → Software information → tap **Build number** 7× → enter PIN.
    - Settings → Developer options → **USB debugging** ON.
@@ -237,7 +238,13 @@ model:
 ```
 
 - The key is the **profile's own `API_SERVER_KEY`** (`~/.hermes/profiles/<PROFILE>/.env`, 16+
-  chars) — not a model provider key and not the app token.
+  chars) — not a model provider key and not the app token. The running multiplex gateway picks
+  it up on the next request; no restart needed (measured: `/p/<PROFILE>/v1/models` went 401 → 200
+  right after appending the key to the profile's `.env`).
+- Same machine: the API listener is `http://127.0.0.1:8642` (override with `API_SERVER_PORT`), so
+  `base_url: http://127.0.0.1:8642/p/<PROFILE>/v1`. Port `9120` is the **web dashboard**
+  (`/` redirects to `/login`, `/api/status` 200) — not the OpenAI-compatible API. If the tailnet
+  fronts the dashboard instead, expose the API port separately or proxy `/p/<PROFILE>/v1` to 8642.
 - `https://<GATEWAY_HOST>/p/<PROFILE>/v1` needs `gateway.multiplex_profiles: true` and that
   profile's own `API_SERVER_KEY`; without it the prefix answers 401. Default profile, no prefix:
   `http://127.0.0.1:8642/v1`.
@@ -246,9 +253,13 @@ model:
   `/p/<PROFILE>/v1`.
 - `key_env` keeps the secret out of `config.yaml`; `api_key:` inline also works but is a
   secret in a file that gets backed up and copied.
-- The model id is whatever `GET <base_url>/models` returns (for a profile-prefixed route the
-  profile name; on the default route `hermes-agent`). Set `default_model` and `model.default` to it.
+- The model id is whatever `GET <base_url>/models` returns. On a profile-prefixed route the list
+  is the profile itself, e.g. `{"object":"list","data":[{"id":"<PROFILE>","object":"model",
+  "owned_by":"hermes","root":"<PROFILE>"}]}`; on the default route it is `hermes-agent`. Set
+  `default_model` and `model.default` to that id.
 - Check: `curl -s -o /dev/null -w '%{http_code}\n' -H "Authorization: Bearer <key>" https://<GATEWAY_HOST>/p/<PROFILE>/v1/models` → `200`.
+  Local: `curl -s -H "Authorization: Bearer <key>" http://127.0.0.1:8642/p/<PROFILE>/v1/models`.
+  The root key does **not** authorise `/p/<PROFILE>/...` (401) — only the profile's own key does.
 - Hermes also ships a built-in importer (`hermes migrate`, `hermes plugins install agent-importers`)
   with an interactive preview. `hermes-port` is the house tool: dry run first, masked output,
   0600 vault, backups, private-by-default rebuilds.
