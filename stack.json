@@ -1936,7 +1936,7 @@
         "schema": 1,
         "name": "errfix-rs",
         "tagline": "Report errors for Hermes: scan logs, journal, plugins, config and doctor; dedupe by signature; fast-path known fixes plus an agent that diagnoses and repairs the rest.",
-        "what_it_is": "Rust crate and CLI `errfix` that collects Hermes errors from gateway.log, the hermes-gateway user journal, hermes-rs-desktop.log, plugin load failures, /api/config/issues, `hermes-powerkit doctor` and `stack-sync check` (optional adb logcat) into one report store at ~/.local/share/errfix/reports.json, deduplicated by normalized signature (numbers, hex ids, uuids and session ids collapsed). Known errors use exact Rust fast paths: automatic config edits with a timestamped backup and verification (dashboard bind refusal, unknown config key, plugin import error) and manual remedies recorded as needs-human (gateway port in use, provider 401/missing token, state.db replaced, live-voice auth, retained profile workers). Other errors spawn a Hermes agent run (`hermes -z SPEC.md`) with a strict work order; the agent writes RESULT.json and the CLI reconciles, re-checks the source and marks the report resolved only when the error is gone. Ships an OG Hermes plugin (slash /errors, hermes errfix, dashboard routes GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, dashboard page /errors, native desktop page + Report errors sidebar row, auto triggers), a Rust Hermes Report errors screen, hermes-tui-rs /errors, and a skill.",
+        "what_it_is": "Rust crate and CLI `errfix` that collects Hermes errors from gateway.log, the hermes-gateway user journal, hermes-rs-desktop.log, plugin load failures, /api/config/issues, `hermes-powerkit doctor` and `stack-sync check` (optional adb logcat) into one report store at ~/.local/share/errfix/reports.json, deduplicated by normalized signature (numbers, hex ids, uuids and session ids collapsed). Known errors use exact Rust fast paths: automatic config edits with a timestamped backup and verification (dashboard bind refusal, unknown config key, plugin import error) and manual remedies recorded as needs-human (gateway port in use, provider 401/missing token, state.db replaced, live-voice auth, retained profile workers). Other errors spawn a Hermes agent run (`hermes -z SPEC.md`) with a strict work order; the agent writes RESULT.json and the CLI reconciles, re-checks the source and marks the report resolved only when the error is gone. Ships an OG Hermes plugin (slash /errors, hermes errfix, dashboard routes GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, POST /api/plugins/errfix/github, GET /api/plugins/errfix/jobs, dashboard page /errors, native desktop page + Report errors sidebar row, auto triggers), a Rust Hermes Report errors screen, hermes-tui-rs /errors, and a skill.",
         "why_it_exists": "Hermes errors are scattered across gateway.log, systemd journal, desktop logs, plugin discovery, config issues and doctor output, repeated hundreds of times per signature, with no single place to see them or fix them. errfix gives one deduplicated list, fixes common misconfigurations automatically with a backup and a verification step, and routes the rest to an agent with a strict diagnose-fix-verify contract and no access to secrets.",
         "who_uses_it": [
           "Hermes operators reporting and fixing errors (slash /errors, dashboard /errors page, desktop sidebar Report errors)",
@@ -1960,9 +1960,10 @@
           "text and JSON output of `errfix scan` / `errfix report <id>`",
           "~/.local/share/errfix/jobs.json and jobs/<id>/{SPEC.md,agent.log,RESULT.json}",
           "~/.local/share/errfix/backups/config.yaml.bak-errfix-<ts> before fast-path edits",
-          "plugin routes GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/{id}"
+          "sanitized GitHub issue or dedup comment created by `errfix github-report` via gh; github_issue_url stored on the error",
+          "plugin routes GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, POST /api/plugins/errfix/github, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/{id}"
         ],
-        "interfaces": "errfix scan [--json] [--offline] [--source NAME] | report <id> | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> --note; slash /errors; hermes errfix; dashboard /errors; desktop Report errors; skill engineering/errfix",
+        "interfaces": "errfix scan [--json] [--offline] [--source NAME] | report <id> | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> --note | github-report <id> [--repo owner/name] [--dry-run] [--json]; slash /errors; hermes errfix; dashboard /errors; desktop Report errors; skill engineering/errfix",
         "health_check": "errfix scan --offline --json && errfix fix --status --json",
         "install": "./install.sh",
         "depends_on": [],
@@ -2017,7 +2018,7 @@
         "schema": 1,
         "name": "community-build-rs",
         "tagline": "Community release loop for the Hermes stack: issues, feature and build requests become a master-brain plan, a branch, a gated PR and the next version.",
-        "what_it_is": "Rust crate and CLI `community-build` that runs the community loop: `scan` collects open GitHub issues plus open local errfix reports; `plan` sends the selected signals to the master brain (default Hermes profile API on 127.0.0.1:8642/v1, model hermes-agent) and validates the returned JSON plan (branch prefix, repo-relative paths, version bump, size limit); `build --apply` creates a feat/fix/docs branch, writes the planned files, runs cargo fmt, clippy -D warnings, test and doc, commits with a Conventional Commit, pushes and opens a PR with gh; `release --apply` bumps Cargo.toml and CHANGELOG, commits chore(release): vX.Y.Z, pushes main and the annotated tag so release.yml publishes the artifacts. Everything defaults to dry-run; failing gates stop before commit and exit 2.",
+        "what_it_is": "Rust crate and CLI `community-build` that runs the community loop: `scan` collects open GitHub issues plus open local errfix reports; `plan` builds a context pack (tracked file list, recent git log, real file contents at HEAD of referenced files), sends it with the selected signals to the master brain (default Hermes profile API on 127.0.0.1:8642/v1, model hermes-agent) and validates the returned structured JSON plan (full new file contents or unified diffs, commit message, cargo test commands; branch prefix, repo-relative paths, diff paths, version bump, size limit); diffs are checked with `git apply --check` and applied deterministically; `build --apply` creates a feat/fix/docs branch, writes the planned files, runs cargo fmt, clippy -D warnings, test and doc, commits with a Conventional Commit, pushes and opens a PR with gh; `release --apply` bumps Cargo.toml and CHANGELOG, commits chore(release): vX.Y.Z, pushes main and the annotated tag so release.yml publishes the artifacts. Everything defaults to dry-run; failing gates stop before commit and exit 2.",
         "why_it_exists": "Community bug reports, feature requests and build requests should reach a reviewed PR and a tagged release without the maintainer doing the bookkeeping by hand. The loop gives every repo one input path (issues + errfix reports), one planner (the master brain), one gate (fmt/clippy/test/doc), one PR and one release path, and never pushes main from build or force-pushes.",
         "who_uses_it": [
           "maintainers of Hermes-cli-rs repos turning issues and build requests into PRs and releases",
@@ -2034,6 +2035,8 @@
           "~/.local/share/community-build/signals.json (last scan)",
           "~/.local/share/community-build/plans/<id>.json (validated plan)",
           "~/.local/share/community-build/state.json (action records)",
+          "~/.local/share/community-build/agent-state.json (agent loop processed issues)",
+          "deploy/community-build-agent.{service,timer} installed to ~/.config/systemd/user via install-systemd; kill switch COMMUNITY_BUILD_KILL=1 or state/KILL",
           "branch + commits + PR in the target repo; tag vX.Y.Z for a release"
         ],
         "interfaces": {
@@ -2042,7 +2045,9 @@
             "community-build plan --repo OWNER/NAME --from-issues 12,34 [--local] [--note TEXT] [--json]",
             "community-build build --plan ID [--workdir DIR] [--apply] [--dry-run] [--no-pr] [--json]",
             "community-build release --repo OWNER/NAME [--bump patch|minor|major] [--apply] [--workdir DIR] [--json]",
-            "community-build status [--json]"
+            "community-build status [--json]",
+            "community-build agent [--repo OWNER/NAME]... [--apply] [--once|--watch] [--interval SECS] [--ci-timeout SECS] [--delegate auto|claude|codex|local] [--json]",
+            "community-build install-systemd [--enable] [--dir DIR]"
           ],
           "http": "none (loopback client only)",
           "plugins": [
