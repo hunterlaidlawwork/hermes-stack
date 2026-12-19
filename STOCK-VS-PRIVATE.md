@@ -5,12 +5,27 @@ machine-local seat stays private/local.
 
 ## Stock — public (ship with Hermes and Hermes-Agent-Rs)
 
-18 domain profiles. Any user can install them; no personal data, no business names, no personas.
+12 stock profiles. Any user can install them; no personal data, no business names, no personas.
 
-| Group | Profiles |
+| Profile | One-line job |
 |---|---|
-| Build & operate | repo-engineer, sysadmin, web-builder, local-models, red-team, orchestrator |
-| Knowledge work | 3d-print-lab, game-dev, researcher, writer, career, data-science, finance, legal, growth, creative, productivity, automation |
+| `repo-engineer` | Smallest working diff, tests that prove it, clean commit, green CI — Rust repos, code, tests, CI, git flow, releases. |
+| `sysadmin` | This Linux box: desktop, services, systemd, filesystem repair, containers, backups, mail triage, privileged ops. |
+| `web-builder` | Sites, landing pages and storefronts that ship: frontend, Cloudflare/Vercel deploys, design systems, browser QA. |
+| `local-models` | Local inference on this GPU: LittleBit and GGUF serving, VRAM planning, fine-tuning, RAG, model evals. |
+| `red-team` | Authorized pentests, threat models, security audits, exploit analysis and evidence-backed security reports. |
+| `orchestrator` | Multi-agent councils, delegation, shared lobbies, routing, parallel subagents, planning and hand-offs. |
+| `3d-print-lab` | CAD import, parametric Blender parts, printer ops, slicer profiles, mesh reverse engineering and printing. |
+| `game-dev` | Godot, Unity and three.js games; gameplay, shaders, multiplayer, builds, test captures, VR/Quest targets. |
+| `researcher` | Prior art, literature synthesis, knowledge-base loading, web and paper research, cited grounded reports. |
+| `writer` | Long-form prose, humanising drafts, songwriting, copy, UX microcopy and infographics. |
+| `career` | Job search, ATS resumes, auto-applications, outreach drafts, interview prep and follow-ups. |
+| `arena-storefront` | Shop products, pricing math, previews, listings, launch copy and storefront integrity. |
+
+Every stock SOUL carries: identity, when-to-use triggers, a numbered operating procedure, a
+default-load skill shortlist, output format, hand-off to the master brain with the owner map,
+guardrails (public-safe, secrets, licence, scope, never delete), anti-slop voice rules and 3–5
+example prompts — rendered from `soul` blocks in `assets/team.json` by `build-agents`.
 
 Source of truth: `hermes-powerkit/assets/team.json` (public repo).
 
