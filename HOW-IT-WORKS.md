@@ -12,6 +12,8 @@ below are relative to their part repo unless prefixed with `~`.
 > Public-safety note: host-specific names, addresses, tokens and profile names
 > are omitted on purpose; `~` and `<profile>` stand in for local values.
 
+<img src="docs/stack.svg" width="1200" alt="How the Hermes Rust stack fits together: clients talk to the Hermes gateway; every part is its own Rust repo, pinned by hermes-stack">
+
 **Git, CI and releases are standardised in [`GIT-STANDARD.md`](GIT-STANDARD.md).**
 Every part repo follows it: `main` only, Conventional Commits, CI gates (fmt, clippy
 `-D warnings`, `cargo test --locked`, release build), semver tag `vX.Y.Z` equal to
