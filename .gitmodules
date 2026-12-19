@@ -124,3 +124,7 @@
 	path = skill-router-rs
 	url = https://github.com/Hermes-cli-rs/skill-router-rs.git
 	branch = main
+[submodule "hermes-parity-rs"]
+	path = hermes-parity-rs
+	url = https://github.com/Hermes-cli-rs/hermes-parity-rs.git
+	branch = main

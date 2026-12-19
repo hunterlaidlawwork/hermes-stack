@@ -7,7 +7,7 @@
   "tagline": "One clone, every part \u2014 separate repos, visible folders",
   "repo": "https://github.com/Hermes-cli-rs/hermes-stack",
   "org": "Hermes-cli-rs",
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
   "canonical": {
     "manifest": "stack.json",
     "positioning": "POSITIONING.md",
@@ -2294,6 +2294,91 @@
         "repo": "https://github.com/Hermes-cli-rs/skill-router-rs"
       },
       "license": "MIT OR Apache-2.0"
+    },
+    {
+      "name": "hermes-parity-rs",
+      "status": "live",
+      "tier": "addon",
+      "install_order": 32,
+      "role": "parity agent group: capability snapshot, parity matrix across every Hermes version, per-version builder agents, check/build/release, timer",
+      "why": "Every Hermes version (official Hermes desktop/CLI/mobile, Rust Hermes desktop/Android, hermes-tui-rs) is supposed to be equal, but capability gaps drift silently across six codebases. A standing group with one builder agent per surface, one evidence-based matrix and one timer turns parity into a measured, repeatable loop instead of a manual audit.",
+      "repo": "https://github.com/Hermes-cli-rs/hermes-parity-rs",
+      "path": "hermes-parity-rs",
+      "docs": "README.md",
+      "binary": "hermes-parity",
+      "hub": null,
+      "contract": "CLI snapshot [--json] | matrix [--out FILE] | check --all [--json] [--no-fail] (exit 1 on gaps) | build --all [--dry-run|--apply] [--surface S]... [--capability C]... [--max N] [--delegate hermes|claude|codex] | release --all [--dry-run|--apply] | tick [--fix] [--apply] | team | status | report | install-systemd [--enable] [--interval daily|hourly|15min]; dry-run default, build --apply dispatches the surface builder agent via hermes -z with argv only, kill switch HERMES_PARITY_KILL or ~/.local/share/hermes-parity/KILL; no HTTP listener; OG plugin parity: slash /parity, hermes parity, dashboard /parity; skill engineering/hermes-parity; state ~/.local/share/hermes-parity/.",
+      "submodule_sha": "893b0d4a68a88afd696936ea6af67bc3a2b780e8",
+      "self_url": "https://github.com/Hermes-cli-rs/hermes-parity-rs/blob/main/stack-part.json",
+      "self": {
+        "schema": 1,
+        "name": "hermes-parity-rs",
+        "tagline": "Standing parity agent group for every Hermes version: capability snapshot, parity matrix across Rust desktop/Android, TUI and OG desktop/CLI/mobile, per-version builder agents, check/build/release, timer.",
+        "what_it_is": "Rust crate and CLI `hermes-parity` that introspects every Hermes surface on the machine (Rust Hermes Screen enum and src/*.rs, hermes-tui-rs commands, OG desktop routes/settings/plugins, OG CLI commands, OG TUI slash commands, installed plugins/skills, loopback dashboard health and gateway model list), evaluates a canonical 47-capability catalog into a versioned parity matrix (`parity.json` + `REPORT.md`), turns every missing/partial cell into a work order for the owning builder agent and, with `--apply`, dispatches that agent (`hermes -z`, `claude -p` or `codex exec`). Ships a team spec of eight agents (rust-desktop-builder, rust-android-builder, rust-ios-builder, tui-builder, og-desktop-builder, og-cli-builder, gateway-provider-builder, parity-auditor coordinator), `check --all` that fails when any version lacks a capability, `release --all` all-hardware tag preflight/apply, and a daily systemd user timer (`tick --fix --apply`).",
+        "why_it_exists": "Every Hermes version (official Hermes desktop/CLI/mobile and Rust Hermes desktop/Android plus hermes-tui-rs) is supposed to be equal, but capability gaps drift silently across six codebases. A standing group with one builder per surface, one evidence-based matrix and one timer turns parity into a measured, repeatable loop instead of a manual audit.",
+        "who_uses_it": [
+          "maintainers of the Hermes versions and the hermes-stack",
+          "builder agents closing a capability gap on their own surface",
+          "operators keeping every version at parity with a timer and a human report"
+        ],
+        "inputs": [
+          "~/projects/hermes-mobile/src (Rust Hermes Screen enum, src/*.rs, prefs.rs)",
+          "~/Projects/hermes-tui-rs/src (commands, flags)",
+          "~/.hermes/hermes-agent/apps/desktop/src/app (routes, settings, dirs, keywords)",
+          "~/.hermes/hermes-agent (CLI --help, ui-tui slash commands, built-in plugins, plugin-catalog)",
+          "~/.hermes/plugins plus `hermes plugins list --json`",
+          "~/.hermes/config.yaml (webapp public_url; no secret values stored)",
+          "loopback GET http://127.0.0.1:9120/api/health and GET http://127.0.0.1:8642/v1/models (API_SERVER_KEY from env or ~/.hermes/.env, never printed)",
+          "~/.agents/skills (SKILL.md count)",
+          "assets/parity.json (capability catalog), assets/team.json (agent group)"
+        ],
+        "outputs": [
+          "~/.local/share/hermes-parity/snapshot.json (raw evidence + true facts)",
+          "~/.local/share/hermes-parity/parity.json and parity.json in the repo (versioned matrix)",
+          "~/.local/share/hermes-parity/REPORT.md (human summary and gap table)",
+          "~/.local/share/hermes-parity/jobs.json and jobs/<id>/WORKORDER.md (+ agent.log, RESULT.json)",
+          "tags vX.Y.Z pushed by `release --all --apply`",
+          "dashboard routes GET /api/plugins/parity/status, GET /api/plugins/parity/matrix, POST /api/plugins/parity/check, POST /api/plugins/parity/build"
+        ],
+        "interfaces": "hermes-parity snapshot|matrix|check --all|build --all [--dry-run|--apply]|release --all [--dry-run|--apply]|tick [--fix] [--apply]|team|status|report|install-systemd [--enable]; slash /parity; hermes parity ...; dashboard /parity; skill engineering/hermes-parity",
+        "health_check": "hermes-parity check --all --json --no-fail && hermes-parity status --json",
+        "install": "./install.sh",
+        "depends_on": [
+          "hermes",
+          "git",
+          "gh (release)"
+        ],
+        "used_by": [
+          "Hermes plugin parity (slash /parity, hermes parity, dashboard page and routes)",
+          "systemd user timer hermes-parity.timer",
+          "hermes-stack (submodule, install_order 29)",
+          "~/.hermes/teams/parity.json"
+        ],
+        "license": "MIT OR Apache-2.0",
+        "repo": "https://github.com/Hermes-cli-rs/hermes-parity-rs"
+      },
+      "license": "MIT OR Apache-2.0",
+      "what_it_is": "Rust crate and CLI `hermes-parity` that introspects every Hermes surface on the machine (Rust Hermes Screen enum and src/*.rs, hermes-tui-rs commands, OG desktop routes/settings/plugins, OG CLI commands, OG TUI slash commands, installed plugins/skills, loopback dashboard health and gateway model list), evaluates a canonical 47-capability catalog into a versioned parity matrix (`parity.json` + `REPORT.md`), turns every missing/partial cell into a work order for the owning builder agent and, with `--apply`, dispatches that agent (`hermes -z`, `claude -p` or `codex exec`). Ships a team spec of eight agents (rust-desktop-builder, rust-android-builder, rust-ios-builder, tui-builder, og-desktop-builder, og-cli-builder, gateway-provider-builder, parity-auditor coordinator), `check --all` that fails when any version lacks a capability, `release --all` all-hardware tag preflight/apply, and a daily systemd user timer (`tick --fix --apply`).",
+      "outputs": [
+        "~/.local/share/hermes-parity/snapshot.json (raw evidence + true facts)",
+        "~/.local/share/hermes-parity/parity.json and parity.json in the repo (versioned matrix)",
+        "~/.local/share/hermes-parity/REPORT.md (human summary and gap table)",
+        "~/.local/share/hermes-parity/jobs.json and jobs/<id>/WORKORDER.md (+ agent.log, RESULT.json)",
+        "tags vX.Y.Z pushed by `release --all --apply`",
+        "dashboard routes GET /api/plugins/parity/status, GET /api/plugins/parity/matrix, POST /api/plugins/parity/check, POST /api/plugins/parity/build"
+      ],
+      "interfaces": "hermes-parity snapshot|matrix|check --all|build --all [--dry-run|--apply]|release --all [--dry-run|--apply]|tick [--fix] [--apply]|team|status|report|install-systemd [--enable]; slash /parity; hermes parity ...; dashboard /parity; skill engineering/hermes-parity",
+      "inputs": [
+        "~/projects/hermes-mobile/src (Rust Hermes Screen enum, src/*.rs, prefs.rs)",
+        "~/Projects/hermes-tui-rs/src (commands, flags)",
+        "~/.hermes/hermes-agent/apps/desktop/src/app (routes, settings, dirs, keywords)",
+        "~/.hermes/hermes-agent (CLI --help, ui-tui slash commands, built-in plugins, plugin-catalog)",
+        "~/.hermes/plugins plus `hermes plugins list --json`",
+        "~/.hermes/config.yaml (webapp public_url; no secret values stored)",
+        "loopback GET http://127.0.0.1:9120/api/health and GET http://127.0.0.1:8642/v1/models (API_SERVER_KEY from env or ~/.hermes/.env, never printed)",
+        "~/.agents/skills (SKILL.md count)",
+        "assets/parity.json (capability catalog), assets/team.json (agent group)"
+      ]
     }
   ]
 }
