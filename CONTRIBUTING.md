@@ -21,3 +21,4 @@ One stack, parts separate in the `hermes-stack` umbrella repo.
    `sh -n` on shell scripts and `cargo test --locked` in `hermes-stack`.
 8. Branches, CI gates, tags, releases and repo settings are fixed by
    [`GIT-STANDARD.md`](GIT-STANDARD.md). Read it before changing a workflow or cutting a release.
+
