@@ -22,6 +22,25 @@ is SOUL #79 (releases) and #80 (git standard) in `hermes-powerkit/assets/SOUL.md
 
 ---
 
+## Universal icons and agent images
+
+Every app icon, PWA icon, favicon and agent image in the stack is derived from the same
+reference drawing (`bot-avatars-rs/assets/reference-ink-crown.png`) — never hand-drawn per app:
+
+- **App icons, PWA icons, favicons:** `bot-avatars app-icon [--ref IMG] --out DIR [--sizes N,N] [--favicon]`
+  — tight head crop on a dark `#0b0b0f` rounded square with a subtle ring; writes Android mipmaps +
+  adaptive foreground, `icon-1024..48.png`, `apple-touch-icon.png`, `hermes.png`, `icon.ico`,
+  `icon.icns`, `favicon.ico`/`favicon-32.png`/`favicon.svg`.
+- **Agent / profile portraits:** `bot-avatars install` / `sheet` (realistic-anime style by
+  default) from the same reference drawing.
+
+Generated this way: Hermes-Agent-Rs (Android, desktop, Windows, macOS PNGs), OG Hermes desktop
+(`apps/desktop` icons), Jarvis VR PWA, LittleBit PWA, powerkit hub + Android, the Hermes-cli-rs
+profile README, Demiurge. Any new app icon, favicon or agent image must come from that source via
+that command.
+
+---
+
 ## 1. Component map and every link
 
 ```text
