@@ -102,9 +102,9 @@
 	branch = main
 [submodule "token-spend-rs"]
 	path = token-spend-rs
-	url = git@github.com:Hermes-cli-rs/token-spend-rs.git
+	url = https://github.com/Hermes-cli-rs/token-spend-rs.git
 	branch = main
 [submodule "errfix-rs"]
 	path = errfix-rs
-	url = git@github.com:Hermes-cli-rs/errfix-rs.git
+	url = https://github.com/Hermes-cli-rs/errfix-rs.git
 	branch = main

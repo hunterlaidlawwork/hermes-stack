@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "3865b153d8d49b1c7d43cfbccff5ad170134b15b",
+      "submodule_sha": "0235670d0949bcf3ae83a302505729d3cc0aa0f2",
       "self_url": "https://github.com/Hermes-cli-rs/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -592,7 +592,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "c13a2648a18cb4c9af73cb61e5f803d7833c36a3",
+      "submodule_sha": "b960e5e62acd83c67b7e9a37de5b1d8697456026",
       "self_url": "https://github.com/Hermes-cli-rs/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -663,7 +663,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI shaded procedural portraits + realistic-anime AI prompts + AI backends + Hermes profile avatar install + app-icon sets.",
-      "submodule_sha": "cd2dd0bd634daa62c72c886e872b88d74dfa8a36",
+      "submodule_sha": "77044933e113a2aa4203d952d75d6a9f61ddf1ee",
       "self_url": "https://github.com/Hermes-cli-rs/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -694,7 +694,7 @@
             "bot-avatars install [--profile NAME] [--dry-run] [--ai] [--style realistic-anime|ink]",
             "bot-avatars grid --dir DIR --out PNG",
             "bot-avatars reference [--out PNG]",
-            "bot-avatars app-icon [--ref IMG] --out DIR [--crop x,y,w,h] [--bg HEX] [--ring HEX]",
+            "bot-avatars app-icon [--ref IMG] --out DIR [--crop x,y,w,h] [--sizes N,N] [--favicon] [--bg HEX] [--ring HEX]",
             "bot-avatars profiles"
           ],
           "http": [],
