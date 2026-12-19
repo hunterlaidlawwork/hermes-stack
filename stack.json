@@ -2466,7 +2466,7 @@
       "binary": "skill-review",
       "hub": null,
       "contract": "CLI skill-review status [--skill NAME] | snapshot SKILL | diff SKILL [--against DIGEST|current] | approve SKILL --digest D [--force-protected] | reject SKILL --digest D | rollback SKILL [--digest D] [--yes] | protect SKILL [--off] | revisions [SKILL] | audit (--json everywhere, --root DIR repeatable, --store DIR; digest = SHA-256 over sorted paths+sizes+contents; approve requires a snapshot and refuses stale_revision; rollback plans by default, --yes snapshots current, moves removed files to attic/<skill>/<timestamp>/, writes atomically and re-hashes verified; store 0600; status approved|drift|pending|rejected|protected-changed); plugin skill-review (slash /skill-review, hermes skill-review, GET /api/plugins/skill-review/status|revisions|audit, POST /api/plugins/skill-review/snapshot|diff|approve|reject|rollback|protect, dashboard page /skill-reviews, desktop Skill reviews sidebar row, auto triggers); skill engineering/skill-review.",
-      "submodule_sha": "0197adaf5d26c11a9b0dc3e43df332ffb24353a6",
+      "submodule_sha": "a2b7a6bdef38f4115bc735aa82d31aac546f3a95",
       "self_url": "https://github.com/Hermes-cli-rs/skill-review-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
