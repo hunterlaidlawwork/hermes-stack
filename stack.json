@@ -38,7 +38,7 @@
         "note": "hermes-powerkit checks :8788 in stack-status"
       },
       "contract": "CLI writes SOUL/rules/profiles/packs/skills; stack-status [--json]; no HTTP listener itself (hub :8788 is powerkit-android).",
-      "submodule_sha": "ab2543ff63aae3b7485630ef7528c76eee3c1522",
+      "submodule_sha": "cfd166324142edf8701608284b8e20e117c4025e",
       "self_url": "https://github.com/Hermes-cli-rs/hermes-powerkit/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1438,7 +1438,7 @@
         "note": "WebSocket protocol 1 at /ws; ?token=... or Authorization: Bearer when a token is configured; a non-loopback bind without a token is refused; no TLS in this build"
       },
       "contract": "CLI chat|classify|speech|routes|brain show|check|hermes check|sessions|serve|probe; WS ws://127.0.0.1:7777/ws frames hello/say/utterance/spoke/stop/ping -> welcome/client/transcript/intent/reply/listening/notice/error/pong plus additive 0.3.0 hermes_sessions/open/chat/new/skills and apps_list/open -> hermes_status/sessions/messages/delta/reply/skills/error and apps/apps_opened; Hermes gateway bridge GET /api/health, GET /api/sessions, GET /api/sessions/{id}/messages, POST /api/sessions, POST /api/sessions/{id}/chat/stream (SSE), GET /api/skills with token from JARVIS_HERMES_TOKEN or ~/.hermes/webapp/deployment-token; craft-bridge apps --json and craft-bridge open <installed slug> only; optional brain bridge POST {JARVIS_BRAIN_URL}/chat/completions and GET /models (env JARVIS_BRAIN_URL/MODEL/KEY/TIMEOUT); flags --mock --web --hermes-url --hermes-token --no-hermes --no-apps --token; installable WebXR PWA (manifest.webmanifest, sw.js, icon-192/512.png); skill engineering/jarvis-vr.",
-      "submodule_sha": "2edac850b2522baf40881e3bcc737e09b1423119",
+      "submodule_sha": "705bbbfc82b2679f93d46d3b775326fbb48373be",
       "self_url": null,
       "self": {
         "schema": 1,
