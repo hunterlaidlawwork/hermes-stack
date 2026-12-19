@@ -121,7 +121,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "c28ad0e79b97f0babe4b9c6d36d31b730c49a998",
+      "submodule_sha": "2bc5a2f604a8c6f6c70104dd93c1c2de5138ee50",
       "self_url": "https://github.com/Hermes-cli-rs/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -202,7 +202,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "f2548f174f74b4549bd0e62807c0f259e627cf5f",
+      "submodule_sha": "2bf1a52c9faf668918cb13a0ac74a1ad34de398c",
       "self_url": "https://github.com/Hermes-cli-rs/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -273,7 +273,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "31e19e41079b83bc3d4844aba3ad210a37b332a4",
+      "submodule_sha": "9cc724872b8e44696d092a8a315f2a4d9b7e3f1a",
       "self_url": "https://github.com/Hermes-cli-rs/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -350,7 +350,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "727f2d558f1c3b86566c8ad7c648b24475f45828",
+      "submodule_sha": "f93f9539a4b94c94683a143ae45c62f33cae6b8a",
       "self_url": "https://github.com/Hermes-cli-rs/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -414,7 +414,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "dc1fdee4372ec609cdc3b479e247d6aef3f5f95c",
+      "submodule_sha": "4ce1a666172db979aaedd2f1e7b3246f4b1bf7ac",
       "self_url": "https://github.com/Hermes-cli-rs/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -466,7 +466,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "8d2c665223766d4a4a0ddf8d2497b59074a3aa1d",
+      "submodule_sha": "b108d1e4de8fd48624231e35aa4610306abaab99",
       "self_url": "https://github.com/Hermes-cli-rs/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -526,7 +526,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "9202717d72172cdc78d84bc0b25e09b8110ecaad",
+      "submodule_sha": "f5b9467b98ac9dc4b15ca35dc9006985d240755d",
       "self_url": "https://github.com/Hermes-cli-rs/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -592,7 +592,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "84bd28c0ce877c5be4e7a1bebad902f58cce762d",
+      "submodule_sha": "0f1b3aec7a74d515e97039e269b91057a470e7f6",
       "self_url": "https://github.com/Hermes-cli-rs/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -663,7 +663,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI shaded procedural portraits + realistic-anime AI prompts + AI backends + Hermes profile avatar install + app-icon sets.",
-      "submodule_sha": "8c3ce67f519929aae055cebc5b0db9d99163a307",
+      "submodule_sha": "a699beb713af3eda01cfe8b689ab1171589f49e1",
       "self_url": "https://github.com/Hermes-cli-rs/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
