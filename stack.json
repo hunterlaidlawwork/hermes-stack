@@ -2737,7 +2737,7 @@
       "binary": "verified-core",
       "hub": null,
       "contract": "stdin v1 request (WIRE.md: VC1 ARGV, CONFIRM, ALLOW hex names, ARGC, hex args) -> one line ALLOW | CONFIRM reason | REFUSE code | ERR code; malformed input never yields ALLOW; input over 1 MiB is ERR too_large; Rattle core built by rattle/build.sh (RATTLE_HOME) and checked by rattle/check.sh against 104 vectors + 5000-request differential.",
-      "submodule_sha": "97c29da4317a6fd01d65fc4a3c7937cb71560160",
+      "submodule_sha": "aa820379b79304c629f3308ad2e902bcd819ebf6",
       "self_url": "https://github.com/Hermes-cli-rs/verified-core-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
