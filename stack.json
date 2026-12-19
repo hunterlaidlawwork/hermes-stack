@@ -121,7 +121,7 @@
         "seats": "http://127.0.0.1:8081/v1 (first multi seat, OpenAI-compatible)"
       },
       "contract": "CLI + hub :11437 (/api/health, /api/status, /api/reflex/evaluate, /api/chat_proxy) + seats 8081+ /v1; abstains until a skill is trained and verified.",
-      "submodule_sha": "171e04116538bd93244218422b6494e038a79dd3",
+      "submodule_sha": "c28ad0e79b97f0babe4b9c6d36d31b730c49a998",
       "self_url": "https://github.com/Hermes-cli-rs/littlebit-hermes-rs/blob/main/stack-part.json",
       "self": {
         "name": "littlebit-hermes-rs",
@@ -202,7 +202,7 @@
         "events": "/api/events"
       },
       "contract": "CLI + board HTTP :8787 (/lobby, /api/events); lobby group ask --json runs `hermes -p PROFILE chat` with argv only, loops --until-done rounds on chair VERDICT/GAPS/NEXT with --done/--max-rounds/--digest-chars/--budget-tokens/--max-seconds/--fast and writes a receipt.",
-      "submodule_sha": "b0a9fa5b2c8179d0c18c9dae9489fc3f56f7a36c",
+      "submodule_sha": "f2548f174f74b4549bd0e62807c0f259e627cf5f",
       "self_url": "https://github.com/Hermes-cli-rs/lobby-multiplayer-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-multiplayer-rs",
@@ -273,7 +273,7 @@
         "health_note": "token-gated page; every route except the token path is 404"
       },
       "contract": "CLI + token-gated HTTP /t/<token> and POST /t/<token>/key; writes keys to ~/.hermes/.env (0600); council prints SINGLE-MODEL unless 2+ seats answer, runs --until-done verdict rounds with caps, and --json prints receipt metrics.",
-      "submodule_sha": "a79511a412df948d8dcd1a0f4c1c8611602e6d59",
+      "submodule_sha": "31e19e41079b83bc3d4844aba3ad210a37b332a4",
       "self_url": "https://github.com/Hermes-cli-rs/free-council-rs/blob/main/stack-part.json",
       "self": {
         "name": "free-council-rs",
@@ -350,7 +350,7 @@
         ]
       },
       "contract": "HTTP server on :8790: GET /, GET /health, POST /ask, GET /api/group, GET /api/receipts; calls installed lobby group ask --json with argv only; optional --token.",
-      "submodule_sha": "5be83cde4219d8847bfc55f5bb8c0e2e183a2c29",
+      "submodule_sha": "727f2d558f1c3b86566c8ad7c648b24475f45828",
       "self_url": "https://github.com/Hermes-cli-rs/lobby-hub-rs/blob/main/stack-part.json",
       "self": {
         "name": "lobby-hub-rs",
@@ -414,7 +414,7 @@
       "binary": "hermes-tui",
       "hub": null,
       "contract": "Terminal UI; spawns `hermes -p PROFILE chat --format stream-json` via argv and reads stack health on :8788, :8790, littlebit :11437 and the free-council page port.",
-      "submodule_sha": "c3307427b0d44f9ca79b39ba3d686bbc17608883",
+      "submodule_sha": "dc1fdee4372ec609cdc3b479e247d6aef3f5f95c",
       "self_url": "https://github.com/Hermes-cli-rs/hermes-tui-rs/blob/main/stack-part.json",
       "self": {
         "name": "hermes-tui-rs",
@@ -466,7 +466,7 @@
       "binary": "research-worker",
       "hub": null,
       "contract": "CLI run/plan/teach/cron; writes ~/.local/share/researcher-loop/library/<date>/ and datasets/researcher-<date>.jsonl; teach invokes littlebit distill build.",
-      "submodule_sha": "bfa043dd668dab8f8799079f2e4f9eeee5252bea",
+      "submodule_sha": "8d2c665223766d4a4a0ddf8d2497b59074a3aa1d",
       "self_url": "https://github.com/Hermes-cli-rs/researcher-loop-rs/blob/main/stack-part.json",
       "self": {
         "name": "researcher-loop-rs",
@@ -526,7 +526,7 @@
       "binary": "audit-agent",
       "hub": null,
       "contract": "CLI scan/repo/stack/taste; non-zero exit on failing category; stack --json checks binaries, subcommands, hub /health on 8788/8790, free-council :37905 and systemd user units.",
-      "submodule_sha": "0b2f6cc6a7ac970212d0af904f708871a5643b18",
+      "submodule_sha": "9202717d72172cdc78d84bc0b25e09b8110ecaad",
       "self_url": "https://github.com/Hermes-cli-rs/audit-agent-rs/blob/main/stack-part.json",
       "self": {
         "name": "audit-agent-rs",
@@ -592,7 +592,7 @@
         ]
       },
       "contract": "std-only HTTP hub on :8788 with 12 fixed argv actions + native Rust/egui Android app; optional Lobby Group screen calls lobby-hub :8790 /ask.",
-      "submodule_sha": "b960e5e62acd83c67b7e9a37de5b1d8697456026",
+      "submodule_sha": "84bd28c0ce877c5be4e7a1bebad902f58cce762d",
       "self_url": "https://github.com/Hermes-cli-rs/powerkit-android/blob/main/stack-part.json",
       "self": {
         "name": "powerkit-android",
@@ -663,7 +663,7 @@
       "binary": "bot-avatars",
       "hub": null,
       "contract": "CLI shaded procedural portraits + realistic-anime AI prompts + AI backends + Hermes profile avatar install + app-icon sets.",
-      "submodule_sha": "77044933e113a2aa4203d952d75d6a9f61ddf1ee",
+      "submodule_sha": "8c3ce67f519929aae055cebc5b0db9d99163a307",
       "self_url": "https://github.com/Hermes-cli-rs/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -723,7 +723,7 @@
       "binary": "platform-dev",
       "hub": null,
       "contract": "CLI doctor|targets + android list-avds|devices|boot|install|logcat|shot|shell|ndk-env|gradle|scrcpy + phone devices|launch|mirror|reverse|screenshot|logcat|wireless-pair|install-apk + apple check|sim list|sim boot|sim screenshot|sim install|sim launch|sim shutdown|scaffold + apple vm create|run|list|stop|screenshot + apple cross + windows setup-gnu|cross|run-wine + windows vm create|run|list|stop|screenshot|share|exec|smoke-test + linux vm list|create|run|check + linux container run|list|stop + skill list|print <platform>|install [platform]; JSON where supported; exit 0 ok, 1 failure, 2 usage, 3 unsupported on this host. Hermes plugin phone: /phone, hermes phone, /api/plugins/phone/status|devices|launch|mirror|reverse|screenshot|logcat|wireless-pair|install-apk, /phone page + sidebar entry, native desktop plugin.",
-      "submodule_sha": "fcdb1a7cdf16d4611a1b68205c202a1e7f94ce4d",
+      "submodule_sha": "2ddb82b1763fb94c60349c6ba92cb3f49a60cafb",
       "self_url": "https://github.com/Hermes-cli-rs/platform-dev-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -801,7 +801,7 @@
       "binary": "claude-ref",
       "hub": null,
       "contract": "CLI inventory|import|export|doctor|clean-room (--json where supported; exit 0 ok, 1 failure, 2 usage); Hermes plugin /claude-ref + hermes claude-ref + GET /api/plugins/claude-ref/inventory, POST /api/plugins/claude-ref/import|export with validated fixed argv; clean-room notice; no network.",
-      "submodule_sha": "67da46478a0fd1a74263c82b327199c4232fd3e0",
+      "submodule_sha": "b0c595142e76829d4d3d375f7f9773a755325aa2",
       "self_url": "https://github.com/Hermes-cli-rs/config-ref-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -867,7 +867,7 @@
       "binary": "license-guard",
       "hub": null,
       "contract": "CLI check/ask/init/rules/skill print; exit 0 pass, 1 policy violation, 2 usage error; no HTTP; cargo metadata offline only.",
-      "submodule_sha": "186ff5c74a2a80ea7d5c64bb6d5573a9a1cf24db",
+      "submodule_sha": "93247591ab77a27f3583596960baaaa9530b6ce2",
       "self_url": "https://github.com/Hermes-cli-rs/license-guard-rs/blob/main/stack-part.json",
       "self": {
         "name": "license-guard-rs",
@@ -933,7 +933,7 @@
         "note": "loopback only; token required on every route except /health"
       },
       "contract": "CLI serve|call|status|policy|receipts; HTTP 127.0.0.1:8786 GET /health, POST /exec {argv, cwd?, timeout_ms?, confirm?} -> {exit_code, stdout, stderr, receipt_id}, GET /receipts?limit=N, GET /policy; token via X-Host-Exec-Token from ~/.config/hermes-hubs/host-exec.token (0600); default-deny allowlist, cwd jail under ~/projects and ~/.hermes, forbidden patterns, confirm-gated destructive verbs, JSONL receipts; Hermes plugin host-exec (/hostexec, GET /api/plugins/host-exec/status, POST /api/plugins/host-exec/exec); skill engineering/host-exec.",
-      "submodule_sha": "01e19b84727e848e941621d1fe6342683fa41c7f",
+      "submodule_sha": "0d9556093e3effbbaaddc4ae60ed5a1df6ac1402",
       "self_url": "https://github.com/Hermes-cli-rs/host-exec-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1003,7 +1003,7 @@
       "binary": "claude-code-rs",
       "hub": null,
       "contract": "CLI claude-code-rs [-p PROMPT] [--model M] [--permission-mode default|plan|acceptEdits|bypassPermissions] [--resume ID|--continue] [--cwd DIR] [--max-turns N] [--output-format text|json]; ACP server claude-code-rs acp [--model M] [--permission-mode MODE] [--max-turns N] over stdio (initialize, session/new, session/prompt with session/update, session/cancel, session/set_config_option|set_model, newline JSON-RPC 2.0); REPL slash commands /help /clear /compact /cost /doctor /resume /model; exit 0 ok, 1 error (incl. max-turns in print mode); reads ~/.claude settings/memory/commands/agents/skills read-only and writes JSONL transcripts under ~/.claude-code-rs; network only to the configured Messages API base URL; bundled local mock server for offline tests.",
-      "submodule_sha": "a1eedcff50535a0bfea5fb18b31bd4c9d944a60e",
+      "submodule_sha": "e45dfb00fa6801c0368fb53acacf5e24e6a22acb",
       "self_url": "https://github.com/Hermes-cli-rs/agent-cli-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1075,7 +1075,7 @@
       "binary": "imgrid",
       "hub": null,
       "contract": "CLI cut|pack|prompt|text|savings (JSON reports; every token figure is a labelled estimate, not a measurement; no HTTP listener, no network); cut splits a grid sheet into tile-r{row}c{col}.png with per-tile border-colour trim; pack tiles images into one sheet; prompt prints a grid prompt; text renders text to PNG (bundled 5x7 bitmap font or TTF); savings estimates reading tokens, generations N->1 and text-vs-grid cost; Hermes plugin imgrid (/imgrid, hermes imgrid, GET /api/plugins/imgrid/status, POST cut|pack|prompt|text|savings; fixed argv); skill engineering/imgrid; IMGRID_BIN overrides the binary.",
-      "submodule_sha": "203d2ebf9e7f29087bd5ba650d1d7efdddf28d2b",
+      "submodule_sha": "04fd6c778cfe3583dcdbc6a5cfdbceb2e7050a64",
       "self_url": "https://github.com/Hermes-cli-rs/imgrid-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1778,7 +1778,7 @@
       "binary": "craft-bridge",
       "hub": null,
       "contract": "CLI craft-bridge apps|open|call|methods|run|shot|cli; loopback 127.0.0.1 JSON-lines control with per-app auth shapes (per-request token/key, connection auth frame, HMAC-SHA256 auth.challenge, none) and auto-fallback; tokens in 0600 files only; open extracts the AppImage, passes --control + --control-token-file/env token + --automation-read-root/--automation-write-root (texture --read-root/--write-root); cli runs headless <app>-cli; Hermes plugin rustadobe (/adobe, hermes rustadobe, GET /api/plugins/rustadobe/apps, GET /methods?app=, POST /call, POST /open; fixed argv); skill creative/rust-adobe; CRAFT_BRIDGE_BIN overrides the binary.",
-      "submodule_sha": "a7d7434d0ec45f2907037d953a66ce32d5083941",
+      "submodule_sha": "7d75cec52a0b1a12e24790d15a4419b551e3998f",
       "self_url": "https://github.com/Hermes-cli-rs/artbridge-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1846,7 +1846,7 @@
       "binary": "spend",
       "hub": null,
       "contract": "CLI spend scan [--json] [--offline] | report [--since 1d|7d|30d|12h|YYYY-MM-DD] [--by model|provider|profile|session|day|source] [--json] | savings [--since] [--json] | chart [--since] [--json] | prices [--json] [--prices FILE] | live | gui; exit 0 ok, 1 error, 2 bad args, 3 budget breached; store ~/.local/share/spend-rs/usage.db (SQLite, idempotent by (source,id)); budget ~/.config/spend-rs/config.json (daily_usd, monthly_usd, warn_pct); embedded price table data/prices.json (recorded Hermes costs win, estimates labelled); Hermes plugin spend (/spend, /spend savings, hermes spend, GET /api/plugins/spend/report|summary|savings|chart, POST /api/plugins/spend/scan, auto triggers [token cost, spending, usage, how much did i spend, cost analysis, budget]); skill engineering/spend; Rust Hermes screen Spend.",
-      "submodule_sha": "db8d109901f7e5172a8d21857d4fd4f1febb3189",
+      "submodule_sha": "af59fe9c7f0c87809fe5976c78df18cc2b3f9bfe",
       "self_url": "https://github.com/Hermes-cli-rs/token-spend-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
@@ -1930,7 +1930,7 @@
       "binary": "errfix",
       "hub": null,
       "contract": "CLI errfix scan [--json] [--offline] [--source NAME] | report <id> [--json] | fix <id>|--all [--dry-run] [--yes] | fix --status | fastpaths [--json] | resolve <id> [--note TEXT]; exit 0 ok, 1 runtime error, 2 unknown id/usage, 4 confirmation required; store ~/.local/share/errfix/reports.json + jobs.json (atomic 0600); backups ~/.local/share/errfix/backups/; sources gateway.log, journalctl hermes-gateway, hermes-rs-desktop.log, plugins list failures, /api/config/issues (loopback), powerkit doctor, stack-sync check, optional adb logcat; fast paths dashboard-bind-refusal, unknown-config-key, plugin-import-error, plugin-manifest-field (auto config/plugin.yaml edit with backup+verify), gateway-port-in-use, missing-token, state-db-replaced, live-voice-auth, profile-workers-retained (manual remedy); agent work order SPEC.md + RESULT.json via hermes -z; plugin errfix (/errors, hermes errfix, GET /api/plugins/errfix/errors, POST /api/plugins/errfix/fix, GET /api/plugins/errfix/jobs, GET /api/plugins/errfix/report/<id>, dashboard page /errors, desktop page + Report errors sidebar row, auto triggers [error, errors, bug, crash, broken, fix, report errors]); skill engineering/errfix; Rust Hermes Screen::ErrFix; hermes-tui-rs /errors.",
-      "submodule_sha": "4b1ce843dde59e10ca083d5054bb829329a30036",
+      "submodule_sha": "7041ddc7b1bb8eaef3e4e03757334381bf0c65c2",
       "self_url": "https://github.com/Hermes-cli-rs/errfix-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
