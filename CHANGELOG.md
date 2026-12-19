@@ -2,6 +2,20 @@
 
 All notable changes to `hermes-stack` are recorded here.
 
+## Unreleased — docs
+
+- `SETUP-PROMPT.md`: a copy-paste prompt for a fresh Hermes session plus numbered human
+  steps — clone the stack at the latest release, port prior AI data with `hermes-port`
+  (`scan → plan → apply → rebuild-plan → rebuild`, copies only, keys masked), register a
+  Hermes profile as an OpenAI-compatible provider (`providers:` keys), rebuild old projects
+  as private Rust repos, install the Android app, verify (`doctor`, `stack-status`,
+  `guard` IN SYNC, `stack-sync check`) and roll back.
+- `PHONE-WALKTHROUGH.md`: Android setup in full — developer options and USB debugging,
+  `adb devices`, wireless debugging (`adb pair` / `adb connect`, `adb tcpip 5555`), release
+  APK install, one Hermes per device, gateway URL + token, screencap/logcat, optional
+  Quest/Jarvis, troubleshooting.
+- README "Start here" and Docs link both files.
+
 ## 0.1.0 — 2026-12-18
 
 - Initial umbrella repo: live parts as git submodules, each in a visible folder.

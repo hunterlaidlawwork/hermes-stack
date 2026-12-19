@@ -21,6 +21,13 @@
 > for the full system map and the [parts table](#parts) for what each part does.
 > Want the app? [Hermes-Agent-Rs](https://github.com/Hermes-cli-rs/Hermes-Agent-Rs) is the desktop + Android
 > client; [hermes-powerkit](https://github.com/Hermes-cli-rs/hermes-powerkit) is the setup and control plane.
+>
+> **Setting up a new machine?** Paste [SETUP-PROMPT.md](SETUP-PROMPT.md) into a fresh Hermes session: one
+> prompt clones the stack at the latest version, ports every prior AI artefact with `hermes-port`
+> (copies only), wires a Hermes profile up as a provider, rebuilds old projects as private Rust repos
+> and walks the phone through the install.
+> **Phone only?** [PHONE-WALKTHROUGH.md](PHONE-WALKTHROUGH.md) has every tap and every `adb` command —
+> USB, wireless debugging, the release APK, the gateway token, screencap and logcat.
 
 ## About
 
@@ -171,6 +178,8 @@ hermes-stack/
 
 ## Docs
 
+- [SETUP-PROMPT.md](SETUP-PROMPT.md) — the copy-paste prompt + numbered human steps for a new machine
+- [PHONE-WALKTHROUGH.md](PHONE-WALKTHROUGH.md) — Android: developer options, USB + wireless debugging, APK, gateway, logs
 - [GIT-STANDARD.md](GIT-STANDARD.md) — branches, commits, CI gates, semver tags, releases, branch protection
 - [HOW-IT-WORKS.md](HOW-IT-WORKS.md) — full system map and fact-check ledger
 - [POSITIONING.md](POSITIONING.md) — why this stack is better
