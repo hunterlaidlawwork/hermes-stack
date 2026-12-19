@@ -1,7 +1,7 @@
 {
   "schema": 1,
   "name": "hermes-stack",
-  "version": "0.2.0",
+  "version": "0.4.0",
   "target": "Rust 2021",
   "license": "MIT OR Apache-2.0",
   "tagline": "One clone, every part — separate repos, visible folders",
@@ -655,22 +655,22 @@
       "status": "live",
       "tier": "addon",
       "install_order": 10,
-      "role": "procedural + photoreal avatar generator",
-      "why": "Realistic studio-portrait bot avatars from one reference drawing: photoreal AI image-to-image (reference as identity anchor), a deterministic shaded procedural renderer, realistic prompt templates, and Hermes profile install; published as a submodule.",
+      "role": "procedural + realistic-anime avatar generator",
+      "why": "Realistic-anime key-visual bot avatars from one reference drawing: polished anime illustration AI image-to-image (reference as character anchor), a deterministic shaded procedural renderer, realistic-anime prompt templates, app icon sets, and Hermes profile install; published as a submodule.",
       "repo": "https://github.com/Hermes-cli-rs/bot-avatars-rs",
       "path": "bot-avatars-rs",
       "docs": "README.md",
       "binary": "bot-avatars",
       "hub": null,
-      "contract": "CLI shaded procedural portrait avatars + realistic AI prompts + photoreal AI backends + Hermes profile avatar install.",
-      "submodule_sha": "5180120f5abe7fbd0a4b63c542812ce755b90bbc",
+      "contract": "CLI shaded procedural portraits + realistic-anime AI prompts + AI backends + Hermes profile avatar install + app-icon sets.",
+      "submodule_sha": "cd2dd0bd634daa62c72c886e872b88d74dfa8a36",
       "self_url": "https://github.com/Hermes-cli-rs/bot-avatars-rs/blob/main/stack-part.json",
       "self": {
         "schema": 1,
         "name": "bot-avatars-rs",
-        "tagline": "Realistic studio-portrait avatars for every Hermes profile, procedural or AI.",
-        "what_it_is": "Rust binary that draws deterministic shaded realistic-style portraits for Hermes profiles (tiny-skia gradients, soft light, no ML), prints the realistic studio-photo prompt (with the original ink style kept as --style ink), generates photorealistic portraits through a real backend using the bundled reference drawing as the identity anchor (OpenRouter image-to-image or Pollinations keyless), and installs assets/avatar.png into each profile with backups.",
-        "why_it_exists": "Every Hermes profile gets the same character as the reference drawing rendered as a realistic studio portrait, without any manual image work.",
+        "tagline": "Realistic-anime studio avatars for every Hermes profile, procedural or AI.",
+        "what_it_is": "Rust binary that draws deterministic shaded portraits for Hermes profiles (tiny-skia gradients, soft light, no ML), prints the realistic-anime key-visual prompt (original ink style kept as --style ink), generates polished anime key-visual portraits through a real backend using the bundled reference drawing as the character anchor (OpenRouter image-to-image or Pollinations keyless), and installs assets/avatar.png into each profile with backups.",
+        "why_it_exists": "Every Hermes profile gets the same reference character rendered as a polished realistic-anime key-visual illustration, without any manual image work.",
         "who_uses_it": [
           "Hermes profile setup",
           "the Rust Hermes app (avatars.rs screen)"
@@ -678,22 +678,23 @@
         "inputs": [
           "profile slug and role hint",
           "Hermes profiles under ~/.hermes/profiles",
-          "optional AI backend (OpenRouter with the reference as identity anchor, Pollinations keyless, or FAL)"
+          "optional AI backend (OpenRouter with the reference as character anchor, Pollinations keyless, or FAL)"
         ],
         "outputs": [
           "shaded procedural 512x512 PNG portraits",
-          "photorealistic AI-generated PNG avatars",
+          "realistic-anime AI-generated PNG avatars",
           "assets/avatar.png written atomically into each profile"
         ],
         "interfaces": {
           "cli": [
-            "bot-avatars make <slug> [--out PNG] [--role TEXT] [--size 512] [--style realistic|ink] [--prompt SLUG]",
-            "bot-avatars prompt <slug> [--role TEXT] [--style realistic|ink]",
-            "bot-avatars ai-image <slug> [--out PNG] [--using BACKEND] [--model ID] [--style realistic|ink]",
-            "bot-avatars sheet --out DIR [--ai] [--using B] [--style realistic|ink]",
-            "bot-avatars install [--profile NAME] [--dry-run] [--ai] [--style realistic|ink]",
+            "bot-avatars make <slug> [--out PNG] [--role TEXT] [--size 512] [--style realistic-anime|ink] [--prompt SLUG]",
+            "bot-avatars prompt <slug> [--role TEXT] [--style realistic-anime|ink]",
+            "bot-avatars ai-image <slug> [--out PNG] [--using BACKEND] [--model ID] [--style realistic-anime|ink]",
+            "bot-avatars sheet --out DIR [--ai] [--using B] [--style realistic-anime|ink]",
+            "bot-avatars install [--profile NAME] [--dry-run] [--ai] [--style realistic-anime|ink]",
             "bot-avatars grid --dir DIR --out PNG",
             "bot-avatars reference [--out PNG]",
+            "bot-avatars app-icon [--ref IMG] --out DIR [--crop x,y,w,h] [--bg HEX] [--ring HEX]",
             "bot-avatars profiles"
           ],
           "http": [],
